@@ -24,20 +24,20 @@ namespace Library
         public MainWindow()
         {
             InitializeComponent();
-            Show();
+            //Show();
         } 
-        public void Show()
+        /*public void Show()
         {
             using (ApplicationContext db = new ApplicationContext())
             {
-                TextBox t = Text;
+                TextBox t = FirstNameText;
                 var users = db.Author.ToList();
                 t.Text += "Users list: ";
                 foreach (Author a in users)
                     t.Text += $"{a.LastName}";
 
             }
-        }
+        }*/
 
     }
 }

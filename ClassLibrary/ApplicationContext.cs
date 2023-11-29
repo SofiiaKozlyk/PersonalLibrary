@@ -16,5 +16,10 @@ namespace ClassLibrary
             optionsBuilder.UseSqlServer(@"Server=localhost\MSSQLSERVER01;   
             Database=libraryCW;Trusted_Connection=True;TrustServerCertificate=true;");
         }
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            modelBuilder.Entity<AddBook>().HasNoKey();
+            base.OnModelCreating(modelBuilder);
+        }
     }
 }

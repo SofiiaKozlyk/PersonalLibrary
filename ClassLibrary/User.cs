@@ -17,10 +17,11 @@ namespace ClassLibrary
         public string LastName { get; set; }
         public DateTime Birthday { get; set; }
         public DateTime RegistrationDate { get; set; }
+        public string Status { get; set; }
         public User()
         {
         }
-        public User(string login, string password, string firstName, string lastName, DateTime birthday, DateTime registrationDate)
+        public User(string login, string password, string firstName, string lastName, DateTime birthday, DateTime registrationDate, string status)
         {
             Login = login;
             Password = password;
@@ -28,6 +29,7 @@ namespace ClassLibrary
             LastName = lastName;
             Birthday = birthday;
             RegistrationDate = registrationDate;
+            Status = status;
         }
     }
 }
