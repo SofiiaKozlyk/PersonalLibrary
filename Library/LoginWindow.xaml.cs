@@ -26,16 +26,19 @@ namespace Library
         {
             InitializeComponent();
         }
-
+        public List<User> user;
         private void LoginButton_Click(object sender, RoutedEventArgs e)
         {
             using (ApplicationContext db = new ApplicationContext())
             {
-                var user = db.User.FromSqlInterpolated($"SELECT * FROM [User] WHERE Login = {LoginText.Text} AND Password = {PasswordText.Text}").ToList();
+                user = db.User.FromSqlInterpolated($"SELECT * FROM [User] WHERE Login = {LoginText.Text} AND Password = {PasswordText.Text}").ToList();
                 if (user.Count > 0)
                 {
                     MessageBox.Show("Користувача знайдено!", "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
-                    return;
+                    UserWindow userWindow = new UserWindow();
+                    //userWindow.DataContext = user;
+                    this.Visibility = Visibility.Hidden;
+                    userWindow.Show();
                 }
                 else
                 {

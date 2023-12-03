@@ -57,3 +57,7 @@ Insert into [Author] ([FirstName], [LastName], [Birthday], [Country]) Values
 ('Стівен', 'Кінг', '21.09.1947', 'США'),
 ('Ілларіон', 'Павлюк', '14.05.1980', 'Україна');
 Select * from [Author];
+
+Insert into [User] ([Login], [Password], [FirstName], [LastName], [Email], [Birthday], [RegistrationDate], [Status]) Values
+('Sandra95', 'P@ssw0rd123', 'Олександра', 'Верниволя', 'vernivola@gmail.com', '20.03.1995', '22.06.2022', 'User');
+Select * from [User];
