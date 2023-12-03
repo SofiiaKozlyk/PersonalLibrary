@@ -34,8 +34,8 @@
         <Button Name="RegistrationButton" Content="Зареєструватися" FontFamily="Segoe UI" FontSize="16" Margin="250, 420, 0, 0" Height="50" 
                  Width="200" VerticalAlignment="Top" HorizontalAlignment="Left"/>
 
-        <Label Name="HasAccountLabel" Content="У мене вже є акаунт" FontFamily="Segoe UI" FontSize="12" Margin="280, 480, 0, 0" Height="50" 
-                 Width="200" VerticalAlignment="Top" HorizontalAlignment="Left" Foreground="Blue"/>
+        <Button Name="HasAccountButton" Content="У мене вже є акаунт" FontFamily="Segoe UI" FontSize="12" Margin="0,470,0,0" Height="50" 
+                 Width="200" VerticalAlignment="Top" HorizontalAlignment="Center" Background="White" Foreground="Blue" BorderThickness="0" Click="HasAccountButton_Click"/>
 
 
 
