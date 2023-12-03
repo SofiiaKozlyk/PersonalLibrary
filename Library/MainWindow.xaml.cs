@@ -13,6 +13,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 using ClassLibrary;
+using Microsoft.EntityFrameworkCore;
 
 namespace Library
 {
@@ -25,19 +26,33 @@ namespace Library
         {
             InitializeComponent();
             //Show();
-        } 
+        }
         /*public void Show()
         {
             using (ApplicationContext db = new ApplicationContext())
             {
-                TextBox t = FirstNameText;
-                var users = db.Author.ToList();
-                t.Text += "Users list: ";
-                foreach (Author a in users)
-                    t.Text += $"{a.LastName}";
+                *//*TextBox t = Text;
+                var users = db.Author.ToList();*//*
+                var user = db.Author.FromSqlRaw("SELECT * FROM Author ORDER BY LastName DESC").ToList();
+                Text.Text += "Users list: ";
+                foreach (Author a in user)
+                    Text.Text += $"{a.LastName}";
 
             }
         }*/
+
+            /*public void Show()
+            {
+                using (ApplicationContext db = new ApplicationContext())
+                {
+                    TextBox t = FirstNameText;
+                    var users = db.Author.ToList();
+                    t.Text += "Users list: ";
+                    foreach (Author a in users)
+                        t.Text += $"{a.LastName}";
+
+                }
+            }*/
 
     }
 }

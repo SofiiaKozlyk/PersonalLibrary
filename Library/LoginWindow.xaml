@@ -20,7 +20,7 @@
                  Width="200" VerticalAlignment="Top" HorizontalAlignment="Left"/>
         
         <Button Name="LoginButton" Content="Увійти" FontFamily="Segoe UI" FontSize="16" Margin="264,370,0,0" Height="50" 
-                 Width="200" VerticalAlignment="Top" HorizontalAlignment="Left"/>
+                 Width="200" VerticalAlignment="Top" HorizontalAlignment="Left" Click="LoginButton_Click"/>
 
         <Label Name="NotHasAccountLabel" Content="У мене вже є акаунт" FontFamily="Segoe UI" FontSize="12" Margin="302,451,0,0" Height="50" 
                  Width="200" VerticalAlignment="Top" HorizontalAlignment="Left" Foreground="Blue"/>
