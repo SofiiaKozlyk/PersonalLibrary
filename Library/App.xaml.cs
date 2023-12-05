@@ -14,18 +14,31 @@ namespace Library
     /// </summary>
     public partial class App : Application
     {
-        protected override void OnStartup(StartupEventArgs e)
+        /*protected override void OnStartup(StartupEventArgs e)
         {
             base.OnStartup(e);
 
-            
+
+            BookCatalogWindow bookCatalogWindow = new BookCatalogWindow();
+
+
+            MainWindow = bookCatalogWindow;
+
+
+            bookCatalogWindow.Show();
+        }*/
+        /*protected override void OnStartup(StartupEventArgs e)
+        {
+            base.OnStartup(e);
+
+
             LoginWindow loginWindow = new LoginWindow();
 
-            
+
             MainWindow = loginWindow;
 
 
             loginWindow.Show();
-        }
+        }*/
     }
 }

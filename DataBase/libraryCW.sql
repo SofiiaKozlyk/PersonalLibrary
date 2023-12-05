@@ -36,6 +36,7 @@ CREATE TABLE [User]
 CREATE TABLE [Book]
 (
  [id_book]          int not null primary key identity(1,1),
+ [Image]			nchar(300) not null,
  [Name]             nchar(100) not null constraint book_Name_format check (Name like '[À-ÿA-z0-9]%') unique,
  [Description]      nchar(1000) not null constraint book_Description_format check (Description like '[À-ÿA-z0-9]%'),
  [Language]         nchar(50) not null constraint book_Language_format check (Language like '[À-ÿA-z]%'),

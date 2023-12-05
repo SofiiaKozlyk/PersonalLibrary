@@ -30,9 +30,12 @@ namespace Library
 
         private void HasAccountButton_Click(object sender, RoutedEventArgs e)
         {
-            LoginWindow loginWindow = new LoginWindow();
+            BookCatalogWindow loginWindow = new BookCatalogWindow();
             this.Visibility = Visibility.Hidden;
             loginWindow.Show();
+            /*LoginWindow loginWindow = new LoginWindow();
+            this.Visibility = Visibility.Hidden;
+            loginWindow.Show();*/
         }
         /*public void Show()
 {
