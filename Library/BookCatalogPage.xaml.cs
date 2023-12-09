@@ -19,6 +19,7 @@ using System.Windows.Media.Media3D;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 using static System.Net.Mime.MediaTypeNames;
+using Application = System.Windows.Application;
 
 namespace Library
 {
@@ -102,12 +103,11 @@ namespace Library
             Button button = sender as Button;
             if (button.Name.StartsWith("Button") && int.TryParse(button.Name.Substring(6), out int number))
             {
-                MessageBox.Show($"{number}", "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
                 using (ApplicationContext db = new ApplicationContext())
                 {
 
                     List<Book> book = db.Book.FromSqlInterpolated($"SELECT * FROM [Book] WHERE Name = {textBoxes[number].Text}").ToList();
-                    var bookInfoWindow = new BookInfoWindow(book[0]);
+                    var bookInfoWindow = new BookInfoWindow(book[0], Application.Current.Windows.OfType<BookCatalogWindow>().FirstOrDefault());
                     this.Visibility = Visibility.Hidden;
                     bookInfoWindow.Show();
                 }

@@ -20,7 +20,7 @@
                  Width="200" VerticalAlignment="Top" HorizontalAlignment="Left" Background="White" Foreground="Blue" 
                 BorderThickness="0" Click="Button_Click"/>
             </StackPanel>
-            <Frame x:Name="BookCatalogFrame" Grid.Row="1" Background="AliceBlue">
+            <Frame x:Name="BookCatalogFrame" Grid.Row="1" Background="AliceBlue" NavigationUIVisibility="Hidden">
                 
             </Frame>
         </Grid>
