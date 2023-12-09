@@ -5,10 +5,26 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Library"
         mc:Ignorable="d"
-        Title="BookCatalogWindow" Height="550" Width="700">
+        Title="BookCatalogWindow" Height="550" Width="700"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None">
     <Grid x:Name="BookGrid">
-        <Button Name="Button" Content="Показати" FontFamily="Segoe UI" FontSize="12" Margin="264,446,0,0" Height="50" 
-                 Width="200" VerticalAlignment="Top" HorizontalAlignment="Left" Background="White" Foreground="Blue" BorderThickness="0" Click="Button_Click"/>
+        <Border Background="White" CornerRadius="20"/>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="100" />
+                <RowDefinition Height="450" />
+            </Grid.RowDefinitions>
+            <StackPanel Grid.Row="0" Orientation="Horizontal">
+                <Button Name="Button" Content="Показати" FontFamily="Segoe UI" Margin="10, 15, 0, 0" FontSize="16" Height="50" 
+                 Width="200" VerticalAlignment="Top" HorizontalAlignment="Left" Background="White" Foreground="Blue" 
+                BorderThickness="0" Click="Button_Click"/>
+            </StackPanel>
+            <Frame x:Name="BookCatalogFrame" Grid.Row="1" Background="AliceBlue">
+                
+            </Frame>
+        </Grid>
+        
 
     </Grid>
 </Window>

@@ -27,9 +27,9 @@ namespace Library
         public BookCatalogWindow()
         {
             InitializeComponent();
-            
+            BookCatalogFrame.Content = new BookCatalogPage();
         }
-        private void Show()
+       /* private void Show()
         {
             using (ApplicationContext db = new ApplicationContext())
             {
@@ -44,20 +44,20 @@ namespace Library
                 }
 
             }
-        }
+        }*/
 
         private void Button_Click(object sender, RoutedEventArgs e)
         {
-            Show();
+            //Show();
         }
 
-        public System.Windows.Controls.Image CreateImage(string url)
+        /*public System.Windows.Controls.Image CreateImage(string url)
         {
             System.Windows.Controls.Image image = new System.Windows.Controls.Image();
             image.Width = 300;
             image.Height = 300;
             image.Source = new System.Windows.Media.Imaging.BitmapImage(new Uri(url));
             return image;
-        }
+        }*/
     }
 }
