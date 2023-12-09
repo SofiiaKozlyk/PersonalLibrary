@@ -1,7 +1,10 @@
 ﻿using ClassLibrary;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Win32;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -15,6 +18,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Media.Media3D;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace Library
 {
@@ -41,7 +45,7 @@ namespace Library
                 {
                     string fullPath = System.IO.Path.Combine(baseDirectory, "..", "..", "..", "..", b.Image);
                     fullPath = System.IO.Path.GetFullPath(fullPath);
-                    CreateImage(fullPath, i, b.Name);
+                    CreateBookStackPanel(fullPath, i, b.Name);
                     /*System.Windows.Controls.Image image = CreateImage(fullPath, i, b.Name);
                     BookCatalogStackPanel.Children.Add(image);*/
                     i++;
@@ -49,7 +53,7 @@ namespace Library
 
             }
         }
-        public /*System.Windows.Controls.Image*/ void CreateImage(string url, int i, string text)
+        public /*System.Windows.Controls.Image*/ void CreateBookStackPanel(string url, int i, string text)
         {
             var stackPanel = new StackPanel();
             stackPanel.Name = $"StackPanel{i}";
@@ -58,7 +62,7 @@ namespace Library
             textBoxes[i] = new TextBox();
             textBoxes[i].Text = text;
             textBoxes[i].MinHeight = 50;
-            textBoxes[i].Width = 600;
+            textBoxes[i].Width = 400;
             textBoxes[i].FontFamily = new FontFamily("Arial");
             textBoxes[i].FontSize = 16;
             textBoxes[i].HorizontalAlignment = HorizontalAlignment.Center;
@@ -66,25 +70,49 @@ namespace Library
             textBoxes[i].TextAlignment = TextAlignment.Center;
             textBoxes[i].Background = new SolidColorBrush(Colors.Transparent);
             textBoxes[i].Foreground = new SolidColorBrush(Colors.White);
+            textBoxes[i].IsReadOnly = true;
             Border border = new Border();
-            border.BorderBrush = Brushes.White; // Колір рамки
+            border.BorderBrush = Brushes.White;
             border.BorderThickness = new Thickness(2);
             border.Child = stackPanel;
             textBoxes[i].BorderThickness = new Thickness(0);
             border.Margin = new Thickness(0, 0, 0, 10);
 
+            Button button = new Button();
+            button.Content = "Переглянути";
+            button.Foreground = new SolidColorBrush(Colors.White);
+            button.Background = new SolidColorBrush(Colors.Transparent);
+            button.Height = 100;
+            button.Width = 200;
+            button.Click += Button_Click;
+            button.Name = $"Button{i}";
 
             System.Windows.Controls.Image image = new System.Windows.Controls.Image();
             image.Width = 100;
             image.Height = 100;
-            //image.Margin = new Thickness(0, 300 * i + i * 10, 0, 10);
             image.Source = new System.Windows.Media.Imaging.BitmapImage(new Uri(url));
             stackPanel.Children.Add(image);
             stackPanel.Children.Add(textBoxes[i]);
+            stackPanel.Children.Add(button);
             BookCatalogStackPanel.Children.Add(border);
             //return image;
         }
+        private void Button_Click(object sender, RoutedEventArgs e)
+        {
+            Button button = sender as Button;
+            if (button.Name.StartsWith("Button") && int.TryParse(button.Name.Substring(6), out int number))
+            {
+                MessageBox.Show($"{number}", "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
+                using (ApplicationContext db = new ApplicationContext())
+                {
 
+                    List<Book> book = db.Book.FromSqlInterpolated($"SELECT * FROM [Book] WHERE Name = {textBoxes[number].Text}").ToList();
+                    var bookInfoWindow = new BookInfoWindow(book[0]);
+                    this.Visibility = Visibility.Hidden;
+                    bookInfoWindow.Show();
+                }
+            }
+        }
 
 
     }
