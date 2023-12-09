@@ -24,40 +24,25 @@ namespace Library
     /// </summary>
     public partial class BookCatalogWindow : Window
     {
+        private ComboBoxItem selectedItem;
         public BookCatalogWindow()
         {
             InitializeComponent();
-            BookCatalogFrame.Content = new BookCatalogPage();
+            SortComboBox.SelectionChanged += SortComboBox_SelectionChanged;
+            SortComboBox.SelectedIndex = 0;
+            selectedItem = (ComboBoxItem)SortComboBox.Items[SortComboBox.SelectedIndex];
+            string sort = (string)selectedItem.Content;
+            BookCatalogFrame.Content = new BookCatalogPage(selectedItem.Content.ToString());
         }
-       /* private void Show()
+        private void SortComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            using (ApplicationContext db = new ApplicationContext())
-            {
-                var books = db.Book.FromSqlRaw("SELECT * FROM Book").ToList();
-                string baseDirectory = AppContext.BaseDirectory;
-                foreach (Book b in books)
-                {
-                    string fullPath = System.IO.Path.Combine(baseDirectory, "..", "..", "..", "..", b.Image);
-                    fullPath = System.IO.Path.GetFullPath(fullPath);
-                    System.Windows.Controls.Image image = CreateImage(fullPath);
-                    BookGrid.Children.Add(image);
-                }
-
-            }
-        }*/
-
+            selectedItem = (ComboBoxItem)SortComboBox.Items[SortComboBox.SelectedIndex];
+            string sort = (string)selectedItem.Content;
+            BookCatalogFrame.Content = new BookCatalogPage(selectedItem.Content.ToString());
+        }
         private void Button_Click(object sender, RoutedEventArgs e)
         {
             //Show();
         }
-
-        /*public System.Windows.Controls.Image CreateImage(string url)
-        {
-            System.Windows.Controls.Image image = new System.Windows.Controls.Image();
-            image.Width = 300;
-            image.Height = 300;
-            image.Source = new System.Windows.Media.Imaging.BitmapImage(new Uri(url));
-            return image;
-        }*/
     }
 }

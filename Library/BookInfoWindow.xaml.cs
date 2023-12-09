@@ -49,9 +49,10 @@ namespace Library
 
         private void ButtonClick_Click(object sender, RoutedEventArgs e)
         {
-            this.Visibility = Visibility.Hidden;
-            this.window.BookCatalogFrame.Content = new BookCatalogPage();
-            this.window.Show();
+            /*this.Visibility = Visibility.Hidden;
+            ComboBoxItem selectedItem = (ComboBoxItem)this.window.SortComboBox.Items[this.window.SortComboBox.SelectedIndex]; 
+            this.window.BookCatalogFrame.Content = new BookCatalogPage(selectedItem.Content.ToString());
+            this.window.Show();*/
         }
     }
 }
