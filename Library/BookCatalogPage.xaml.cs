@@ -248,8 +248,10 @@ namespace Library
                 {
 
                     List<Book> book = db.Book.FromSqlInterpolated($"SELECT * FROM [Book] WHERE Name = {textBoxes[number].Text}").ToList();
-                    var bookInfoWindow = new BookInfoWindow(book[0], Application.Current.Windows.OfType<BookCatalogWindow>().FirstOrDefault());
-                    this.Visibility = Visibility.Hidden;
+                    Window parentWindow = Window.GetWindow(this);
+                    var bookInfoWindow = new BookInfoWindow(book[0], /*Application.Current.Windows.OfType<BookCatalogWindow>().FirstOrDefault()*/parentWindow, User);
+                    parentWindow.Visibility = Visibility.Hidden;
+                    //this.Visibility = Visibility.Hidden;
                     bookInfoWindow.Show();
                 }
             }

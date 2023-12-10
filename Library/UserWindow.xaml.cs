@@ -22,23 +22,36 @@ namespace Library
     /// </summary>
     public partial class UserWindow : Window
     {
-        //private User User;
+        private User User;
+        private ComboBoxItem windowSelectedItem;
         public UserWindow(User user)
         {
             InitializeComponent();
             /*LoginWindow login = (LoginWindow)Application.Current.Windows.OfType<LoginWindow>().FirstOrDefault();
             FirstNameLabel.Content = $"{login.user[0].FirstName}";
             LastNameLabel.Content = $"{login.user[0].LastName}";*/
-            UserLoginLabel.Content = $"{user.Login}";
-            UserFirstNameLabel.Content = $"{user.FirstName}";
-            UserLastNameLabel.Content = $"{user.LastName}";
-            UserBirthdayLabel.Content = $"{user.Birthday}";
-            UserRegistrationDateLabel.Content = $"{user.RegistrationDate}";
-            MyBookFrame.Content = new BookCatalogPage("Від А до Я", "Усі", "Усі", "Усі", "Усі", "Усі", this, user);
+            //WindowComboBox.SelectedIndex = 0;
+           // WindowComboBox.SelectionChanged += WindowComboBox_SelectionChanged;
+            User = user;
+            UserLoginLabel.Content = $"{User.Login}";
+            UserFirstNameLabel.Content = $"{User.FirstName}";
+            UserLastNameLabel.Content = $"{User.LastName}";
+            UserBirthdayLabel.Content = $"{User.Birthday}";
+            UserRegistrationDateLabel.Content = $"{User.RegistrationDate}";
+            BookCatalogFrame.Content = new BookCatalogPage("Від А до Я", "Усі", "Усі", "Усі", "Усі", "Усі", this, User);
 
 
         }
-
+        private void WindowComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            // windowSelectedItem = (ComboBoxItem)WindowComboBox.Items[WindowComboBox.SelectedIndex];
+            if (WindowComboBox.SelectedIndex == 1)
+            {
+                BookCatalogWindow bookCatalogWindow = new BookCatalogWindow(User);
+                this.Visibility = Visibility.Hidden;
+                bookCatalogWindow.Show();
+            }
+        }
 
     }
 }

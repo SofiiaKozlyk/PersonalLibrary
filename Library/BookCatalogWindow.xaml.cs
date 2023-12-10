@@ -37,25 +37,26 @@ namespace Library
         public ComboBox booksLanguageComboBox;
         public ComboBox authorsComboBox;
         public ComboBox publishersComboBox;
-
-        public BookCatalogWindow()
+        private User User;
+        public BookCatalogWindow(User user)
         {
             InitializeComponent();
             AddFilter();
-           // SortComboBox.SelectionChanged += SortComboBox_SelectionChanged;
-            /*SortComboBox.SelectedIndex = 0;
-     
+            // SortComboBox.SelectionChanged += SortComboBox_SelectionChanged;
+            SortComboBox.SelectedIndex = 0;
+
             sortSelectedItem = (ComboBoxItem)SortComboBox.Items[SortComboBox.SelectedIndex];
             genresSelectedItem = (ComboBoxItem)genresComboBox.Items[genresComboBox.SelectedIndex];
             booksYearSelectedItem = (ComboBoxItem)booksYearComboBox.Items[booksYearComboBox.SelectedIndex];
             booksLanguageSelectedItem = (ComboBoxItem)booksLanguageComboBox.Items[booksLanguageComboBox.SelectedIndex];
             authorsSelectedItem = (ComboBoxItem)authorsComboBox.Items[authorsComboBox.SelectedIndex];
             publishersSelectedItem = (ComboBoxItem)publishersComboBox.Items[publishersComboBox.SelectedIndex];
+            User = user;
 
 
-
-            BookCatalogFrame.Content = new BookCatalogPage(sortSelectedItem.Content.ToString(), genresSelectedItem.Content.ToString(), booksYearSelectedItem.Content.ToString(), booksLanguageSelectedItem.Content.ToString(), authorsSelectedItem.Content.ToString(), publishersSelectedItem.Content.ToString(), this);
-            */ //AddFilter();
+            BookCatalogFrame.Content = new BookCatalogPage(sortSelectedItem.Content.ToString(), genresSelectedItem.Content.ToString(), booksYearSelectedItem.Content.ToString(), booksLanguageSelectedItem.Content.ToString(), authorsSelectedItem.Content.ToString(), publishersSelectedItem.Content.ToString(), this, User);
+            User = user;
+            //AddFilter();
         }
         /*private void SortComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
@@ -242,7 +243,7 @@ namespace Library
 
         private void ApplyButton_Click(object sender, RoutedEventArgs e)
         {
-            /*sortSelectedItem = (ComboBoxItem)SortComboBox.Items[SortComboBox.SelectedIndex];
+            sortSelectedItem = (ComboBoxItem)SortComboBox.Items[SortComboBox.SelectedIndex];
             genresSelectedItem = (ComboBoxItem)genresComboBox.Items[genresComboBox.SelectedIndex];
             booksYearSelectedItem = (ComboBoxItem)booksYearComboBox.Items[booksYearComboBox.SelectedIndex];
             booksLanguageSelectedItem = (ComboBoxItem)booksLanguageComboBox.Items[booksLanguageComboBox.SelectedIndex];
@@ -251,8 +252,21 @@ namespace Library
 
 
 
-            BookCatalogFrame.Content = new BookCatalogPage(sortSelectedItem.Content.ToString(), genresSelectedItem.Content.ToString(), booksYearSelectedItem.Content.ToString(), booksLanguageSelectedItem.Content.ToString(), authorsSelectedItem.Content.ToString(), publishersSelectedItem.Content.ToString(), this);
-*/
+            BookCatalogFrame.Content = new BookCatalogPage(sortSelectedItem.Content.ToString(), genresSelectedItem.Content.ToString(), booksYearSelectedItem.Content.ToString(), booksLanguageSelectedItem.Content.ToString(), authorsSelectedItem.Content.ToString(), publishersSelectedItem.Content.ToString(), this, User);
+
         }
+
+        private void WindowComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            // windowSelectedItem = (ComboBoxItem)WindowComboBox.Items[WindowComboBox.SelectedIndex];
+            if (WindowComboBox.SelectedIndex == 0)
+            {
+                UserWindow userWindow = new UserWindow(User);
+                this.Visibility = Visibility.Hidden;
+                userWindow.Show();
+            }
+        }
+
+
     }
 }
