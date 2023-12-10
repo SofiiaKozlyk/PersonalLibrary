@@ -24,33 +24,53 @@ namespace Library
     {
         private Window Window;
         private User User;
+        private Book Book;
         public BookInfoWindow(Book book, Window window, User user)
         {
             InitializeComponent();
             Window = window;
             User = user;
+            Book = book;
             string baseDirectory = AppContext.BaseDirectory;
-            string fullPath = System.IO.Path.Combine(baseDirectory, "..", "..", "..", "..", book.Image);
+            string fullPath = System.IO.Path.Combine(baseDirectory, "..", "..", "..", "..", Book.Image);
             fullPath = System.IO.Path.GetFullPath(fullPath);
             BookImage.Source = new System.Windows.Media.Imaging.BitmapImage(new Uri(fullPath));
-            BookName.Text = book.Name;
+            BookName.Text = Book.Name;
             using (ApplicationContext db = new ApplicationContext())
             {
-                List<Author> author = db.Author.FromSqlInterpolated($"SELECT * FROM [Author] WHERE id_author = {book.id_author}").ToList();
+                List<Author> author = db.Author.FromSqlInterpolated($"SELECT * FROM [Author] WHERE id_author = {Book.id_author}").ToList();
                 string authorName = $"{author[0].FirstName.Replace(" ", "").Replace("\r", "").Replace("\n", "")} {author[0].LastName.Replace(" ", "").Replace("\r", "").Replace("\n", "")}";
                 BookAuthor.Text = $"{authorName}";
-                List<Genre> genre = db.Genre.FromSqlInterpolated($"SELECT * FROM [Genre] WHERE id_genre = {book.id_genre}").ToList();
+                List<Genre> genre = db.Genre.FromSqlInterpolated($"SELECT * FROM [Genre] WHERE id_genre = {Book.id_genre}").ToList();
                 BookGenre.Text = $"{genre[0].Name}";
-                List<ClassLibrary.Publisher> publisher = db.Publisher.FromSqlInterpolated($"SELECT * FROM [Publisher] WHERE id_publisher = {book.id_publisher}").ToList();
+                List<ClassLibrary.Publisher> publisher = db.Publisher.FromSqlInterpolated($"SELECT * FROM [Publisher] WHERE id_publisher = {Book.id_publisher}").ToList();
                 BookPublisher.Text = $"{publisher[0].Name}";
+
+
+                List<AddBook> addBook = db.AddBook.FromSqlInterpolated($"SELECT * FROM [AddBook] WHERE id_user = {User.id_user} AND id_book = {Book.id_book}").ToList();
+                if (addBook.Count > 0)
+                {
+                    AddButton.IsEnabled = false;
+                    //AddButton.Foreground = new SolidColorBrush(Colors.DarkGray);
+                }
+
+
             }
-            BookDescription.Text = book.Description;
-            BookPublicationYear.Text = $"{book.PublicationYear}";
-            BookLanguage.Text = book.Language;
+            BookDescription.Text = Book.Description;
+            BookPublicationYear.Text = $"{Book.PublicationYear}";
+            BookLanguage.Text = Book.Language;
+
+
+
+
+
+
+
+
 
         }
 
-        private void ButtonClick_Click(object sender, RoutedEventArgs e)
+        private void ReturnButton_Click(object sender, RoutedEventArgs e)
         {
             if(Window is UserWindow)
             {
@@ -89,6 +109,40 @@ namespace Library
 
             //this.window.BookCatalogFrame.Content = new BookCatalogPage(selectedItem.Content.ToString());
             this.window.Show();*/
+        }
+
+        private void AddButton_Click(object sender, RoutedEventArgs e)
+        {
+            using (ApplicationContext db = new ApplicationContext())
+            {
+                /*List<AddBook> addBook = db.AddBook.FromSqlInterpolated($"SELECT * FROM [AddBook] WHERE id_user = {User.id_user} AND id_book = {Book.id_book}").ToList();
+                if (!(addBook.Count > 0))
+                {
+                    AddButton.Foreground = new SolidColorBrush(Colors.DarkGray);
+                }
+                else
+                {
+                    ComboBoxItem bookStatusSelectedItem = (ComboBoxItem)BookStatusComboBox.Items[BookStatusComboBox.SelectedIndex];
+                    db.Database.ExecuteSqlRaw($"INSERT INTO [AddBook] ([id_user], [id_book], [Status]) Values ('{User.id_user}', '{Book.id_book}', '{bookStatusSelectedItem.Content}')");
+                }*/
+                ComboBoxItem bookStatusSelectedItem = (ComboBoxItem)BookStatusComboBox.Items[BookStatusComboBox.SelectedIndex];
+                db.Database.ExecuteSqlRaw($"INSERT INTO [AddBook] ([id_user], [id_book], [Status]) Values ('{User.id_user}', '{Book.id_book}', '{bookStatusSelectedItem.Content}')");
+            }
+        }
+
+        private void BookStatusComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            using (ApplicationContext db = new ApplicationContext())
+            {
+                if(User != null)
+                {
+                    ComboBoxItem bookStatusSelectedItem = (ComboBoxItem)BookStatusComboBox.Items[BookStatusComboBox.SelectedIndex];
+                    db.Database.ExecuteSqlRaw($"UPDATE [AddBook] SET Status = '{bookStatusSelectedItem.Content}' WHERE id_user = {User.id_user} AND id_book = {Book.id_book}");
+
+                }
+                /*ComboBoxItem bookStatusSelectedItem = (ComboBoxItem)BookStatusComboBox.Items[BookStatusComboBox.SelectedIndex];
+                db.Database.ExecuteSqlRaw($"UPDATE [AddBook] SET Status = '{bookStatusSelectedItem.Content}' WHERE id_user = {User.id_user} AND id_book = {Book.id_book}");*/
+            }
         }
     }
 }

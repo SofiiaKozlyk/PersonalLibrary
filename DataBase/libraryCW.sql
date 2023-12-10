@@ -121,5 +121,17 @@ Insert into [Book] ([Image], [Name], [Description], [Language], [PublicationYear
 «Я бачу, вас цікавить пітьма» — історія про непробивну людську байдужість і пітьму всередині нас. Про чесність із собою й ціну, яку ми 
 готові заплатити за забуття. Про гріхи, що матеріалізуються, і спокуту, дорожчу за спокій.', 'Українська', '2020', '3', '4', '5');
 Select * from [book];
+
 --SELECT Book.* FROM Book INNER JOIN Genre ON Genre.id_genre = Book.id_genre INNER JOIN Author ON Author.id_author = Book.id_author 
 --INNER JOIN Publisher ON Publisher.id_publisher = Book.id_publisher  where Genre.Name='Трилер'    ORDER BY Book.Name ASC;
+
+Insert into [AddBook] ([id_user], [id_book], [Status]) Values
+('1', '1', 'Читаю');
+--('3', '1', 'Читаю'),
+--('2', '2', 'Заплановане'),
+--('3', '5', 'Прочитане'),
+--('4', '2', 'Заплановане'),
+--('5', '4', 'Покинуте'),
+--('5', '3', 'Улюблене');
+Select * from [AddBook];
+Delete from AddBook where id_user = 1 and id_book = 1 and Status = 'Покинуте';
