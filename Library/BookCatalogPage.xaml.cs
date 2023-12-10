@@ -64,7 +64,20 @@ namespace Library
         {
             using (ApplicationContext db = new ApplicationContext())
             {
-                var books = db.Book.FromSqlRaw($"SELECT Book.* FROM Book INNER JOIN AddBook ON AddBook.id_book = Book.id_book WHERE AddBook.id_user = {User.id_user}").ToList();
+                var books = new List<Book>();
+                if(Sort == "Усі")
+                {
+                    books = db.Book.FromSqlRaw($"SELECT Book.* FROM Book INNER JOIN AddBook ON AddBook.id_book = Book.id_book WHERE AddBook.id_user = {User.id_user}").ToList();
+
+                }
+                else
+                {
+                    books = db.Book.FromSqlRaw($"SELECT Book.* FROM Book INNER JOIN AddBook ON AddBook.id_book = Book.id_book WHERE AddBook.id_user = {User.id_user} AND AddBook.Status = \'{Sort}\'").ToList();
+                }
+
+
+                /*                var books = db.Book.FromSqlRaw($"SELECT Book.* FROM Book INNER JOIN AddBook ON AddBook.id_book = Book.id_book WHERE AddBook.id_user = {User.id_user}").ToList();
+                */
                 textBoxes = new TextBox[books.Count];
                 string baseDirectory = AppContext.BaseDirectory;
                 int i = 0;

@@ -10,17 +10,18 @@
     <Grid>
         <Grid>
             <Grid.RowDefinitions>
-                <RowDefinition Height="200" />
-                <RowDefinition Height="350" />
+                <RowDefinition Height="250" />
+                <RowDefinition Height="300" />
             </Grid.RowDefinitions>
             <StackPanel Grid.Row="0" Orientation="Horizontal">
                 <Grid Width="700">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="45" />
-                        <RowDefinition Height="35" />
                         <RowDefinition Height="40" />
                         <RowDefinition Height="40" />
                         <RowDefinition Height="40" />
+                        <RowDefinition Height="40" />
+                        <RowDefinition Height="45" />
                     </Grid.RowDefinitions>
                     <Label Name="UserLoginLabel" Content="Логін" FontFamily="Segoe UI" FontSize="24" Margin="300,5,0,0" VerticalAlignment="Top" HorizontalAlignment="Left" Grid.Row="0"/>
                     <ComboBox x:Name="WindowComboBox" SelectedIndex="0" FontFamily="Segoe UI" FontSize="16" Margin="0,5,25,0" VerticalAlignment="Top" HorizontalAlignment="Right" Grid.Row="0" SelectionChanged="WindowComboBox_SelectionChanged">
@@ -43,6 +44,15 @@
                     <Label Name="RegistrationDateLabel" Content="Дата реєстрації:" FontFamily="Segoe UI" FontSize="16" Margin="200,0,0,0" VerticalAlignment="Top" HorizontalAlignment="Left" Grid.Row="4"/>
                     <Label Name="UserRegistrationDateLabel" Content="Дата реєстрації:" FontFamily="Segoe UI" FontSize="16" Margin="350,0,0,0" VerticalAlignment="Top" HorizontalAlignment="Left" Grid.Row="4"/>
 
+                    <ComboBox x:Name="BookStatusComboBox" SelectedIndex="0" FontFamily="Segoe UI" FontSize="16" Margin="0,0,0,0" VerticalAlignment="Center" HorizontalAlignment="Center" Grid.Row="5" Width="150">
+                        <ComboBoxItem Content="Усі"/>
+                        <ComboBoxItem Content="Заплановане"/>
+                        <ComboBoxItem Content="Читаю"/>
+                        <ComboBoxItem Content="Прочитане"/>
+                        <ComboBoxItem Content="Улюблене"/>
+                        <ComboBoxItem Content="Покинуте"/>
+                    </ComboBox>
+                    
                 </Grid>
                 
             </StackPanel>

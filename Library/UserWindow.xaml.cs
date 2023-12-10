@@ -33,12 +33,13 @@ namespace Library
             //WindowComboBox.SelectedIndex = 0;
            // WindowComboBox.SelectionChanged += WindowComboBox_SelectionChanged;
             User = user;
+            BookStatusComboBox.SelectionChanged += BookStatusComboBox_SelectionChanged;
             UserLoginLabel.Content = $"{User.Login}";
             UserFirstNameLabel.Content = $"{User.FirstName}";
             UserLastNameLabel.Content = $"{User.LastName}";
             UserBirthdayLabel.Content = $"{User.Birthday}";
             UserRegistrationDateLabel.Content = $"{User.RegistrationDate}";
-            BookCatalogFrame.Content = new BookCatalogPage("Від А до Я", "Усі", "Усі", "Усі", "Усі", "Усі", this, User);
+            BookCatalogFrame.Content = new BookCatalogPage("Усі", "Усі", "Усі", "Усі", "Усі", "Усі", this, User);
 
 
         }
@@ -53,5 +54,10 @@ namespace Library
             }
         }
 
+        private void BookStatusComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            ComboBoxItem bookStatusSelectedItem = (ComboBoxItem)BookStatusComboBox.Items[BookStatusComboBox.SelectedIndex];
+            BookCatalogFrame.Content = new BookCatalogPage($"{bookStatusSelectedItem.Content}", "Усі", "Усі", "Усі", "Усі", "Усі", this, User);
+        }
     }
 }

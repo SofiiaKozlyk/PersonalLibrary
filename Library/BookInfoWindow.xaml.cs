@@ -76,7 +76,8 @@ namespace Library
             {
                 UserWindow userWindow = (UserWindow)Window;
                 this.Visibility = Visibility.Hidden;
-                userWindow.BookCatalogFrame.Content = new BookCatalogPage("Від А до Я", "Усі", "Усі", "Усі", "Усі", "Усі", userWindow, User);
+                ComboBoxItem sortSelectedItem = (ComboBoxItem)userWindow.BookStatusComboBox.Items[userWindow.BookStatusComboBox.SelectedIndex];
+                userWindow.BookCatalogFrame.Content = new BookCatalogPage($"{sortSelectedItem.Content}", "Усі", "Усі", "Усі", "Усі", "Усі", userWindow, User);
                 userWindow.Show();
             }
             else if(Window is BookCatalogWindow)
