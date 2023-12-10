@@ -16,16 +16,17 @@
                 <RowDefinition Height="450" />
             </Grid.RowDefinitions>
             <StackPanel Grid.Row="0" Orientation="Horizontal">
-                <Button Name="Button" Content="Показати" FontFamily="Segoe UI" Margin="10, 15, 0, 0" FontSize="16" Height="50" 
-                 Width="100" VerticalAlignment="Top" HorizontalAlignment="Left" Background="White" Foreground="Blue" 
-                BorderThickness="0" Click="Button_Click"/>
-                <Label Name="SortLabel" Content="Сортування:" FontFamily="Segoe UI" FontSize="14" Margin="10, 35, 0, 0" 
+                <Label Name="SortLabel" Content="Сортування:" FontFamily="Segoe UI" FontSize="14" Margin="10, 15, 0, 0" 
                        VerticalAlignment="Top" HorizontalAlignment="Left"/>
-                <ComboBox x:Name="SortComboBox" Height="20" Width="100" SelectedIndex="0">
-                    <!--SelectionChanged="SortComboBox_SelectionChanged"-->
+                <ComboBox x:Name="SortComboBox" Height="20" Width="100" SelectedIndex="0" VerticalAlignment="Top" Margin="10, 20, 0, 0">
                     <ComboBoxItem Content="Від А до Я"/>
                     <ComboBoxItem Content="Від Я до А"/>
                 </ComboBox>
+                <Button Name="FilterButton" Content="Фільтри" FontFamily="Segoe UI" FontSize="16" Margin="50,10,0,0" Height="50" 
+                 Width="200" VerticalAlignment="Top" HorizontalAlignment="Left" Background="White" Foreground="Blue" BorderThickness="0" Click="FilterButton_Click"/>
+                <Button Name="ApplyButton" Content="Застосувати" FontFamily="Segoe UI" FontSize="16" Margin="20,10,0,0" Height="50" 
+                 Width="200" VerticalAlignment="Top" HorizontalAlignment="Left" Background="White" Foreground="Blue" BorderThickness="0" Click="ApplyButton_Click"/>
+
             </StackPanel>
             <Frame x:Name="BookCatalogFrame" Grid.Row="1" Background="AliceBlue" NavigationUIVisibility="Hidden">
                 

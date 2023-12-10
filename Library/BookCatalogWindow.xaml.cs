@@ -16,6 +16,7 @@ using System.Windows.Shapes;
 using static System.Net.Mime.MediaTypeNames;
 using ClassLibrary;
 using Microsoft.EntityFrameworkCore;
+using static System.Reflection.Metadata.BlobBuilder;
 
 namespace Library
 {
@@ -24,25 +25,250 @@ namespace Library
     /// </summary>
     public partial class BookCatalogWindow : Window
     {
-        private ComboBoxItem selectedItem;
+        private ComboBoxItem sortSelectedItem;
+        private ComboBoxItem genresSelectedItem;
+        private ComboBoxItem booksYearSelectedItem;
+        private ComboBoxItem booksLanguageSelectedItem;
+        private ComboBoxItem authorsSelectedItem;
+        private ComboBoxItem publishersSelectedItem;
+        StackPanel stackPanel;
+        ComboBox genresComboBox;
+        ComboBox booksYearComboBox;
+        ComboBox booksLanguageComboBox;
+        ComboBox authorsComboBox;
+        ComboBox publishersComboBox;
+
         public BookCatalogWindow()
         {
             InitializeComponent();
+            AddFilter();
             SortComboBox.SelectionChanged += SortComboBox_SelectionChanged;
             SortComboBox.SelectedIndex = 0;
-            selectedItem = (ComboBoxItem)SortComboBox.Items[SortComboBox.SelectedIndex];
-            string sort = (string)selectedItem.Content;
-            BookCatalogFrame.Content = new BookCatalogPage(selectedItem.Content.ToString());
+     
+            sortSelectedItem = (ComboBoxItem)SortComboBox.Items[SortComboBox.SelectedIndex];
+            genresSelectedItem = (ComboBoxItem)genresComboBox.Items[genresComboBox.SelectedIndex];
+            booksYearSelectedItem = (ComboBoxItem)booksYearComboBox.Items[booksYearComboBox.SelectedIndex];
+            booksLanguageSelectedItem = (ComboBoxItem)booksLanguageComboBox.Items[booksLanguageComboBox.SelectedIndex];
+            authorsSelectedItem = (ComboBoxItem)authorsComboBox.Items[authorsComboBox.SelectedIndex];
+            publishersSelectedItem = (ComboBoxItem)publishersComboBox.Items[publishersComboBox.SelectedIndex];
+
+
+
+            BookCatalogFrame.Content = new BookCatalogPage(sortSelectedItem.Content.ToString(), genresSelectedItem.Content.ToString(), booksYearSelectedItem.Content.ToString(), booksLanguageSelectedItem.Content.ToString(), authorsSelectedItem.Content.ToString(), publishersSelectedItem.Content.ToString());
+            //AddFilter();
         }
         private void SortComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            selectedItem = (ComboBoxItem)SortComboBox.Items[SortComboBox.SelectedIndex];
-            string sort = (string)selectedItem.Content;
-            BookCatalogFrame.Content = new BookCatalogPage(selectedItem.Content.ToString());
+            /*sortSelectedItem = (ComboBoxItem)SortComboBox.Items[SortComboBox.SelectedIndex];
+            BookCatalogFrame.Content = new BookCatalogPage(sortSelectedItem.Content.ToString());*/
         }
-        private void Button_Click(object sender, RoutedEventArgs e)
+        private void AddFilter()
         {
-            //Show();
+            using (ApplicationContext db = new ApplicationContext())
+            {
+                var genres = db.Genre.FromSqlRaw("SELECT * FROM Genre ORDER BY Name ASC").ToList();
+                var booksYear = db.Book.FromSqlRaw("SELECT * FROM Book ORDER BY PublicationYear ASC").ToList();
+                var booksLanguage = db.Book.FromSqlRaw("SELECT * FROM Book ORDER BY Language ASC").ToList();
+                var authors = db.Author.FromSqlRaw("SELECT * FROM Author ORDER BY LastName ASC").ToList();
+                var publishers = db.Publisher.FromSqlRaw("SELECT * FROM Publisher ORDER BY Name ASC").ToList();
+
+                List<string> genresList = new List<string>();
+                foreach (Genre item in genres)
+                {
+                    if (!genresList.Contains(item.Name))
+                    {
+                        genresList.Add(item.Name);
+                    }
+                }
+                List<int> booksYearList = new List<int>();
+                foreach (Book item in booksYear)
+                {
+                    if (!booksYearList.Contains(item.PublicationYear))
+                    {
+                        booksYearList.Add(item.PublicationYear);
+                    }
+                }
+                List<string> booksLanguageList = new List<string>();
+                foreach (Book item in booksLanguage)
+                {
+                    if (!booksLanguageList.Contains(item.Language))
+                    {
+                        booksLanguageList.Add(item.Language);
+                    }
+                }
+                List<string> authorsList = new List<string>();
+                foreach (Author item in authors)
+                {
+                    var author = $"{item.LastName.Trim()} {item.FirstName.Trim()}";
+                    if (!authorsList.Contains(author))
+                    {
+                        authorsList.Add(author);
+                    }
+                }
+                List<string> publishersList = new List<string>();
+                foreach (Publisher item in publishers)
+                {
+                    if (!publishersList.Contains(item.Name))
+                    {
+                        publishersList.Add(item.Name);
+                    }
+                }
+
+
+
+
+
+                //string[] filterNames = new string[5] { "genres", "booksYear", "booksLanguage", "authors", "publishers" };
+                stackPanel = new StackPanel();
+                stackPanel.Orientation = Orientation.Horizontal;
+                stackPanel.Height = 250;
+                stackPanel.Width = 700;
+                stackPanel.Background = new SolidColorBrush(Colors.White);
+                stackPanel.VerticalAlignment = VerticalAlignment.Top;
+                //BookGrid.Children.Add(stackPanel);
+                Grid.SetRow(stackPanel, 1);
+
+
+                genresComboBox = new ComboBox();
+                genresComboBox.Name = $"GenresComboBox";
+                genresComboBox.SelectedIndex = 0;
+                genresComboBox.Height = 30;
+                genresComboBox.Width = 150;
+                genresComboBox.Margin = new Thickness(10, 10, 10, 10);
+                genresComboBox.VerticalAlignment = VerticalAlignment.Top;
+                ComboBoxItem genresitem0 = new ComboBoxItem();
+                genresitem0.Content = $"Усі";
+                genresComboBox.Items.Add(genresitem0);
+                for (int i = 1; i < genresList.Count + 1; i++)
+                {
+                    ComboBoxItem item = new ComboBoxItem();
+                    item.Content = $"{genresList[i - 1]}";
+                    genresComboBox.Items.Add(item);
+
+                }
+                stackPanel.Children.Add(genresComboBox);
+
+
+                booksYearComboBox = new ComboBox();
+                booksYearComboBox.Name = $"BooksYearComboBox";
+                booksYearComboBox.SelectedIndex = 0;
+                booksYearComboBox.Height = 30;
+                booksYearComboBox.Width = 150;
+                booksYearComboBox.Margin = new Thickness(10, 10, 10, 10);
+                booksYearComboBox.VerticalAlignment = VerticalAlignment.Top;
+                ComboBoxItem booksYearitem0 = new ComboBoxItem();
+                booksYearitem0.Content = $"Усі";
+                booksYearComboBox.Items.Add(booksYearitem0);
+                for (int i = 1; i < booksYearList.Count + 1; i++)
+                {
+                    ComboBoxItem item = new ComboBoxItem();
+                    item.Content = $"{booksYearList[i - 1]}";
+                    booksYearComboBox.Items.Add(item);
+
+                }
+                stackPanel.Children.Add(booksYearComboBox);
+
+                booksLanguageComboBox = new ComboBox();
+                booksLanguageComboBox.Name = $"BooksLanguageComboBox";
+                booksLanguageComboBox.SelectedIndex = 0;
+                booksLanguageComboBox.Height = 30;
+                booksLanguageComboBox.Width = 150;
+                booksLanguageComboBox.Margin = new Thickness(10, 10, 10, 10);
+                booksLanguageComboBox.VerticalAlignment = VerticalAlignment.Top;
+                ComboBoxItem booksLanguageitem0 = new ComboBoxItem();
+                booksLanguageitem0.Content = $"Усі";
+                booksLanguageComboBox.Items.Add(booksLanguageitem0);
+                for (int i = 1; i < booksLanguageList.Count + 1; i++)
+                {
+                    ComboBoxItem item = new ComboBoxItem();
+                    item.Content = $"{booksLanguageList[i - 1]}";
+                    booksLanguageComboBox.Items.Add(item);
+
+                }
+                stackPanel.Children.Add(booksLanguageComboBox);
+
+                authorsComboBox = new ComboBox();
+                authorsComboBox.Name = $"AuthorsComboBox";
+                authorsComboBox.SelectedIndex = 0;
+                authorsComboBox.Height = 30;
+                authorsComboBox.Width = 150;
+                authorsComboBox.Margin = new Thickness(10, 10, 10, 10);
+                authorsComboBox.VerticalAlignment = VerticalAlignment.Top;
+                ComboBoxItem authorsitem0 = new ComboBoxItem();
+                authorsitem0.Content = $"Усі";
+                authorsComboBox.Items.Add(authorsitem0);
+                for (int i = 1; i < authorsList.Count + 1; i++)
+                {
+                    ComboBoxItem item = new ComboBoxItem();
+                    item.Content = $"{authorsList[i - 1]}";
+                    authorsComboBox.Items.Add(item);
+
+                }
+                stackPanel.Children.Add(authorsComboBox);
+
+
+                publishersComboBox = new ComboBox();
+                publishersComboBox.Name = $"AuthorsComboBox";
+                publishersComboBox.SelectedIndex = 0;
+                publishersComboBox.Height = 30;
+                publishersComboBox.Width = 150;
+                publishersComboBox.Margin = new Thickness(10, 10, 10, 10);
+                publishersComboBox.VerticalAlignment = VerticalAlignment.Top;
+                ComboBoxItem publishersitem0 = new ComboBoxItem();
+                publishersitem0.Content = $"Усі";
+                publishersComboBox.Items.Add(publishersitem0);
+                for (int i = 1; i < publishersList.Count + 1; i++)
+                {
+                    ComboBoxItem item = new ComboBoxItem();
+                    item.Content = $"{publishersList[i - 1]}";
+                    publishersComboBox.Items.Add(item);
+
+                }
+                stackPanel.Children.Add(publishersComboBox);
+
+
+
+                /*for (int i = 0; i < filterNames.Length; i++)
+                {
+                    ComboBox comboBox = new ComboBox();
+                    comboBox.Name = $"{filterNames[i]}ComboBox";
+
+                }*/
+            }
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        private void FilterButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (BookGrid.Children.Contains(stackPanel))
+            {
+                BookGrid.Children.Remove(stackPanel);
+            }
+            else
+            {
+                BookGrid.Children.Add(stackPanel);
+                //AddFilter();
+            }
+            //AddFilter();
+        }
+
+        private void ApplyButton_Click(object sender, RoutedEventArgs e)
+        {
+
         }
     }
 }

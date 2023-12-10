@@ -35,7 +35,8 @@ namespace Library
             using (ApplicationContext db = new ApplicationContext())
             {
                 List<Author> author = db.Author.FromSqlInterpolated($"SELECT * FROM [Author] WHERE id_author = {book.id_author}").ToList();
-                BookAuthor.Text = $"{author[0].FirstName} {author[0].LastName}";
+                string authorName = $"{author[0].FirstName.Replace(" ", "").Replace("\r", "").Replace("\n", "")} {author[0].LastName.Replace(" ", "").Replace("\r", "").Replace("\n", "")}";
+                BookAuthor.Text = $"{authorName}";
                 List<Genre> genre = db.Genre.FromSqlInterpolated($"SELECT * FROM [Genre] WHERE id_genre = {book.id_genre}").ToList();
                 BookGenre.Text = $"{genre[0].Name}";
                 List<ClassLibrary.Publisher> publisher = db.Publisher.FromSqlInterpolated($"SELECT * FROM [Publisher] WHERE id_publisher = {book.id_publisher}").ToList();
@@ -50,7 +51,7 @@ namespace Library
         private void ButtonClick_Click(object sender, RoutedEventArgs e)
         {
             /*this.Visibility = Visibility.Hidden;
-            ComboBoxItem selectedItem = (ComboBoxItem)this.window.SortComboBox.Items[this.window.SortComboBox.SelectedIndex]; 
+            ComboBoxItem selectedItem = (ComboBoxItem)this.window.SortComboBox.Items[this.window.SortComboBox.SelectedIndex];
             this.window.BookCatalogFrame.Content = new BookCatalogPage(selectedItem.Content.ToString());
             this.window.Show();*/
         }

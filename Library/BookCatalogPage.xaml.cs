@@ -29,21 +29,23 @@ namespace Library
     public partial class BookCatalogPage : Page
     {
         private TextBox[] textBoxes;
-        public BookCatalogPage(string sort)
+        private string Sort;
+        public BookCatalogPage(string sort, string genre, string year, string language, string author, string publisher)
         {
             InitializeComponent();
-            Show(sort);
+            Sort = sort;
+            Show(/*Sort*/);
         }
-        private void Show(string sort)
+        private void Show(/*string sort*/)
         {
             using (ApplicationContext db = new ApplicationContext())
             {
                 var books = new List<Book>();
-                if (sort == "Від А до Я")
+                if (Sort == "Від А до Я")
                 {
                     books = db.Book.FromSqlRaw("SELECT * FROM Book ORDER BY Name ASC").ToList();
                 }
-                else if (sort == "Від Я до А")
+                else if (Sort == "Від Я до А")
                 {
                     books = db.Book.FromSqlRaw("SELECT * FROM Book ORDER BY Name DESC").ToList();
                 }
