@@ -23,10 +23,10 @@ namespace Library
     public partial class BookInfoWindow : Window
     {
         private BookCatalogWindow window;
-        public BookInfoWindow(Book book, BookCatalogWindow window)
+        public BookInfoWindow(Book book, Window window)
         {
             InitializeComponent();
-            this.window = window;
+            this.window = (BookCatalogWindow)window;
             string baseDirectory = AppContext.BaseDirectory;
             string fullPath = System.IO.Path.Combine(baseDirectory, "..", "..", "..", "..", book.Image);
             fullPath = System.IO.Path.GetFullPath(fullPath);
@@ -50,7 +50,7 @@ namespace Library
 
         private void ButtonClick_Click(object sender, RoutedEventArgs e)
         {
-            this.Visibility = Visibility.Hidden;
+            /*this.Visibility = Visibility.Hidden;
             //ComboBoxItem selectedItem = (ComboBoxItem)this.window.SortComboBox.Items[this.window.SortComboBox.SelectedIndex];
 
             ComboBoxItem sortSelectedItem = (ComboBoxItem)this.window.SortComboBox.Items[this.window.SortComboBox.SelectedIndex];
@@ -64,7 +64,7 @@ namespace Library
 
 
             //this.window.BookCatalogFrame.Content = new BookCatalogPage(selectedItem.Content.ToString());
-            this.window.Show();
+            this.window.Show();*/
         }
     }
 }

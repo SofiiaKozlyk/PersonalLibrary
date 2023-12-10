@@ -7,10 +7,43 @@
         mc:Ignorable="d"
         Title="UserWindow" Height="550" Width="700">
     <Grid>
-        <Label Name="FirstNameLabel" Content="Ім'я:" FontFamily="Segoe UI" FontSize="16" Margin="121,34,0,0" VerticalAlignment="Top" HorizontalAlignment="Left"/>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="200" />
+                <RowDefinition Height="350" />
+            </Grid.RowDefinitions>
+            <StackPanel Grid.Row="0" Orientation="Horizontal">
+                <Grid Width="700">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="45" />
+                        <RowDefinition Height="35" />
+                        <RowDefinition Height="40" />
+                        <RowDefinition Height="40" />
+                        <RowDefinition Height="40" />
+                    </Grid.RowDefinitions>
+                    <Label Name="UserLoginLabel" Content="Логін" FontFamily="Segoe UI" FontSize="24" Margin="300,5,0,0" VerticalAlignment="Top" HorizontalAlignment="Left" Grid.Row="0"/>
 
-        <Label Name="LastNameLabel" Content="Прізвище:" FontFamily="Segoe UI" FontSize="16" Margin="230,34,0,0" VerticalAlignment="Top" HorizontalAlignment="Left"/>
+                    <Label Name="LastNameLabel" Content="Прізвище:" FontFamily="Segoe UI" FontSize="16" Margin="200,0,0,0" VerticalAlignment="Top" HorizontalAlignment="Left" Grid.Row="1" />
+                    <Label Name="UserLastNameLabel" Content="Прізвище:" FontFamily="Segoe UI" FontSize="16" Margin="350,0,0,0" VerticalAlignment="Top" HorizontalAlignment="Left" Grid.Row="1" />
 
+                    <Label Name="FirstNameLabel" Content="Ім'я:" FontFamily="Segoe UI" FontSize="16" Margin="200,0,0,0" VerticalAlignment="Top" HorizontalAlignment="Left" Grid.Row="2"/>
+                    <Label Name="UserFirstNameLabel" Content="Ім'я:" FontFamily="Segoe UI" FontSize="16" Margin="350,0,0,0" VerticalAlignment="Top" HorizontalAlignment="Left" Grid.Row="2"/>
+
+                    <Label Name="BirthdayLabel" Content="День народження:" FontFamily="Segoe UI" FontSize="16" Margin="200,0,0,0" VerticalAlignment="Top" HorizontalAlignment="Left" Grid.Row="3"/>
+                    <Label Name="UserBirthdayLabel" Content="День народження:" FontFamily="Segoe UI" FontSize="16" Margin="350,0,0,0" VerticalAlignment="Top" HorizontalAlignment="Left" Grid.Row="3"/>
+
+                    <Label Name="RegistrationDateLabel" Content="Дата реєстрації:" FontFamily="Segoe UI" FontSize="16" Margin="200,0,0,0" VerticalAlignment="Top" HorizontalAlignment="Left" Grid.Row="4"/>
+                    <Label Name="UserRegistrationDateLabel" Content="Дата реєстрації:" FontFamily="Segoe UI" FontSize="16" Margin="350,0,0,0" VerticalAlignment="Top" HorizontalAlignment="Left" Grid.Row="4"/>
+
+                </Grid>
+                
+            </StackPanel>
+            <Frame x:Name="MyBookFrame" Grid.Row="1" Background="AliceBlue" NavigationUIVisibility="Hidden">
+
+            </Frame>
+        </Grid>
+
+        
 
 
     </Grid>

@@ -35,7 +35,7 @@ namespace Library
                 if (user.Count > 0)
                 {
                     MessageBox.Show("Користувача знайдено!", "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
-                    UserWindow userWindow = new UserWindow();
+                    UserWindow userWindow = new UserWindow(user[0]);
                     //userWindow.DataContext = user;
                     this.Visibility = Visibility.Hidden;
                     userWindow.Show();

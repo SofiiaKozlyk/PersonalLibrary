@@ -22,13 +22,21 @@ namespace Library
     /// </summary>
     public partial class UserWindow : Window
     {
-        public UserWindow()
+        //private User User;
+        public UserWindow(User user)
         {
             InitializeComponent();
-            LoginWindow login = (LoginWindow)Application.Current.Windows.OfType<LoginWindow>().FirstOrDefault();
+            /*LoginWindow login = (LoginWindow)Application.Current.Windows.OfType<LoginWindow>().FirstOrDefault();
             FirstNameLabel.Content = $"{login.user[0].FirstName}";
-            LastNameLabel.Content = $"{login.user[0].LastName}";
-            
+            LastNameLabel.Content = $"{login.user[0].LastName}";*/
+            UserLoginLabel.Content = $"{user.Login}";
+            UserFirstNameLabel.Content = $"{user.FirstName}";
+            UserLastNameLabel.Content = $"{user.LastName}";
+            UserBirthdayLabel.Content = $"{user.Birthday}";
+            UserRegistrationDateLabel.Content = $"{user.RegistrationDate}";
+            MyBookFrame.Content = new BookCatalogPage("Від А до Я", "Усі", "Усі", "Усі", "Усі", "Усі", this, user);
+
+
         }
 
 

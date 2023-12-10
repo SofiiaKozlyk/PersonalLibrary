@@ -35,7 +35,8 @@ namespace Library
         private string Language;
         private string Author;
         private string Publisher;
-        public BookCatalogPage(string sortItem, string genreItem, string yearItem, string languageItem, string authorItem, string publisherItem)
+        private User User;
+        public BookCatalogPage(string sortItem, string genreItem, string yearItem, string languageItem, string authorItem, string publisherItem, Window window, User user)
         {
             InitializeComponent();
             Sort = sortItem;
@@ -44,8 +45,44 @@ namespace Library
             Language = languageItem;
             Author = authorItem;
             Publisher = publisherItem;
-            Show(/*Sort*/);
+            User = user;
+            if(window is UserWindow)
+            {
+                MyBookShow();
+            }
+            else if(window is BookCatalogWindow)
+            {
+                Show(/*Sort*/);
+            }
+            //Show(/*Sort*/);
         }
+        /*public BookCatalogPage(User user)
+        {
+            MyBookShow();
+        }*/
+        private void MyBookShow()
+        {
+            using (ApplicationContext db = new ApplicationContext())
+            {
+                var books = db.Book.FromSqlRaw($"SELECT Book.* FROM Book INNER JOIN AddBook ON AddBook.id_book = Book.id_book WHERE AddBook.id_user = {User.id_user}").ToList();
+                textBoxes = new TextBox[books.Count];
+                string baseDirectory = AppContext.BaseDirectory;
+                int i = 0;
+                foreach (Book b in books)
+                {
+                    string fullPath = System.IO.Path.Combine(baseDirectory, "..", "..", "..", "..", b.Image);
+                    fullPath = System.IO.Path.GetFullPath(fullPath);
+                    CreateBookStackPanel(fullPath, i, b.Name);
+                    /*System.Windows.Controls.Image image = CreateImage(fullPath, i, b.Name);
+                    BookCatalogStackPanel.Children.Add(image);*/
+                    i++;
+                }
+            }
+        }
+
+
+
+
         private void Show(/*string sort*/)
         {
             using (ApplicationContext db = new ApplicationContext())
@@ -135,11 +172,6 @@ namespace Library
                // string query = $"SELECT * FROM Book INNER JOIN Genre ON Genre.id_genre = Book.id_genre INNER JOIN Author ON Author.id_author = Book.id_author INNER JOIN Publisher ON Publisher.id_publisher = Book.id_publisher {genre} {year} {language} {author} {publisher} ORDER BY Book.Name {sort}";
                // MessageBox.Show($"{query}", "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
                 books = db.Book.FromSqlRaw($"SELECT Book.* FROM Book INNER JOIN Genre ON Genre.id_genre = Book.id_genre INNER JOIN Author ON Author.id_author = Book.id_author INNER JOIN Publisher ON Publisher.id_publisher = Book.id_publisher {genre} {year} {language} {author} {publisher} ORDER BY Book.Name {sort}").ToList();
-
-
-
-
-
 
 
 
