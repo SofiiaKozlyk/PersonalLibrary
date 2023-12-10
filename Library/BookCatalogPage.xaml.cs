@@ -30,25 +30,123 @@ namespace Library
     {
         private TextBox[] textBoxes;
         private string Sort;
-        public BookCatalogPage(string sort, string genre, string year, string language, string author, string publisher)
+        private string Genre;
+        private string Year;
+        private string Language;
+        private string Author;
+        private string Publisher;
+        public BookCatalogPage(string sortItem, string genreItem, string yearItem, string languageItem, string authorItem, string publisherItem)
         {
             InitializeComponent();
-            Sort = sort;
+            Sort = sortItem;
+            Genre = genreItem;
+            Year = yearItem;
+            Language = languageItem;
+            Author = authorItem;
+            Publisher = publisherItem;
             Show(/*Sort*/);
         }
         private void Show(/*string sort*/)
         {
             using (ApplicationContext db = new ApplicationContext())
             {
-                var books = new List<Book>();
-                if (Sort == "Від А до Я")
+                List<Book> books = new List<Book>();
+                /*if (Sort == "Від А до Я")
                 {
                     books = db.Book.FromSqlRaw("SELECT * FROM Book ORDER BY Name ASC").ToList();
                 }
                 else if (Sort == "Від Я до А")
                 {
                     books = db.Book.FromSqlRaw("SELECT * FROM Book ORDER BY Name DESC").ToList();
+                }*/
+                string sort, genre, year, language, author, publisher;
+                if(Genre == "Усі")
+                {
+                    genre = "";
                 }
+                else
+                {
+                    genre = $"WHERE Genre.Name = \'{Genre}\'";
+                }
+
+                if (Year == "Усі")
+                {
+                    year = "";
+                }
+                else if(genre == "")
+                {
+                    year = $"WHERE Book.PublicationYear = {Year}";
+                }
+                else
+                {
+                    year = $"AND Book.PublicationYear = {Year}";
+                }
+
+                if (Language == "Усі")
+                {
+                    language = "";
+                }
+                else if (genre == "" && year == "")
+                {
+                    language = $"WHERE Book.Language = \'{Language}\'";
+                }
+                else
+                {
+                    language = $"AND Book.Language = \'{Language}\'";
+                }
+
+
+                if (Author == "Усі")
+                {
+                    author = "";
+                }
+                else if (genre == "" && year == "" && language == "")
+                {
+                    string[] authorNames = Author.Split(' ');
+                    author = $"WHERE Author.LastName = \'{authorNames[0]}\' AND Author.FirstName = \'{authorNames[1]}\'";
+                }
+                else
+                {
+                    string[] authorNames = Author.Split(' ');
+                    author = $"AND Author.LastName = \'{authorNames[0]}\' AND Author.FirstName = \'{authorNames[1]}\'";
+                }
+
+                if (Publisher == "Усі")
+                {
+                    publisher = "";
+                }
+                else if (genre == "" && year == "" && language == "" && author == "")
+                {
+                    publisher = $"WHERE Publisher.Name = \'{Publisher}\'";
+                }
+                else
+                {
+                    publisher = $"AND Publisher.Name = \'{Publisher}\'";
+                }
+                if (Sort == "Від А до Я")
+                {
+                    sort = "ASC";
+                    //books = db.Book.FromSqlRaw("SELECT * FROM Book ORDER BY Name ASC").ToList();
+                }
+                else
+                {
+                    sort = "DESC";
+                }
+               // string query = $"SELECT * FROM Book INNER JOIN Genre ON Genre.id_genre = Book.id_genre INNER JOIN Author ON Author.id_author = Book.id_author INNER JOIN Publisher ON Publisher.id_publisher = Book.id_publisher {genre} {year} {language} {author} {publisher} ORDER BY Book.Name {sort}";
+               // MessageBox.Show($"{query}", "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
+                books = db.Book.FromSqlRaw($"SELECT Book.* FROM Book INNER JOIN Genre ON Genre.id_genre = Book.id_genre INNER JOIN Author ON Author.id_author = Book.id_author INNER JOIN Publisher ON Publisher.id_publisher = Book.id_publisher {genre} {year} {language} {author} {publisher} ORDER BY Book.Name {sort}").ToList();
+
+
+
+
+
+
+
+
+
+
+
+
                 //var books = db.Book.FromSqlRaw("SELECT * FROM Book").ToList();
                 textBoxes = new TextBox[books.Count];
                 string baseDirectory = AppContext.BaseDirectory;

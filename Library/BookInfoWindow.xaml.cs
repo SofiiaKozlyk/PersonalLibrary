@@ -50,10 +50,21 @@ namespace Library
 
         private void ButtonClick_Click(object sender, RoutedEventArgs e)
         {
-            /*this.Visibility = Visibility.Hidden;
-            ComboBoxItem selectedItem = (ComboBoxItem)this.window.SortComboBox.Items[this.window.SortComboBox.SelectedIndex];
-            this.window.BookCatalogFrame.Content = new BookCatalogPage(selectedItem.Content.ToString());
-            this.window.Show();*/
+            this.Visibility = Visibility.Hidden;
+            //ComboBoxItem selectedItem = (ComboBoxItem)this.window.SortComboBox.Items[this.window.SortComboBox.SelectedIndex];
+
+            ComboBoxItem sortSelectedItem = (ComboBoxItem)this.window.SortComboBox.Items[this.window.SortComboBox.SelectedIndex];
+            ComboBoxItem genresSelectedItem = (ComboBoxItem)this.window.genresComboBox.Items[this.window.genresComboBox.SelectedIndex];
+            ComboBoxItem booksYearSelectedItem = (ComboBoxItem)this.window.booksYearComboBox.Items[this.window.booksYearComboBox.SelectedIndex];
+            ComboBoxItem booksLanguageSelectedItem = (ComboBoxItem)this.window.booksLanguageComboBox.Items[this.window.booksLanguageComboBox.SelectedIndex];
+            ComboBoxItem authorsSelectedItem = (ComboBoxItem)this.window.authorsComboBox.Items[this.window.authorsComboBox.SelectedIndex];
+            ComboBoxItem publishersSelectedItem = (ComboBoxItem)this.window.publishersComboBox.Items[this.window.publishersComboBox.SelectedIndex];
+            this.window.BookCatalogFrame.Content = new BookCatalogPage(sortSelectedItem.Content.ToString(), genresSelectedItem.Content.ToString(), booksYearSelectedItem.Content.ToString(), booksLanguageSelectedItem.Content.ToString(), authorsSelectedItem.Content.ToString(), publishersSelectedItem.Content.ToString());
+
+
+
+            //this.window.BookCatalogFrame.Content = new BookCatalogPage(selectedItem.Content.ToString());
+            this.window.Show();
         }
     }
 }

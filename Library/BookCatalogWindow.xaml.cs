@@ -31,18 +31,18 @@ namespace Library
         private ComboBoxItem booksLanguageSelectedItem;
         private ComboBoxItem authorsSelectedItem;
         private ComboBoxItem publishersSelectedItem;
-        StackPanel stackPanel;
-        ComboBox genresComboBox;
-        ComboBox booksYearComboBox;
-        ComboBox booksLanguageComboBox;
-        ComboBox authorsComboBox;
-        ComboBox publishersComboBox;
+        WrapPanel wrapPanel;
+        public ComboBox genresComboBox;
+        public ComboBox booksYearComboBox;
+        public ComboBox booksLanguageComboBox;
+        public ComboBox authorsComboBox;
+        public ComboBox publishersComboBox;
 
         public BookCatalogWindow()
         {
             InitializeComponent();
             AddFilter();
-            SortComboBox.SelectionChanged += SortComboBox_SelectionChanged;
+           // SortComboBox.SelectionChanged += SortComboBox_SelectionChanged;
             SortComboBox.SelectedIndex = 0;
      
             sortSelectedItem = (ComboBoxItem)SortComboBox.Items[SortComboBox.SelectedIndex];
@@ -57,11 +57,11 @@ namespace Library
             BookCatalogFrame.Content = new BookCatalogPage(sortSelectedItem.Content.ToString(), genresSelectedItem.Content.ToString(), booksYearSelectedItem.Content.ToString(), booksLanguageSelectedItem.Content.ToString(), authorsSelectedItem.Content.ToString(), publishersSelectedItem.Content.ToString());
             //AddFilter();
         }
-        private void SortComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        /*private void SortComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            /*sortSelectedItem = (ComboBoxItem)SortComboBox.Items[SortComboBox.SelectedIndex];
-            BookCatalogFrame.Content = new BookCatalogPage(sortSelectedItem.Content.ToString());*/
-        }
+            *//*sortSelectedItem = (ComboBoxItem)SortComboBox.Items[SortComboBox.SelectedIndex];
+            BookCatalogFrame.Content = new BookCatalogPage(sortSelectedItem.Content.ToString());*//*
+        }*/
         private void AddFilter()
         {
             using (ApplicationContext db = new ApplicationContext())
@@ -75,9 +75,9 @@ namespace Library
                 List<string> genresList = new List<string>();
                 foreach (Genre item in genres)
                 {
-                    if (!genresList.Contains(item.Name))
+                    if (!genresList.Contains(item.Name.Trim()))
                     {
-                        genresList.Add(item.Name);
+                        genresList.Add(item.Name.Trim());
                     }
                 }
                 List<int> booksYearList = new List<int>();
@@ -91,9 +91,9 @@ namespace Library
                 List<string> booksLanguageList = new List<string>();
                 foreach (Book item in booksLanguage)
                 {
-                    if (!booksLanguageList.Contains(item.Language))
+                    if (!booksLanguageList.Contains(item.Language.Trim()))
                     {
-                        booksLanguageList.Add(item.Language);
+                        booksLanguageList.Add(item.Language.Trim());
                     }
                 }
                 List<string> authorsList = new List<string>();
@@ -108,25 +108,20 @@ namespace Library
                 List<string> publishersList = new List<string>();
                 foreach (Publisher item in publishers)
                 {
-                    if (!publishersList.Contains(item.Name))
+                    if (!publishersList.Contains(item.Name.Trim()))
                     {
-                        publishersList.Add(item.Name);
+                        publishersList.Add(item.Name.Trim());
                     }
                 }
 
 
-
-
-
-                //string[] filterNames = new string[5] { "genres", "booksYear", "booksLanguage", "authors", "publishers" };
-                stackPanel = new StackPanel();
-                stackPanel.Orientation = Orientation.Horizontal;
-                stackPanel.Height = 250;
-                stackPanel.Width = 700;
-                stackPanel.Background = new SolidColorBrush(Colors.White);
-                stackPanel.VerticalAlignment = VerticalAlignment.Top;
-                //BookGrid.Children.Add(stackPanel);
-                Grid.SetRow(stackPanel, 1);
+                wrapPanel = new WrapPanel();
+                wrapPanel.Orientation = Orientation.Horizontal;
+                wrapPanel.Height = 250;
+                wrapPanel.Width = 700;
+                wrapPanel.Background = new SolidColorBrush(Colors.White);
+                wrapPanel.VerticalAlignment = VerticalAlignment.Top;
+                Grid.SetRow(wrapPanel, 1);
 
 
                 genresComboBox = new ComboBox();
@@ -146,7 +141,7 @@ namespace Library
                     genresComboBox.Items.Add(item);
 
                 }
-                stackPanel.Children.Add(genresComboBox);
+                wrapPanel.Children.Add(genresComboBox);
 
 
                 booksYearComboBox = new ComboBox();
@@ -166,7 +161,7 @@ namespace Library
                     booksYearComboBox.Items.Add(item);
 
                 }
-                stackPanel.Children.Add(booksYearComboBox);
+                wrapPanel.Children.Add(booksYearComboBox);
 
                 booksLanguageComboBox = new ComboBox();
                 booksLanguageComboBox.Name = $"BooksLanguageComboBox";
@@ -185,7 +180,7 @@ namespace Library
                     booksLanguageComboBox.Items.Add(item);
 
                 }
-                stackPanel.Children.Add(booksLanguageComboBox);
+                wrapPanel.Children.Add(booksLanguageComboBox);
 
                 authorsComboBox = new ComboBox();
                 authorsComboBox.Name = $"AuthorsComboBox";
@@ -204,7 +199,7 @@ namespace Library
                     authorsComboBox.Items.Add(item);
 
                 }
-                stackPanel.Children.Add(authorsComboBox);
+                wrapPanel.Children.Add(authorsComboBox);
 
 
                 publishersComboBox = new ComboBox();
@@ -224,43 +219,22 @@ namespace Library
                     publishersComboBox.Items.Add(item);
 
                 }
-                stackPanel.Children.Add(publishersComboBox);
+                wrapPanel.Children.Add(publishersComboBox);
 
 
-
-                /*for (int i = 0; i < filterNames.Length; i++)
-                {
-                    ComboBox comboBox = new ComboBox();
-                    comboBox.Name = $"{filterNames[i]}ComboBox";
-
-                }*/
             }
         }
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
         private void FilterButton_Click(object sender, RoutedEventArgs e)
         {
-            if (BookGrid.Children.Contains(stackPanel))
+            if (BookGrid.Children.Contains(wrapPanel))
             {
-                BookGrid.Children.Remove(stackPanel);
+                BookGrid.Children.Remove(wrapPanel);
             }
             else
             {
-                BookGrid.Children.Add(stackPanel);
+                BookGrid.Children.Add(wrapPanel);
                 //AddFilter();
             }
             //AddFilter();
@@ -268,6 +242,16 @@ namespace Library
 
         private void ApplyButton_Click(object sender, RoutedEventArgs e)
         {
+            sortSelectedItem = (ComboBoxItem)SortComboBox.Items[SortComboBox.SelectedIndex];
+            genresSelectedItem = (ComboBoxItem)genresComboBox.Items[genresComboBox.SelectedIndex];
+            booksYearSelectedItem = (ComboBoxItem)booksYearComboBox.Items[booksYearComboBox.SelectedIndex];
+            booksLanguageSelectedItem = (ComboBoxItem)booksLanguageComboBox.Items[booksLanguageComboBox.SelectedIndex];
+            authorsSelectedItem = (ComboBoxItem)authorsComboBox.Items[authorsComboBox.SelectedIndex];
+            publishersSelectedItem = (ComboBoxItem)publishersComboBox.Items[publishersComboBox.SelectedIndex];
+
+
+
+            BookCatalogFrame.Content = new BookCatalogPage(sortSelectedItem.Content.ToString(), genresSelectedItem.Content.ToString(), booksYearSelectedItem.Content.ToString(), booksLanguageSelectedItem.Content.ToString(), authorsSelectedItem.Content.ToString(), publishersSelectedItem.Content.ToString());
 
         }
     }
