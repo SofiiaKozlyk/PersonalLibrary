@@ -1,5 +1,6 @@
 ﻿using ClassLibrary;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -72,21 +73,39 @@ namespace Library
 
         private void TableDataGrid_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            TableDataGrid.Columns[0].IsReadOnly = true;
+            if (Table == "AddBook")
+            {
+                TableDataGrid.Columns[0].IsReadOnly = true;
+                TableDataGrid.Columns[1].IsReadOnly = true;
+            }
+            else
+            {
+                TableDataGrid.Columns[0].IsReadOnly = true;
+            }
+            
             if (Action == "Видалити")
             {
-
-
-
-                //string some = "";
-                //Book book = (Book)TableDataGrid.SelectedItem;
-                //MessageBox.Show($"{TableDataGrid.Columns.Count}", "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
-                //MessageBox.Show($"{book.Name}", "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
-                /*foreach (var selectedItem in TableDataGrid.SelectedItems)
+                using (ApplicationContext db = new ApplicationContext())
                 {
-                    some += selectedItem.ToString();
+                    var selectedObject = TableDataGrid.SelectedItem;
+                    string zeroColumnName = TableDataGrid.Columns[0].Header.ToString();
+                    var zeroColumnValue = selectedObject.GetType().GetProperty(zeroColumnName).GetValue(selectedObject, null);
+                    if (Table == "AddBook")
+                    {
+                        string firstColumnName = TableDataGrid.Columns[1].Header.ToString();
+                        var firstColumnValue = selectedObject.GetType().GetProperty(firstColumnName).GetValue(selectedObject, null);
+                        //MessageBox.Show($"{$"DELETE FROM [{Table}] WHERE {zeroColumnName} = {zeroColumnValue} AND {firstColumnName} = {firstColumnValue}"}", "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
+                        db.Database.ExecuteSqlRaw($"DELETE FROM [{Table}] WHERE {zeroColumnName} = {zeroColumnValue} AND {firstColumnName} = {firstColumnValue}");
+
+                    }
+                    else
+                    {
+                        //MessageBox.Show($"DELETE FROM [{Table}] WHERE {zeroColumnName} = {zeroColumnValue}", "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
+                        db.Database.ExecuteSqlRaw($"DELETE FROM [{Table}] WHERE {zeroColumnName} = {zeroColumnValue}");
+                    }
+
                 }
-                MessageBox.Show($"{TableDataGrid.SelectedItems}", "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);*/
+                TableDataGrid.Items.Refresh();
 
             }   
         }
@@ -103,13 +122,17 @@ namespace Library
                     var zeroColumnValue = selectedObject.GetType().GetProperty(zeroColumnName).GetValue(selectedObject, null);
                     if(Table == "AddBook")
                     {
-                        string firstColumnName = TableDataGrid.Columns[0].Header.ToString();
+                        string firstColumnName = TableDataGrid.Columns[1].Header.ToString();
                         var firstColumnValue = selectedObject.GetType().GetProperty(firstColumnName).GetValue(selectedObject, null);
+                        //MessageBox.Show($"UPDATE [{Table}] SET {columnName} = '{editedValue}' WHERE {zeroColumnName} = {zeroColumnValue} AND {firstColumnName} = {firstColumnValue}", "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
+
                         db.Database.ExecuteSqlRaw($"UPDATE [{Table}] SET {columnName} = '{editedValue}' WHERE {zeroColumnName} = {zeroColumnValue} AND {firstColumnName} = {firstColumnValue}");
 
                     }
                     else
                     {
+
+                        //MessageBox.Show($"UPDATE [{Table}] SET {columnName} = '{editedValue}' WHERE {zeroColumnName} = {zeroColumnValue}", "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
                         db.Database.ExecuteSqlRaw($"UPDATE [{Table}] SET {columnName} = '{editedValue}' WHERE {zeroColumnName} = {zeroColumnValue}");
                     }
 
@@ -117,7 +140,6 @@ namespace Library
                     //MessageBox.Show($"UPDATE [{Table}] SET {columnName} = '{editedValue}' WHERE {zeroColumnName} = {zeroColumnValue}", "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
                    // db.Database.ExecuteSqlRaw($"UPDATE [{Table}] SET {columnName} = '{editedValue}' WHERE {zeroColumnName} = {zeroColumnValue}");
                 }
-                //TableDataGrid.Items.Refresh();
             }
             //int rowIndex = e.Row.GetIndex();
            // int colIndex = e.Column.DisplayIndex;
