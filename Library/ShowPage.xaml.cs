@@ -1,6 +1,8 @@
 ﻿using ClassLibrary;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -22,10 +24,12 @@ namespace Library
     public partial class ShowPage : Page
     {
         private string Table;
-        public ShowPage(string table)
+        private string Action;
+        public ShowPage(string table, string action)
         {
             InitializeComponent();
             Table = table;
+            Action = action;
             TableScrollViewer.HorizontalScrollBarVisibility = ScrollBarVisibility.Visible;
             TableDataGrid.ColumnWidth = 100;
             //TableDataGrid.ColumnWidth = DataGridLength.Auto;
@@ -69,29 +73,54 @@ namespace Library
         private void TableDataGrid_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             TableDataGrid.Columns[0].IsReadOnly = true;
-            //string some = "";
-            //Book book = (Book)TableDataGrid.SelectedItem;
-            //MessageBox.Show($"{TableDataGrid.Columns.Count}", "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
-            //MessageBox.Show($"{book.Name}", "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
-            /*foreach (var selectedItem in TableDataGrid.SelectedItems)
+            if (Action == "Видалити")
             {
-                some += selectedItem.ToString();
-            }
-            MessageBox.Show($"{TableDataGrid.SelectedItems}", "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);*/
+
+
+
+                //string some = "";
+                //Book book = (Book)TableDataGrid.SelectedItem;
+                //MessageBox.Show($"{TableDataGrid.Columns.Count}", "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
+                //MessageBox.Show($"{book.Name}", "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
+                /*foreach (var selectedItem in TableDataGrid.SelectedItems)
+                {
+                    some += selectedItem.ToString();
+                }
+                MessageBox.Show($"{TableDataGrid.SelectedItems}", "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);*/
+
+            }   
         }
         private void TableDataGrid_CellEditEnding(object sender, DataGridCellEditEndingEventArgs e)
         {
-            // Отримання індексів рядка та стовпця змінюваної комірки
-            int rowIndex = e.Row.GetIndex();
-            string columnName = e.Column.Header.ToString();
-            int colIndex = e.Column.DisplayIndex;
+            if(Action == "Змінити")
+            {
+                using (ApplicationContext db = new ApplicationContext())
+                {
+                    string columnName = e.Column.Header.ToString();
+                    string editedValue = (e.EditingElement as TextBox).Text;
+                    var selectedObject = TableDataGrid.SelectedItem;
+                    string zeroColumnName = TableDataGrid.Columns[0].Header.ToString();
+                    var zeroColumnValue = selectedObject.GetType().GetProperty(zeroColumnName).GetValue(selectedObject, null);
+                    if(Table == "AddBook")
+                    {
+                        string firstColumnName = TableDataGrid.Columns[0].Header.ToString();
+                        var firstColumnValue = selectedObject.GetType().GetProperty(firstColumnName).GetValue(selectedObject, null);
+                        db.Database.ExecuteSqlRaw($"UPDATE [{Table}] SET {columnName} = '{editedValue}' WHERE {zeroColumnName} = {zeroColumnValue} AND {firstColumnName} = {firstColumnValue}");
 
-            // Отримання значення зміненої комірки
-            object editedValue = (e.EditingElement as TextBox)?.Text;
-            MessageBox.Show($"{columnName}", "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
-            // Ваш код для обробки змін
-            //MessageBox.Show($"Змінено комірку в рядку {rowIndex}, стовпці {colIndex}. Нове значення: {editedValue}", "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
-            //Console.WriteLine($"Змінено комірку в рядку {rowIndex}, стовпці {colIndex}. Нове значення: {editedValue}");
+                    }
+                    else
+                    {
+                        db.Database.ExecuteSqlRaw($"UPDATE [{Table}] SET {columnName} = '{editedValue}' WHERE {zeroColumnName} = {zeroColumnValue}");
+                    }
+
+
+                    //MessageBox.Show($"UPDATE [{Table}] SET {columnName} = '{editedValue}' WHERE {zeroColumnName} = {zeroColumnValue}", "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
+                   // db.Database.ExecuteSqlRaw($"UPDATE [{Table}] SET {columnName} = '{editedValue}' WHERE {zeroColumnName} = {zeroColumnValue}");
+                }
+                //TableDataGrid.Items.Refresh();
+            }
+            //int rowIndex = e.Row.GetIndex();
+           // int colIndex = e.Column.DisplayIndex;
         }
 
     }

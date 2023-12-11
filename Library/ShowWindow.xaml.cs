@@ -24,16 +24,44 @@ namespace Library
         {
             InitializeComponent();
             TablesComboBox.SelectionChanged += TablesComboBox_SelectionChanged;
+            ActionsComboBox.SelectionChanged += ActionsComboBox_SelectionChanged;
             ComboBoxItem tableSelectedItem = (ComboBoxItem)TablesComboBox.Items[TablesComboBox.SelectedIndex];
-            DataGridFrame.Content = new ShowPage(tableSelectedItem.Content.ToString());
+            ComboBoxItem actionSelectedItem = (ComboBoxItem)ActionsComboBox.Items[ActionsComboBox.SelectedIndex];
+            DataGridFrame.Content = new ShowPage(tableSelectedItem.Content.ToString(), actionSelectedItem.Content.ToString());
         }
 
 
         private void TablesComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             ComboBoxItem tableSelectedItem = (ComboBoxItem)TablesComboBox.Items[TablesComboBox.SelectedIndex];
-            DataGridFrame.Content = new ShowPage(tableSelectedItem.Content.ToString());
+            ComboBoxItem actionSelectedItem = (ComboBoxItem)ActionsComboBox.Items[ActionsComboBox.SelectedIndex];
+            DataGridFrame.Content = new ShowPage(tableSelectedItem.Content.ToString(), actionSelectedItem.Content.ToString());
         }
+
+        private void ActionsComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            ComboBoxItem tableSelectedItem = (ComboBoxItem)TablesComboBox.Items[TablesComboBox.SelectedIndex];
+            if (ActionsComboBox.SelectedIndex == 3)
+            {
+                if(tableSelectedItem.Content.ToString() == "Author")
+                {
+                    DataGridFrame.Content = new AddAuthorPage();
+                }
+                //DataGridFrame.Content = new AddAuthorPage();
+            }
+            else
+            {
+                ComboBoxItem actionSelectedItem = (ComboBoxItem)ActionsComboBox.Items[ActionsComboBox.SelectedIndex];
+                DataGridFrame.Content = new ShowPage(tableSelectedItem.Content.ToString(), actionSelectedItem.Content.ToString());
+            }
+        }
+
+
+
+
+
+
+
 
     }
 }

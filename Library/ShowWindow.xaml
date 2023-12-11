@@ -10,10 +10,10 @@
     <Grid>
         <Grid>
             <Grid.RowDefinitions>
-                <RowDefinition Height="200" />
-                <RowDefinition Height="350" />
+                <RowDefinition Height="100" />
+                <RowDefinition Height="450" />
             </Grid.RowDefinitions>
-            <ComboBox x:Name="TablesComboBox" SelectedIndex="0" FontFamily="Segoe UI" FontSize="16" Margin="30,0,0,18" VerticalAlignment="Top" HorizontalAlignment="Left" Grid.Row="0">
+            <ComboBox x:Name="TablesComboBox" SelectedIndex="0" FontFamily="Segoe UI" FontSize="16" Margin="30,30,0,18" VerticalAlignment="Top" HorizontalAlignment="Left" Grid.Row="0">
                 <!--SelectionChanged="BookStatusComboBox_SelectionChanged"-->
                 <ComboBoxItem Content="Author"/>
                 <ComboBoxItem Content="Publisher"/>
@@ -22,7 +22,14 @@
                 <ComboBoxItem Content="Book"/>
                 <ComboBoxItem Content="AddBook"/>
             </ComboBox>
-            <Frame x:Name="DataGridFrame" Grid.Row="1">
+            <ComboBox x:Name="ActionsComboBox" SelectedIndex="0" FontFamily="Segoe UI" FontSize="16" Margin="130,30,0,18" VerticalAlignment="Top" HorizontalAlignment="Left" Grid.Row="0">
+                <!--SelectionChanged="BookStatusComboBox_SelectionChanged"-->
+                <ComboBoxItem Content="Переглянути"/>
+                <ComboBoxItem Content="Змінити"/>
+                <ComboBoxItem Content="Видалити"/>
+                <ComboBoxItem Content="Додати"/>
+            </ComboBox>
+            <Frame x:Name="DataGridFrame" Grid.Row="1" NavigationUIVisibility="Hidden">
                 
             </Frame>
             <!--<ScrollViewer x:Name="ScrollViewer" Grid.Row="1">
