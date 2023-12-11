@@ -48,6 +48,13 @@
                         <ComboBoxItem Content="Усі"/>
                         <ComboBoxItem Content="Заплановане"/>
                         <ComboBoxItem Content="Читаю"/>
+                        
+                        
+                        
+                        
+                        
+                        
+                        
                         <ComboBoxItem Content="Прочитане"/>
                         <ComboBoxItem Content="Улюблене"/>
                         <ComboBoxItem Content="Покинуте"/>

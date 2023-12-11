@@ -33,7 +33,12 @@ namespace Library
             /*BookCatalogWindow loginWindow = new BookCatalogWindow();
             this.Visibility = Visibility.Hidden;
             loginWindow.Show();*/
-            LoginWindow loginWindow = new LoginWindow();
+
+            /*LoginWindow loginWindow = new LoginWindow();
+            this.Visibility = Visibility.Hidden;
+            loginWindow.Show();*/
+
+            ShowWindow loginWindow = new ShowWindow();
             this.Visibility = Visibility.Hidden;
             loginWindow.Show();
         }
