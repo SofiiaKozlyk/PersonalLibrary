@@ -135,3 +135,16 @@ Insert into [AddBook] ([id_user], [id_book], [Status]) Values
 --('5', '3', 'Улюблене');
 Select * from [AddBook];
 Delete from AddBook where id_user = 1 and id_book = 1 and Status = 'Покинуте';
+
+
+
+Create proc procAddAuthor @firstName nchar(50), @lastName nchar(50), @birthday date, @country nchar(50) as
+Insert into [Author] ([FirstName], [LastName], [Birthday], [Country]) Values
+(@firstName, @lastName, @birthday, @country);
+
+
+
+
+Insert into [User] ([Login], [Password], [FirstName], [LastName], [Email], [Birthday], [RegistrationDate], [Status]) Values
+('Richi', 'ivy@richi04', 'Річард', 'Айві', 'ivy@gmail.com', '14.04.1970', '23.08.2023', 'Admin');
+Select * from [User];

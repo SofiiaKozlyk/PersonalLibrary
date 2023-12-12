@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.IO;
 using System.Linq;
+using System.Security.Policy;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
@@ -54,12 +55,61 @@ namespace Library
             {
                 Show(/*Sort*/);
             }
+            else if (window is BookSearchWindow)
+            {
+                BookSearchShow();
+            }
             //Show(/*Sort*/);
         }
-        /*public BookCatalogPage(User user)
+        private void BookSearchShow()
         {
-            MyBookShow();
-        }*/
+            using (ApplicationContext db = new ApplicationContext())
+            {
+                var books = new List<Book>();
+                books = db.Book.FromSqlRaw($"SELECT Book.* FROM Book " +
+                    $"INNER JOIN Genre ON Genre.id_genre = Book.id_genre " +
+                    $"INNER JOIN Author ON Author.id_author = Book.id_author " +
+                    $"INNER JOIN Publisher ON Publisher.id_publisher = Book.id_publisher " +
+                    $"WHERE Book.Name LIKE '%{Sort}%' OR Book.Description LIKE '%{Sort}%' OR " +
+                    $"Author.FirstName LIKE '%{Sort}%' OR Author.LastName LIKE '%{Sort}%' OR Genre.Name LIKE '%{Sort}%'").ToList();
+                textBoxes = new TextBox[books.Count];
+                string baseDirectory = AppContext.BaseDirectory;
+                int i = 0;
+                foreach (Book b in books)
+                {
+                    string fullPath = System.IO.Path.Combine(baseDirectory, "..", "..", "..", "..", b.Image);
+                    fullPath = System.IO.Path.GetFullPath(fullPath);
+                    CreateBookStackPanel(fullPath, i, b.Name);
+                    /*System.Windows.Controls.Image image = CreateImage(fullPath, i, b.Name);
+                    BookCatalogStackPanel.Children.Add(image);*/
+                    i++;
+                }
+            }
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         private void MyBookShow()
         {
             using (ApplicationContext db = new ApplicationContext())

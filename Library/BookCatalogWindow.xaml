@@ -9,7 +9,7 @@
         WindowStartupLocation="CenterScreen"
         WindowStyle="None">
     <Grid>
-        <Border Background="White" CornerRadius="20"/>
+        <!--<Border Background="White" CornerRadius="20"/>-->
         <Grid x:Name="BookGrid">
             <Grid.RowDefinitions>
                 <RowDefinition Height="100" />
@@ -29,7 +29,8 @@
                 <ComboBox x:Name="WindowComboBox" SelectedIndex="1" FontFamily="Segoe UI" FontSize="16" Margin="70,25,0,0" VerticalAlignment="Top" HorizontalAlignment="Right" Grid.Row="0" SelectionChanged="WindowComboBox_SelectionChanged">
                     <ComboBoxItem Content="Моя сторінка"/>
                     <ComboBoxItem Content="Каталог книг"/>
-
+                    <ComboBoxItem Content="Пошук"/>
+                    <ComboBoxItem Content="Сторінка адміністратора"/>
                 </ComboBox>
             </StackPanel>
             <Frame x:Name="BookCatalogFrame" Grid.Row="1" Background="AliceBlue" NavigationUIVisibility="Hidden">

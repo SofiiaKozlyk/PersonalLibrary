@@ -93,7 +93,14 @@ namespace Library
                 bookCatalogWindow.BookCatalogFrame.Content = new BookCatalogPage(sortSelectedItem.Content.ToString(), genresSelectedItem.Content.ToString(), booksYearSelectedItem.Content.ToString(), booksLanguageSelectedItem.Content.ToString(), authorsSelectedItem.Content.ToString(), publishersSelectedItem.Content.ToString(), bookCatalogWindow, User);
                 bookCatalogWindow.Show();
             }
-
+            else if (Window is BookSearchWindow)
+            {
+                BookSearchWindow bookSearchWindow = (BookSearchWindow)Window;
+                this.Visibility = Visibility.Hidden;
+                TextBox searchTextBox = bookSearchWindow.SearchText;
+                bookSearchWindow.BookCatalogFrame.Content = new BookCatalogPage(searchTextBox.Text, "Усі", "Усі", "Усі", "Усі", "Усі", bookSearchWindow, User);
+                bookSearchWindow.Show();
+            }
 
             /*this.Visibility = Visibility.Hidden;
             //ComboBoxItem selectedItem = (ComboBoxItem)this.window.SortComboBox.Items[this.window.SortComboBox.SelectedIndex];

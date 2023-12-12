@@ -20,7 +20,8 @@ namespace Library
     /// </summary>
     public partial class ShowWindow : Window
     {
-        public ShowWindow()
+        private User User;
+        public ShowWindow(User user)
         {
             InitializeComponent();
             //TablesComboBox.SelectionChanged += TablesComboBox_SelectionChanged;
@@ -28,8 +29,30 @@ namespace Library
             ComboBoxItem tableSelectedItem = (ComboBoxItem)TablesComboBox.Items[TablesComboBox.SelectedIndex];
             ComboBoxItem actionSelectedItem = (ComboBoxItem)ActionsComboBox.Items[ActionsComboBox.SelectedIndex];
             DataGridFrame.Content = new ShowPage(tableSelectedItem.Content.ToString(), actionSelectedItem.Content.ToString());
+            User = user;
         }
+        private void WindowComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (WindowComboBox.SelectedIndex == 1)
+            {
+                BookCatalogWindow bookCatalogWindow = new BookCatalogWindow(User);
+                this.Visibility = Visibility.Hidden;
+                bookCatalogWindow.Show();
+            }
+            else if (WindowComboBox.SelectedIndex == 0)
+            {
+                UserWindow userWindow = new UserWindow(User);
+                this.Visibility = Visibility.Hidden;
+                userWindow.Show();
+            }
+            else if (WindowComboBox.SelectedIndex == 2)
+            {
+                BookSearchWindow bookSearchWindow = new BookSearchWindow(User);
+                this.Visibility = Visibility.Hidden;
+                bookSearchWindow.Show();
+            }
 
+        }
 
         /*private void TablesComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {

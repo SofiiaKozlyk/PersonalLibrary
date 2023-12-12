@@ -34,7 +34,7 @@ namespace Library
                 user = db.User.FromSqlInterpolated($"SELECT * FROM [User] WHERE Login = {LoginText.Text} AND Password = {PasswordText.Text}").ToList();
                 if (user.Count > 0)
                 {
-                    MessageBox.Show("Користувача знайдено!", "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
+                   // MessageBox.Show("Користувача знайдено!", "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
                     UserWindow userWindow = new UserWindow(user[0]);
                     //userWindow.DataContext = user;
                     this.Visibility = Visibility.Hidden;

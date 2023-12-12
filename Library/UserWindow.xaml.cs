@@ -34,13 +34,22 @@ namespace Library
            // WindowComboBox.SelectionChanged += WindowComboBox_SelectionChanged;
             User = user;
             BookStatusComboBox.SelectionChanged += BookStatusComboBox_SelectionChanged;
-            UserLoginLabel.Content = $"{User.Login}";
-            UserFirstNameLabel.Content = $"{User.FirstName}";
-            UserLastNameLabel.Content = $"{User.LastName}";
-            UserBirthdayLabel.Content = $"{User.Birthday}";
-            UserRegistrationDateLabel.Content = $"{User.RegistrationDate}";
-            BookCatalogFrame.Content = new BookCatalogPage("Усі", "Усі", "Усі", "Усі", "Усі", "Усі", this, User);
-
+            if(User != null)
+            {
+                UserLoginLabel.Content = $"{User.Login}";
+                UserFirstNameLabel.Content = $"{User.FirstName}";
+                UserLastNameLabel.Content = $"{User.LastName}";
+                UserBirthdayLabel.Content = $"{User.Birthday}";
+                UserRegistrationDateLabel.Content = $"{User.RegistrationDate}";
+                BookCatalogFrame.Content = new BookCatalogPage("Усі", "Усі", "Усі", "Усі", "Усі", "Усі", this, User);
+                //MessageBox.Show($"{User.Status}", "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
+                if (User.Status.Trim() != "Admin")
+                {
+                    ComboBoxItem windowSelectedItem = (ComboBoxItem)WindowComboBox.Items[3];
+                    windowSelectedItem.IsEnabled = false;
+                }
+            }
+            
 
         }
         private void WindowComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -52,6 +61,19 @@ namespace Library
                 this.Visibility = Visibility.Hidden;
                 bookCatalogWindow.Show();
             }
+            else if (WindowComboBox.SelectedIndex == 2)
+            {
+                BookSearchWindow bookSearchWindow = new BookSearchWindow(User);
+                this.Visibility = Visibility.Hidden;
+                bookSearchWindow.Show();
+            }
+            else if (WindowComboBox.SelectedIndex == 3)
+            {
+                ShowWindow showWindow = new ShowWindow(User);
+                this.Visibility = Visibility.Hidden;
+                showWindow.Show();
+            }
+
         }
 
         private void BookStatusComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)

@@ -56,6 +56,11 @@ namespace Library
 
             BookCatalogFrame.Content = new BookCatalogPage(sortSelectedItem.Content.ToString(), genresSelectedItem.Content.ToString(), booksYearSelectedItem.Content.ToString(), booksLanguageSelectedItem.Content.ToString(), authorsSelectedItem.Content.ToString(), publishersSelectedItem.Content.ToString(), this, User);
             User = user;
+            if (User.Status.Trim() != "Admin")
+            {
+                ComboBoxItem windowSelectedItem = (ComboBoxItem)WindowComboBox.Items[3];
+                windowSelectedItem.IsEnabled = false;
+            }
             //AddFilter();
         }
         /*private void SortComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -264,6 +269,18 @@ namespace Library
                 UserWindow userWindow = new UserWindow(User);
                 this.Visibility = Visibility.Hidden;
                 userWindow.Show();
+            }
+            else if (WindowComboBox.SelectedIndex == 2)
+            {
+                BookSearchWindow bookSearchWindow = new BookSearchWindow(User);
+                this.Visibility = Visibility.Hidden;
+                bookSearchWindow.Show();
+            }
+            else if (WindowComboBox.SelectedIndex == 3)
+            {
+                ShowWindow showWindow = new ShowWindow(User);
+                this.Visibility = Visibility.Hidden;
+                showWindow.Show();
             }
         }
 

@@ -34,13 +34,13 @@ namespace Library
             this.Visibility = Visibility.Hidden;
             loginWindow.Show();*/
 
-            /*LoginWindow loginWindow = new LoginWindow();
-            this.Visibility = Visibility.Hidden;
-            loginWindow.Show();*/
-
-            ShowWindow loginWindow = new ShowWindow();
+            LoginWindow loginWindow = new LoginWindow();
             this.Visibility = Visibility.Hidden;
             loginWindow.Show();
+
+            /*ShowWindow loginWindow = new ShowWindow();
+            this.Visibility = Visibility.Hidden;
+            loginWindow.Show();*/
         }
         /*public void Show()
 {
