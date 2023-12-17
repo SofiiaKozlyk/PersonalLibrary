@@ -31,6 +31,7 @@
                     <ComboBoxItem Content="Каталог книг"/>
                     <ComboBoxItem Content="Пошук"/>
                     <ComboBoxItem Content="Сторінка адміністратора"/>
+                    <ComboBoxItem Content="Вийти"/>
                 </ComboBox>
             </StackPanel>
             <Frame x:Name="BookCatalogFrame" Grid.Row="1" Background="AliceBlue" NavigationUIVisibility="Hidden">

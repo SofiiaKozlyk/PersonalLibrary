@@ -28,7 +28,7 @@ namespace Library
             //ActionsComboBox.SelectionChanged += ActionsComboBox_SelectionChanged;
             ComboBoxItem tableSelectedItem = (ComboBoxItem)TablesComboBox.Items[TablesComboBox.SelectedIndex];
             ComboBoxItem actionSelectedItem = (ComboBoxItem)ActionsComboBox.Items[ActionsComboBox.SelectedIndex];
-            DataGridFrame.Content = new ShowPage(tableSelectedItem.Content.ToString(), actionSelectedItem.Content.ToString());
+            DataGridFrame.Content = new ShowPage(TableName(tableSelectedItem.Content.ToString()), actionSelectedItem.Content.ToString());
             User = user;
         }
         private void WindowComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -50,6 +50,12 @@ namespace Library
                 BookSearchWindow bookSearchWindow = new BookSearchWindow(User);
                 this.Visibility = Visibility.Hidden;
                 bookSearchWindow.Show();
+            }
+            else if (WindowComboBox.SelectedIndex == 4)
+            {
+                MainWindow mainWindow = new MainWindow();
+                this.Visibility = Visibility.Hidden;
+                mainWindow.Show();
             }
 
         }
@@ -84,17 +90,72 @@ namespace Library
             ComboBoxItem tableSelectedItem = (ComboBoxItem)TablesComboBox.Items[TablesComboBox.SelectedIndex];
             if (ActionsComboBox.SelectedIndex == 3)
             {
-                if (tableSelectedItem.Content.ToString() == "Author")
+                if (tableSelectedItem.Content.ToString() == "Автори")
                 {
                     DataGridFrame.Content = new AddAuthorPage();
                 }
+                else if (tableSelectedItem.Content.ToString() == "Видавництва")
+                {
+                    DataGridFrame.Content = new AddPublisherPage();
+                }
+                else if (tableSelectedItem.Content.ToString() == "Жанри")
+                {
+                    DataGridFrame.Content = new AddGenrePage();
+                }
+                else if (tableSelectedItem.Content.ToString() == "Книги")
+                {
+                    DataGridFrame.Content = new AddBookPage();
+                }
+                else
+                {
+                    MessageBox.Show("Ви не можете додавати користувачів та вибрані ними книги!", "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
+                    //return "AddBook";
+                }
+                //DataGridFrame.Content = new AddAuthorPage();
+            }
+            else if (ActionsComboBox.SelectedIndex == 4)
+            {
+                DataGridFrame.Content = new ShowStatisticsPage();
                 //DataGridFrame.Content = new AddAuthorPage();
             }
             else
             {
                 ComboBoxItem actionSelectedItem = (ComboBoxItem)ActionsComboBox.Items[ActionsComboBox.SelectedIndex];
-                DataGridFrame.Content = new ShowPage(tableSelectedItem.Content.ToString(), actionSelectedItem.Content.ToString());
+                DataGridFrame.Content = new ShowPage(TableName(tableSelectedItem.Content.ToString()), actionSelectedItem.Content.ToString());
             }
         }
+
+        private string TableName(string name)
+        {
+            if (name == "Автори")
+            {
+                return "Author";
+            }
+            else if (name == "Видавництва")
+            {
+                return "Publisher";
+            }
+            else if (name == "Жанри")
+            {
+                return "Genre";
+            }
+            else if (name == "Користувачі")
+            {
+                return "User";
+            }
+            else if (name == "Книги")
+            {
+                return "Book";
+            }
+            else
+            {
+                return "AddBook";
+            }
+        }
+
+
+
+
+
     }
 }

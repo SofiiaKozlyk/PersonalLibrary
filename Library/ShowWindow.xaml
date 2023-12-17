@@ -15,18 +15,19 @@
             </Grid.RowDefinitions>
             <ComboBox x:Name="TablesComboBox" SelectedIndex="0" FontFamily="Segoe UI" FontSize="16" Margin="30,30,0,18" VerticalAlignment="Top" HorizontalAlignment="Left" Grid.Row="0">
                 <!--SelectionChanged="BookStatusComboBox_SelectionChanged"-->
-                <ComboBoxItem Content="Author"/>
-                <ComboBoxItem Content="Publisher"/>
-                <ComboBoxItem Content="Genre"/>
-                <ComboBoxItem Content="User"/>
-                <ComboBoxItem Content="Book"/>
-                <ComboBoxItem Content="AddBook"/>
+                <ComboBoxItem Content="Автори"/>
+                <ComboBoxItem Content="Видавництва"/>
+                <ComboBoxItem Content="Жанри"/>
+                <ComboBoxItem Content="Користувачі"/>
+                <ComboBoxItem Content="Книги"/>
+                <ComboBoxItem Content="Додані книги"/>
             </ComboBox>
-            <ComboBox x:Name="ActionsComboBox" SelectedIndex="0" FontFamily="Segoe UI" FontSize="16" Margin="130,30,0,18" VerticalAlignment="Top" HorizontalAlignment="Left" Grid.Row="0">
+            <ComboBox x:Name="ActionsComboBox" SelectedIndex="0" FontFamily="Segoe UI" FontSize="16" Margin="150,30,0,18" VerticalAlignment="Top" HorizontalAlignment="Left" Grid.Row="0">
                 <ComboBoxItem Content="Переглянути"/>
                 <ComboBoxItem Content="Змінити"/>
                 <ComboBoxItem Content="Видалити"/>
                 <ComboBoxItem Content="Додати"/>
+                <ComboBoxItem Content="Статистика"/>
             </ComboBox>
             <Button Name="ApplyButton" Content="Застосувати" FontFamily="Segoe UI" FontSize="16" Margin="300,20,0,0" Height="50" 
                  Width="100" VerticalAlignment="Top" HorizontalAlignment="Left" Background="White" Foreground="Black" BorderThickness="0" Grid.Row="0" Click="ApplyButton_Click"/>
@@ -35,6 +36,7 @@
                 <ComboBoxItem Content="Каталог книг"/>
                 <ComboBoxItem Content="Пошук"/>
                 <ComboBoxItem Content="Сторінка адміністратора"/>
+                <ComboBoxItem Content="Вийти"/>
             </ComboBox>
             <Frame x:Name="DataGridFrame" Grid.Row="1" NavigationUIVisibility="Hidden">
                 

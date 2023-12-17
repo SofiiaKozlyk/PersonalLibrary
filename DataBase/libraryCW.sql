@@ -134,7 +134,7 @@ Insert into [AddBook] ([id_user], [id_book], [Status]) Values
 --('5', '4', 'Покинуте'),
 --('5', '3', 'Улюблене');
 Select * from [AddBook];
-Delete from AddBook where id_user = 1 and id_book = 1 and Status = 'Покинуте';
+Delete from AddBook where id_user = 2 and id_book = 2 and Status = 'Покинуте';
 
 
 
@@ -143,8 +143,51 @@ Insert into [Author] ([FirstName], [LastName], [Birthday], [Country]) Values
 (@firstName, @lastName, @birthday, @country);
 
 
+Create proc procAddPublisher @name nchar(50), @email nchar(50), @country nchar(50) as
+Insert into [Publisher] ([Name], [Email], [Country]) Values
+(@name, @email, @country);
+
+
+
+Create proc procAddGenre @name nchar(100), @description nchar(300) as
+Insert into [Genre] ([Name], [Description]) Values
+(@name, @description);
+
+
+
+Create proc procAddBook @image nchar(300), @name nchar(100), @description nchar(1000), @language nchar(50), 
+@publicationYear int, @idGenre int, @idPublisher int, @idAuthor int as
+Insert into [Book] ([Image], [Name], [Description], [Language], [PublicationYear], [id_genre], [id_publisher], [id_author]) Values
+(@image, @name, @description, @language, @publicationYear, @idGenre, @idPublisher, @idAuthor);
+
+
+
+
+Create proc procAddUser	@login nchar(50), @password nchar(50), @firstName nchar(50), @lastName nchar(50), @email nchar(50), @birthday date, @registrationDate date as
+Insert into [User] ([Login], [Password], [FirstName], [LastName], [Email], [Birthday], [RegistrationDate], [Status]) Values
+(@login, @password, @firstName, @lastName, @email, @birthday, @registrationDate, 'User');
+
+
+
+
+
+
+
+
+
 
 
 Insert into [User] ([Login], [Password], [FirstName], [LastName], [Email], [Birthday], [RegistrationDate], [Status]) Values
 ('Richi', 'ivy@richi04', 'Річард', 'Айві', 'ivy@gmail.com', '14.04.1970', '23.08.2023', 'Admin');
 Select * from [User];
+
+
+Alter proc procTopUsers as
+SELECT Top 3 [User].id_user as [Id], Count([AddBook].id_book) AS [Count] FROM [User] INNER JOIN [AddBook] ON [User].id_user = [AddBook].id_user 
+GROUP BY [User].id_user ORDER BY Count([AddBook].id_book) DESC;
+exec procTopUsers
+
+Alter proc procTopBook as
+SELECT  [Book].id_book as [Id], Count([AddBook].id_user) AS [Count] FROM [Book] INNER JOIN [AddBook] ON [Book].id_book = [AddBook].id_book 
+GROUP BY [Book].id_book ORDER BY Count([AddBook].id_user) DESC;
+exec procTopBook

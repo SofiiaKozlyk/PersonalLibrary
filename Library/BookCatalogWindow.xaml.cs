@@ -129,6 +129,37 @@ namespace Library
                 wrapPanel.VerticalAlignment = VerticalAlignment.Top;
                 Grid.SetRow(wrapPanel, 1);
 
+                Label genresLabel = new Label();
+                genresLabel.Content = "Жанр: ";
+                genresLabel.Height = 30;
+                genresLabel.Width = 150;
+                genresLabel.Margin = new Thickness(10, 10, 10, 10);
+                genresLabel.VerticalAlignment = VerticalAlignment.Top;
+                wrapPanel.Children.Add(genresLabel);
+
+                Label booksYearLabel = new Label();
+                booksYearLabel.Content = "Рік публікації: ";
+                booksYearLabel.Height = 30;
+                booksYearLabel.Width = 150;
+                booksYearLabel.Margin = new Thickness(10, 10, 10, 10);
+                booksYearLabel.VerticalAlignment = VerticalAlignment.Top;
+                wrapPanel.Children.Add(booksYearLabel);
+
+                Label booksLanguageLabel = new Label();
+                booksLanguageLabel.Content = "Мова: ";
+                booksLanguageLabel.Height = 30;
+                booksLanguageLabel.Width = 150;
+                booksLanguageLabel.Margin = new Thickness(10, 10, 10, 10);
+                booksLanguageLabel.VerticalAlignment = VerticalAlignment.Top;
+                wrapPanel.Children.Add(booksLanguageLabel);
+
+                Label authorsLabel = new Label();
+                authorsLabel.Content = "Автор: ";
+                authorsLabel.Height = 30;
+                authorsLabel.Width = 150;
+                authorsLabel.Margin = new Thickness(10, 10, 10, 10);
+                authorsLabel.VerticalAlignment = VerticalAlignment.Top;
+                wrapPanel.Children.Add(authorsLabel);
 
                 genresComboBox = new ComboBox();
                 genresComboBox.Name = $"GenresComboBox";
@@ -207,9 +238,16 @@ namespace Library
                 }
                 wrapPanel.Children.Add(authorsComboBox);
 
+                Label publishersLabel = new Label();
+                publishersLabel.Content = "Видавництво: ";
+                publishersLabel.Height = 30;
+                publishersLabel.Width = 150;
+                publishersLabel.Margin = new Thickness(10, 10, 500, 10);
+                publishersLabel.VerticalAlignment = VerticalAlignment.Top;
+                wrapPanel.Children.Add(publishersLabel);
 
                 publishersComboBox = new ComboBox();
-                publishersComboBox.Name = $"AuthorsComboBox";
+                publishersComboBox.Name = $"PublishersComboBox";
                 publishersComboBox.SelectedIndex = 0;
                 publishersComboBox.Height = 30;
                 publishersComboBox.Width = 150;
@@ -281,6 +319,12 @@ namespace Library
                 ShowWindow showWindow = new ShowWindow(User);
                 this.Visibility = Visibility.Hidden;
                 showWindow.Show();
+            }
+            else if (WindowComboBox.SelectedIndex == 4)
+            {
+                MainWindow mainWindow = new MainWindow();
+                this.Visibility = Visibility.Hidden;
+                mainWindow.Show();
             }
         }
 

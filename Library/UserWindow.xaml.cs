@@ -73,6 +73,12 @@ namespace Library
                 this.Visibility = Visibility.Hidden;
                 showWindow.Show();
             }
+            else if (WindowComboBox.SelectedIndex == 4)
+            {
+                MainWindow mainWindow = new MainWindow();
+                this.Visibility = Visibility.Hidden;
+                mainWindow.Show();
+            }
 
         }
 

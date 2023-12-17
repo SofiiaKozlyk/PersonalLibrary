@@ -10,6 +10,15 @@
     <Compile Update="AddAuthorPage.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Update="AddBookPage.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="AddGenrePage.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="AddPublisherPage.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Update="BookCatalogPage.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
@@ -28,6 +37,9 @@
     <Compile Update="ShowPage.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Update="ShowStatisticsPage.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Update="ShowWindow.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
@@ -37,6 +49,15 @@
   </ItemGroup>
   <ItemGroup>
     <Page Update="AddAuthorPage.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="AddBookPage.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="AddGenrePage.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="AddPublisherPage.xaml">
       <SubType>Designer</SubType>
     </Page>
     <Page Update="BookCatalogPage.xaml">
@@ -58,6 +79,9 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Update="ShowPage.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="ShowStatisticsPage.xaml">
       <SubType>Designer</SubType>
     </Page>
     <Page Update="ShowWindow.xaml">

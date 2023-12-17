@@ -12,20 +12,24 @@
                  HorizontalAlignment="Center" TextWrapping="Wrap" VerticalAlignment="Top" Width="400" BorderThickness="0" IsReadOnly="True" 
                  Margin="0, 15, 0, 0" FontFamily="Segoe UI" FontSize="16" TextAlignment="Center"/>
 
-        <Label Name="FirstNameLabel" Content="Ім'я:" FontFamily="Segoe UI" FontSize="16" Margin="130, 90, 0, 0" VerticalAlignment="Top" HorizontalAlignment="Left"/>
-        <TextBox Name="FirstNameText" FontFamily="Segoe UI" FontSize="16" Margin="300, 90, 0, 0" Height="30" 
+        <Label Name="FirstNameLabel" Content="Ім'я:" FontFamily="Segoe UI" FontSize="16" Margin="130, 70, 0, 0" VerticalAlignment="Top" HorizontalAlignment="Left"/>
+        <TextBox Name="FirstNameText" FontFamily="Segoe UI" FontSize="16" Margin="300, 70, 0, 0" Height="30" 
                  Width="200" VerticalAlignment="Top" HorizontalAlignment="Left"/>
 
-        <Label Name="LastNameLabel" Content="Прізвище:" FontFamily="Segoe UI" FontSize="16" Margin="130,160,0,0" VerticalAlignment="Top" HorizontalAlignment="Left"/>
-        <TextBox Name="LastNameText" FontFamily="Segoe UI" FontSize="16" Margin="300, 160, 0, 0" Height="30" 
+        <Label Name="LastNameLabel" Content="Прізвище:" FontFamily="Segoe UI" FontSize="16" Margin="130,130,0,0" VerticalAlignment="Top" HorizontalAlignment="Left"/>
+        <TextBox Name="LastNameText" FontFamily="Segoe UI" FontSize="16" Margin="300, 130, 0, 0" Height="30" 
                  Width="200" VerticalAlignment="Top" HorizontalAlignment="Left"/>
 
-        <Label Name="LoginLabel" Content="Логін:" FontFamily="Segoe UI" FontSize="16" Margin="130, 230, 0, 0" VerticalAlignment="Top" HorizontalAlignment="Left"/>
-        <TextBox Name="LoginText" FontFamily="Segoe UI" FontSize="16" Margin="300, 230, 0, 0" Height="30" 
+        <Label Name="LoginLabel" Content="Логін:" FontFamily="Segoe UI" FontSize="16" Margin="130, 190, 0, 0" VerticalAlignment="Top" HorizontalAlignment="Left"/>
+        <TextBox Name="LoginText" FontFamily="Segoe UI" FontSize="16" Margin="300, 190, 0, 0" Height="30" 
                  Width="200" VerticalAlignment="Top" HorizontalAlignment="Left"/>
 
-        <Label Name="PasswordLabel" Content="Пароль:" FontFamily="Segoe UI" FontSize="16" Margin="130, 300, 0, 0" VerticalAlignment="Top" HorizontalAlignment="Left"/>
-        <TextBox Name="PasswordText" FontFamily="Segoe UI" FontSize="16" Margin="300, 300, 0, 0" Height="30" 
+        <Label Name="PasswordLabel" Content="Пароль:" FontFamily="Segoe UI" FontSize="16" Margin="130, 250, 0, 0" VerticalAlignment="Top" HorizontalAlignment="Left"/>
+        <TextBox Name="PasswordText" FontFamily="Segoe UI" FontSize="16" Margin="300, 250, 0, 0" Height="30" 
+                 Width="200" VerticalAlignment="Top" HorizontalAlignment="Left"/>
+
+        <Label Name="EmailLabel" Content="Електронна адреса:" FontFamily="Segoe UI" FontSize="16" Margin="130, 310, 0, 0" VerticalAlignment="Top" HorizontalAlignment="Left"/>
+        <TextBox Name="EmailText" FontFamily="Segoe UI" FontSize="16" Margin="300, 310, 0, 0" Height="30" 
                  Width="200" VerticalAlignment="Top" HorizontalAlignment="Left"/>
 
         <Label Name="BirthdayLabel" Content="День народження:" FontFamily="Segoe UI" FontSize="16" Margin="130, 370, 0, 0" VerticalAlignment="Top" HorizontalAlignment="Left"/>
@@ -33,7 +37,7 @@
                  Width="200" VerticalAlignment="Top" HorizontalAlignment="Left"/>
 
         <Button Name="RegistrationButton" Content="Зареєструватися" FontFamily="Segoe UI" FontSize="16" Margin="250, 420, 0, 0" Height="50" 
-                 Width="200" VerticalAlignment="Top" HorizontalAlignment="Left"/>
+                 Width="200" VerticalAlignment="Top" HorizontalAlignment="Left" Click="RegistrationButton_Click"/>
 
         <Button Name="HasAccountButton" Content="У мене вже є акаунт" FontFamily="Segoe UI" FontSize="12" Margin="0,470,0,0" Height="50" 
                  Width="200" VerticalAlignment="Top" HorizontalAlignment="Center" Background="White" Foreground="Blue" BorderThickness="0" Click="HasAccountButton_Click"/>

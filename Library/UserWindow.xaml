@@ -29,6 +29,7 @@
                         <ComboBoxItem Content="Каталог книг"/>
                         <ComboBoxItem Content="Пошук"/>
                         <ComboBoxItem Content="Сторінка адміністратора"/>
+                        <ComboBoxItem Content="Вийти"/>
                     </ComboBox>
                     
 
