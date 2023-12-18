@@ -25,6 +25,5 @@ namespace ClassLibrary
             Birthday = birthday;
             Country = country;
         }
-
     }
 }

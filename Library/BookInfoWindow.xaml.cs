@@ -17,9 +17,6 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Library
 {
-    /// <summary>
-    /// Логика взаимодействия для BookInfoWindow.xaml
-    /// </summary>
     public partial class BookInfoWindow : Window
     {
         private Window Window;
@@ -45,29 +42,15 @@ namespace Library
                 BookGenre.Text = $"{genre[0].Name}";
                 List<ClassLibrary.Publisher> publisher = db.Publisher.FromSqlInterpolated($"SELECT * FROM [Publisher] WHERE id_publisher = {Book.id_publisher}").ToList();
                 BookPublisher.Text = $"{publisher[0].Name}";
-
-
                 List<AddBook> addBook = db.AddBook.FromSqlInterpolated($"SELECT * FROM [AddBook] WHERE id_user = {User.id_user} AND id_book = {Book.id_book}").ToList();
                 if (addBook.Count > 0)
                 {
                     AddButton.IsEnabled = false;
-                    //AddButton.Foreground = new SolidColorBrush(Colors.DarkGray);
                 }
-
-
             }
             BookDescription.Text = Book.Description;
             BookPublicationYear.Text = $"{Book.PublicationYear}";
             BookLanguage.Text = Book.Language;
-
-
-
-
-
-
-
-
-
         }
 
         private void ReturnButton_Click(object sender, RoutedEventArgs e)
@@ -101,44 +84,16 @@ namespace Library
                 bookSearchWindow.BookCatalogFrame.Content = new BookCatalogPage(searchTextBox.Text, "Усі", "Усі", "Усі", "Усі", "Усі", bookSearchWindow, User);
                 bookSearchWindow.Show();
             }
-
-            /*this.Visibility = Visibility.Hidden;
-            //ComboBoxItem selectedItem = (ComboBoxItem)this.window.SortComboBox.Items[this.window.SortComboBox.SelectedIndex];
-
-            ComboBoxItem sortSelectedItem = (ComboBoxItem)this.window.SortComboBox.Items[this.window.SortComboBox.SelectedIndex];
-            ComboBoxItem genresSelectedItem = (ComboBoxItem)this.window.genresComboBox.Items[this.window.genresComboBox.SelectedIndex];
-            ComboBoxItem booksYearSelectedItem = (ComboBoxItem)this.window.booksYearComboBox.Items[this.window.booksYearComboBox.SelectedIndex];
-            ComboBoxItem booksLanguageSelectedItem = (ComboBoxItem)this.window.booksLanguageComboBox.Items[this.window.booksLanguageComboBox.SelectedIndex];
-            ComboBoxItem authorsSelectedItem = (ComboBoxItem)this.window.authorsComboBox.Items[this.window.authorsComboBox.SelectedIndex];
-            ComboBoxItem publishersSelectedItem = (ComboBoxItem)this.window.publishersComboBox.Items[this.window.publishersComboBox.SelectedIndex];
-            this.window.BookCatalogFrame.Content = new BookCatalogPage(sortSelectedItem.Content.ToString(), genresSelectedItem.Content.ToString(), booksYearSelectedItem.Content.ToString(), booksLanguageSelectedItem.Content.ToString(), authorsSelectedItem.Content.ToString(), publishersSelectedItem.Content.ToString());
-
-
-
-            //this.window.BookCatalogFrame.Content = new BookCatalogPage(selectedItem.Content.ToString());
-            this.window.Show();*/
         }
-
         private void AddButton_Click(object sender, RoutedEventArgs e)
         {
             using (ApplicationContext db = new ApplicationContext())
             {
-                /*List<AddBook> addBook = db.AddBook.FromSqlInterpolated($"SELECT * FROM [AddBook] WHERE id_user = {User.id_user} AND id_book = {Book.id_book}").ToList();
-                if (!(addBook.Count > 0))
-                {
-                    AddButton.Foreground = new SolidColorBrush(Colors.DarkGray);
-                }
-                else
-                {
-                    ComboBoxItem bookStatusSelectedItem = (ComboBoxItem)BookStatusComboBox.Items[BookStatusComboBox.SelectedIndex];
-                    db.Database.ExecuteSqlRaw($"INSERT INTO [AddBook] ([id_user], [id_book], [Status]) Values ('{User.id_user}', '{Book.id_book}', '{bookStatusSelectedItem.Content}')");
-                }*/
                 ComboBoxItem bookStatusSelectedItem = (ComboBoxItem)BookStatusComboBox.Items[BookStatusComboBox.SelectedIndex];
                 db.Database.ExecuteSqlRaw($"INSERT INTO [AddBook] ([id_user], [id_book], [Status]) Values ('{User.id_user}', '{Book.id_book}', '{bookStatusSelectedItem.Content}')");
                 AddButton.IsEnabled = false;
             }
         }
-
         private void BookStatusComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             using (ApplicationContext db = new ApplicationContext())
@@ -147,10 +102,7 @@ namespace Library
                 {
                     ComboBoxItem bookStatusSelectedItem = (ComboBoxItem)BookStatusComboBox.Items[BookStatusComboBox.SelectedIndex];
                     db.Database.ExecuteSqlRaw($"UPDATE [AddBook] SET Status = '{bookStatusSelectedItem.Content}' WHERE id_user = {User.id_user} AND id_book = {Book.id_book}");
-
                 }
-                /*ComboBoxItem bookStatusSelectedItem = (ComboBoxItem)BookStatusComboBox.Items[BookStatusComboBox.SelectedIndex];
-                db.Database.ExecuteSqlRaw($"UPDATE [AddBook] SET Status = '{bookStatusSelectedItem.Content}' WHERE id_user = {User.id_user} AND id_book = {Book.id_book}");*/
             }
         }
     }

@@ -19,9 +19,6 @@ using System.Windows.Shapes;
 
 namespace Library
 {
-    /// <summary>
-    /// Логика взаимодействия для ShowPage.xaml
-    /// </summary>
     public partial class ShowPage : Page
     {
         private string Table;
@@ -33,7 +30,6 @@ namespace Library
             Action = action;
             TableScrollViewer.HorizontalScrollBarVisibility = ScrollBarVisibility.Visible;
             TableDataGrid.ColumnWidth = 100;
-            //TableDataGrid.ColumnWidth = DataGridLength.Auto;
             TableDataGrid.CellEditEnding += TableDataGrid_CellEditEnding;
             ShowTable();
         }
@@ -65,12 +61,8 @@ namespace Library
                 {
                     TableDataGrid.ItemsSource = db.AddBook.ToList();
                 }
-
-                //TableDataGrid.ItemsSource = db.Book.ToList();
             }
-
         }
-
         private void TableDataGrid_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (Table == "AddBook")
@@ -82,7 +74,6 @@ namespace Library
             {
                 TableDataGrid.Columns[0].IsReadOnly = true;
             }
-            
             if (Action == "Видалити")
             {
                 using (ApplicationContext db = new ApplicationContext())
@@ -94,19 +85,14 @@ namespace Library
                     {
                         string firstColumnName = TableDataGrid.Columns[1].Header.ToString();
                         var firstColumnValue = selectedObject.GetType().GetProperty(firstColumnName).GetValue(selectedObject, null);
-                        //MessageBox.Show($"{$"DELETE FROM [{Table}] WHERE {zeroColumnName} = {zeroColumnValue} AND {firstColumnName} = {firstColumnValue}"}", "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
                         db.Database.ExecuteSqlRaw($"DELETE FROM [{Table}] WHERE {zeroColumnName} = {zeroColumnValue} AND {firstColumnName} = {firstColumnValue}");
-
                     }
                     else
                     {
-                        //MessageBox.Show($"DELETE FROM [{Table}] WHERE {zeroColumnName} = {zeroColumnValue}", "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
                         db.Database.ExecuteSqlRaw($"DELETE FROM [{Table}] WHERE {zeroColumnName} = {zeroColumnValue}");
                     }
-
                 }
                 TableDataGrid.Items.Refresh();
-
             }   
         }
         private void TableDataGrid_CellEditEnding(object sender, DataGridCellEditEndingEventArgs e)
@@ -124,26 +110,14 @@ namespace Library
                     {
                         string firstColumnName = TableDataGrid.Columns[1].Header.ToString();
                         var firstColumnValue = selectedObject.GetType().GetProperty(firstColumnName).GetValue(selectedObject, null);
-                        //MessageBox.Show($"UPDATE [{Table}] SET {columnName} = '{editedValue}' WHERE {zeroColumnName} = {zeroColumnValue} AND {firstColumnName} = {firstColumnValue}", "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
-
                         db.Database.ExecuteSqlRaw($"UPDATE [{Table}] SET {columnName} = '{editedValue}' WHERE {zeroColumnName} = {zeroColumnValue} AND {firstColumnName} = {firstColumnValue}");
-
                     }
                     else
                     {
-
-                        //MessageBox.Show($"UPDATE [{Table}] SET {columnName} = '{editedValue}' WHERE {zeroColumnName} = {zeroColumnValue}", "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
                         db.Database.ExecuteSqlRaw($"UPDATE [{Table}] SET {columnName} = '{editedValue}' WHERE {zeroColumnName} = {zeroColumnValue}");
                     }
-
-
-                    //MessageBox.Show($"UPDATE [{Table}] SET {columnName} = '{editedValue}' WHERE {zeroColumnName} = {zeroColumnValue}", "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
-                   // db.Database.ExecuteSqlRaw($"UPDATE [{Table}] SET {columnName} = '{editedValue}' WHERE {zeroColumnName} = {zeroColumnValue}");
                 }
             }
-            //int rowIndex = e.Row.GetIndex();
-           // int colIndex = e.Column.DisplayIndex;
         }
-
     }
 }

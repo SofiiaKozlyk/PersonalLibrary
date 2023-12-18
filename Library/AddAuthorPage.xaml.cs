@@ -19,16 +19,12 @@ using System.Windows.Shapes;
 
 namespace Library
 {
-    /// <summary>
-    /// Логика взаимодействия для AddAuthorPage.xaml
-    /// </summary>
     public partial class AddAuthorPage : Page
     {
         public AddAuthorPage()
         {
             InitializeComponent();
         }
-
         private void AddButton_Click(object sender, RoutedEventArgs e)
         {
             using (ApplicationContext db = new ApplicationContext())
@@ -69,30 +65,12 @@ namespace Library
                 else
                 {
                     db.Database.ExecuteSqlRaw($"EXEC procAddAuthor @firstName = \'{FirstNameText.Text}\', @lastName = \'{LastNameText.Text}\', @birthday = \'{BirthdayText.Text}\', @country = \'{CountryText.Text}\'");
-                    
                 }
-
-
             }
-
-
-
-
-
-
-
         }
-
         static bool IsValidStr(string str, string pattern)
         {
             return Regex.IsMatch(str, pattern);
         }
-
-
-
-
-
-
-
     }
 }

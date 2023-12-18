@@ -15,17 +15,12 @@ using System.Windows.Shapes;
 
 namespace Library
 {
-    /// <summary>
-    /// Логика взаимодействия для ShowWindow.xaml
-    /// </summary>
     public partial class ShowWindow : Window
     {
         private User User;
         public ShowWindow(User user)
         {
             InitializeComponent();
-            //TablesComboBox.SelectionChanged += TablesComboBox_SelectionChanged;
-            //ActionsComboBox.SelectionChanged += ActionsComboBox_SelectionChanged;
             ComboBoxItem tableSelectedItem = (ComboBoxItem)TablesComboBox.Items[TablesComboBox.SelectedIndex];
             ComboBoxItem actionSelectedItem = (ComboBoxItem)ActionsComboBox.Items[ActionsComboBox.SelectedIndex];
             DataGridFrame.Content = new ShowPage(TableName(tableSelectedItem.Content.ToString()), actionSelectedItem.Content.ToString());
@@ -57,34 +52,7 @@ namespace Library
                 this.Visibility = Visibility.Hidden;
                 mainWindow.Show();
             }
-
         }
-
-        /*private void TablesComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
-        {
-            ComboBoxItem tableSelectedItem = (ComboBoxItem)TablesComboBox.Items[TablesComboBox.SelectedIndex];
-            ComboBoxItem actionSelectedItem = (ComboBoxItem)ActionsComboBox.Items[ActionsComboBox.SelectedIndex];
-            DataGridFrame.Content = new ShowPage(tableSelectedItem.Content.ToString(), actionSelectedItem.Content.ToString());
-        }
-
-        private void ActionsComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
-        {
-            ComboBoxItem tableSelectedItem = (ComboBoxItem)TablesComboBox.Items[TablesComboBox.SelectedIndex];
-            if (ActionsComboBox.SelectedIndex == 3)
-            {
-                if(tableSelectedItem.Content.ToString() == "Author")
-                {
-                    DataGridFrame.Content = new AddAuthorPage();
-                }
-                //DataGridFrame.Content = new AddAuthorPage();
-            }
-            else
-            {
-                ComboBoxItem actionSelectedItem = (ComboBoxItem)ActionsComboBox.Items[ActionsComboBox.SelectedIndex];
-                DataGridFrame.Content = new ShowPage(tableSelectedItem.Content.ToString(), actionSelectedItem.Content.ToString());
-            }
-        }*/
-
         private void ApplyButton_Click(object sender, RoutedEventArgs e)
         {
             ComboBoxItem tableSelectedItem = (ComboBoxItem)TablesComboBox.Items[TablesComboBox.SelectedIndex];
@@ -109,14 +77,11 @@ namespace Library
                 else
                 {
                     MessageBox.Show("Ви не можете додавати користувачів та вибрані ними книги!", "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
-                    //return "AddBook";
                 }
-                //DataGridFrame.Content = new AddAuthorPage();
             }
             else if (ActionsComboBox.SelectedIndex == 4)
             {
                 DataGridFrame.Content = new ShowStatisticsPage();
-                //DataGridFrame.Content = new AddAuthorPage();
             }
             else
             {
@@ -124,7 +89,6 @@ namespace Library
                 DataGridFrame.Content = new ShowPage(TableName(tableSelectedItem.Content.ToString()), actionSelectedItem.Content.ToString());
             }
         }
-
         private string TableName(string name)
         {
             if (name == "Автори")
@@ -152,10 +116,5 @@ namespace Library
                 return "AddBook";
             }
         }
-
-
-
-
-
     }
 }

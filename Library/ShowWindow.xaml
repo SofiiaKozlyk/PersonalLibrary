@@ -6,7 +6,8 @@
         xmlns:local="clr-namespace:Library"
         mc:Ignorable="d"
         Title="ShowWindow" Height="550" Width="700"
-        WindowStartupLocation="CenterScreen">
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None">
     <Grid>
         <Grid>
             <Grid.RowDefinitions>

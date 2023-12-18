@@ -15,9 +15,6 @@ using System.Windows.Shapes;
 
 namespace Library
 {
-    /// <summary>
-    /// Логика взаимодействия для BookSearchWindow.xaml
-    /// </summary>
     public partial class BookSearchWindow : Window
     {
         private User User;
@@ -31,12 +28,10 @@ namespace Library
                 windowSelectedItem.IsEnabled = false;
             }
         }
-
         private void SearchButton_Click(object sender, RoutedEventArgs e)
         {
             BookCatalogFrame.Content = new BookCatalogPage(SearchText.Text, "Усі", "Усі", "Усі", "Усі", "Усі", this, User);
         }
-
         private void WindowComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (WindowComboBox.SelectedIndex == 0)

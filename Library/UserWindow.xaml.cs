@@ -17,9 +17,6 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Library
 {
-    /// <summary>
-    /// Логика взаимодействия для UserWindow.xaml
-    /// </summary>
     public partial class UserWindow : Window
     {
         private User User;
@@ -27,11 +24,6 @@ namespace Library
         public UserWindow(User user)
         {
             InitializeComponent();
-            /*LoginWindow login = (LoginWindow)Application.Current.Windows.OfType<LoginWindow>().FirstOrDefault();
-            FirstNameLabel.Content = $"{login.user[0].FirstName}";
-            LastNameLabel.Content = $"{login.user[0].LastName}";*/
-            //WindowComboBox.SelectedIndex = 0;
-           // WindowComboBox.SelectionChanged += WindowComboBox_SelectionChanged;
             User = user;
             BookStatusComboBox.SelectionChanged += BookStatusComboBox_SelectionChanged;
             if(User != null)
@@ -42,19 +34,15 @@ namespace Library
                 UserBirthdayLabel.Content = $"{User.Birthday}";
                 UserRegistrationDateLabel.Content = $"{User.RegistrationDate}";
                 BookCatalogFrame.Content = new BookCatalogPage("Усі", "Усі", "Усі", "Усі", "Усі", "Усі", this, User);
-                //MessageBox.Show($"{User.Status}", "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
                 if (User.Status.Trim() != "Admin")
                 {
                     ComboBoxItem windowSelectedItem = (ComboBoxItem)WindowComboBox.Items[3];
                     windowSelectedItem.IsEnabled = false;
                 }
             }
-            
-
         }
         private void WindowComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            // windowSelectedItem = (ComboBoxItem)WindowComboBox.Items[WindowComboBox.SelectedIndex];
             if (WindowComboBox.SelectedIndex == 1)
             {
                 BookCatalogWindow bookCatalogWindow = new BookCatalogWindow(User);
@@ -79,9 +67,7 @@ namespace Library
                 this.Visibility = Visibility.Hidden;
                 mainWindow.Show();
             }
-
         }
-
         private void BookStatusComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             ComboBoxItem bookStatusSelectedItem = (ComboBoxItem)BookStatusComboBox.Items[BookStatusComboBox.SelectedIndex];

@@ -17,9 +17,6 @@ using System.Windows.Shapes;
 
 namespace Library
 {
-    /// <summary>
-    /// Логика взаимодействия для ShowStatisticsPage.xaml
-    /// </summary>
     public partial class ShowStatisticsPage : Page
     {
         public ShowStatisticsPage()
@@ -32,9 +29,10 @@ namespace Library
                 {
                     List<User> topUser1 = db.User.FromSqlRaw($"Select * FROM [User] Where id_user = {topUsers[0].Id}").ToList();
                     List<User> topUser2 = db.User.FromSqlRaw($"Select * FROM [User] Where id_user = {topUsers[1].Id}").ToList();
+                    List<User> topUser3 = db.User.FromSqlRaw($"Select * FROM [User] Where id_user = {topUsers[2].Id}").ToList();
                     TopUser1Label.Content += $"{topUser1[0].FirstName.Trim()} {topUser1[0].LastName.Trim()}";
                     TopUser2Label.Content += $"{topUser2[0].FirstName.Trim()} {topUser2[0].LastName.Trim()}";
-                    //TopUser2Label.Content += $"{topUser2[0].FirstName} {topUser2[0].LastName}";
+                    TopUser3Label.Content += $"{topUser3[0].FirstName.Trim()} {topUser3[0].LastName.Trim()}";
                 }
                 List<Statistics> topBooks = db.Statistics.FromSqlRaw($"EXEC procTopBook").ToList();
                 if(topBooks.Count > 0)

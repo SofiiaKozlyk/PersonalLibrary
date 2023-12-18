@@ -18,9 +18,6 @@ using System.Windows.Shapes;
 
 namespace Library
 {
-    /// <summary>
-    /// Логика взаимодействия для AddBookPage.xaml
-    /// </summary>
     public partial class AddBookPage : Page
     {
         public AddBookPage()
@@ -28,7 +25,6 @@ namespace Library
             InitializeComponent();
             AddComboBoxItems();
         }
-
         private void AddComboBoxItems()
         {
             using (ApplicationContext db = new ApplicationContext())
@@ -56,10 +52,6 @@ namespace Library
                 }
             }
         }
-
-
-
-
         private void AddButton_Click(object sender, RoutedEventArgs e)
         {
             using (ApplicationContext db = new ApplicationContext())
@@ -67,7 +59,7 @@ namespace Library
                 List<Book> bookList = new List<Book>();
                 bookList = db.Book.FromSqlRaw($"SELECT * FROM Book WHERE Name = \'{NameText.Text}\'").ToList();
                 string namePattern = @"^[А-ЩЬЮЯҐЄIІЇ][а-щьюяґєії']*$";
-                string datePattern = @"^(0[1-9]|[12][0-9]|3[01])\.(0[1-9]|1[0-2])\.\d{4}$";
+                string imagePattern = @"^Images\/[a-zA-Z0-9_-]+\.(png|jpg|jpeg|gif)$";
                 if (string.IsNullOrEmpty(ImageText.Text) ||
                     string.IsNullOrEmpty(NameText.Text) ||
                    string.IsNullOrEmpty(DescriptionText.Text) ||
@@ -76,25 +68,17 @@ namespace Library
                 {
                     MessageBox.Show("Заповніть усі поля!", "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
                 }
-                else if (!IsValidStr(ImageText.Text, namePattern))
+                else if (!IsValidStr(ImageText.Text, imagePattern))
                 {
-                    MessageBox.Show("Ви неправильно ввели ім'я автора!", "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
-                }
-                else if (!IsValidStr(NameText.Text, namePattern))
-                {
-                    MessageBox.Show("Ви неправильно ввели прізвище автора!", "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show("Ви неправильно ввели шлях до зображення!", "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
                 }
                 else if (!IsValidStr(LanguageText.Text, namePattern))
                 {
                     MessageBox.Show("Ви неправильно ввели мову!", "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
                 }
-                else if (!IsValidStr(PublicationYearText.Text, namePattern))
-                {
-                    MessageBox.Show("Ви неправильно ввели рік публікації!", "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
-                }
                 else if (bookList.Count > 0)
                 {
-                    MessageBox.Show("Такий автор вже існує!", "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show("Така книга вже існує!", "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
                 }
                 else
                 {
@@ -110,29 +94,12 @@ namespace Library
                         $"@description = \'{DescriptionText.Text}\', @language = \'{LanguageText.Text}\', " +
                         $"@publicationYear = '{PublicationYearText.Text}', @idGenre = '{genres[0].id_genre}', " +
                         $"@idPublisher = '{publishers[0].id_publisher}', @idAuthor = '{authors[0].id_author}'");
-
                 }
-
-
             }
-
-
-
         }
-
-
-
         static bool IsValidStr(string str, string pattern)
         {
             return Regex.IsMatch(str, pattern);
         }
-
-
-
-
-
-
-
-
     }
 }

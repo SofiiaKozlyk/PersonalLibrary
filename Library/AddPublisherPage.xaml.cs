@@ -18,16 +18,12 @@ using System.Windows.Shapes;
 
 namespace Library
 {
-    /// <summary>
-    /// Логика взаимодействия для AddPublisherPage.xaml
-    /// </summary>
     public partial class AddPublisherPage : Page
     {
         public AddPublisherPage()
         {
             InitializeComponent();
         }
-
         private void AddButton_Click(object sender, RoutedEventArgs e)
         {
             using (ApplicationContext db = new ApplicationContext())
@@ -41,10 +37,6 @@ namespace Library
                     string.IsNullOrEmpty(CountryText.Text))
                 {
                     MessageBox.Show("Заповніть усі поля!", "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
-                }
-                else if (!IsValidStr(NameText.Text, namePattern))
-                {
-                    MessageBox.Show("Ви неправильно ввели назву видавництва!", "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
                 }
                 else if (!IsValidStr(EmailText.Text, emailPattern))
                 {
@@ -61,23 +53,12 @@ namespace Library
                 else
                 {
                     db.Database.ExecuteSqlRaw($"EXEC procAddPublisher @name = \'{NameText.Text}\', @email = \'{EmailText.Text}\', @country = \'{CountryText.Text}\'");
-
                 }
-
-
             }
         }
-
-
         static bool IsValidStr(string str, string pattern)
         {
             return Regex.IsMatch(str, pattern);
         }
-
-
-
-
-
-
     }
 }

@@ -17,9 +17,6 @@ using static System.Net.Mime.MediaTypeNames;
 
 namespace Library
 {
-    /// <summary>
-    /// Логика взаимодействия для LoginWindow.xaml
-    /// </summary>
     public partial class LoginWindow : Window
     {
         public LoginWindow()
@@ -34,21 +31,18 @@ namespace Library
                 user = db.User.FromSqlInterpolated($"SELECT * FROM [User] WHERE Login = {LoginText.Text} AND Password = {PasswordText.Text}").ToList();
                 if (user.Count > 0)
                 {
-                   // MessageBox.Show("Користувача знайдено!", "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show("Користувача знайдено!", "Успішно", MessageBoxButton.OK, MessageBoxImage.Information);
                     UserWindow userWindow = new UserWindow(user[0]);
-                    //userWindow.DataContext = user;
                     this.Visibility = Visibility.Hidden;
                     userWindow.Show();
                 }
                 else
                 {
-                    MessageBox.Show("Користувача немає!", "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show("Такого користувача немає!", "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
                     return;
                 }
-
             }
         }
-
         private void NotHasAccountButton_Click(object sender, RoutedEventArgs e)
         {
             MainWindow mainWindow = new MainWindow();

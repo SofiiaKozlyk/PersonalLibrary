@@ -24,9 +24,6 @@ using Application = System.Windows.Application;
 
 namespace Library
 {
-    /// <summary>
-    /// Логика взаимодействия для BookCatalogPage.xaml
-    /// </summary>
     public partial class BookCatalogPage : Page
     {
         private TextBox[] textBoxes;
@@ -53,13 +50,12 @@ namespace Library
             }
             else if(window is BookCatalogWindow)
             {
-                Show(/*Sort*/);
+                Show();
             }
             else if (window is BookSearchWindow)
             {
                 BookSearchShow();
             }
-            //Show(/*Sort*/);
         }
         private void BookSearchShow()
         {
@@ -80,36 +76,10 @@ namespace Library
                     string fullPath = System.IO.Path.Combine(baseDirectory, "..", "..", "..", "..", b.Image);
                     fullPath = System.IO.Path.GetFullPath(fullPath);
                     CreateBookStackPanel(fullPath, i, b.Name);
-                    /*System.Windows.Controls.Image image = CreateImage(fullPath, i, b.Name);
-                    BookCatalogStackPanel.Children.Add(image);*/
                     i++;
                 }
             }
         }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
         private void MyBookShow()
         {
             using (ApplicationContext db = new ApplicationContext())
@@ -118,16 +88,11 @@ namespace Library
                 if(Sort == "Усі")
                 {
                     books = db.Book.FromSqlRaw($"SELECT Book.* FROM Book INNER JOIN AddBook ON AddBook.id_book = Book.id_book WHERE AddBook.id_user = {User.id_user}").ToList();
-
                 }
                 else
                 {
                     books = db.Book.FromSqlRaw($"SELECT Book.* FROM Book INNER JOIN AddBook ON AddBook.id_book = Book.id_book WHERE AddBook.id_user = {User.id_user} AND AddBook.Status = \'{Sort}\'").ToList();
                 }
-
-
-                /*                var books = db.Book.FromSqlRaw($"SELECT Book.* FROM Book INNER JOIN AddBook ON AddBook.id_book = Book.id_book WHERE AddBook.id_user = {User.id_user}").ToList();
-                */
                 textBoxes = new TextBox[books.Count];
                 string baseDirectory = AppContext.BaseDirectory;
                 int i = 0;
@@ -136,29 +101,15 @@ namespace Library
                     string fullPath = System.IO.Path.Combine(baseDirectory, "..", "..", "..", "..", b.Image);
                     fullPath = System.IO.Path.GetFullPath(fullPath);
                     CreateBookStackPanel(fullPath, i, b.Name);
-                    /*System.Windows.Controls.Image image = CreateImage(fullPath, i, b.Name);
-                    BookCatalogStackPanel.Children.Add(image);*/
                     i++;
                 }
             }
         }
-
-
-
-
-        private void Show(/*string sort*/)
+        private void Show()
         {
             using (ApplicationContext db = new ApplicationContext())
             {
                 List<Book> books = new List<Book>();
-                /*if (Sort == "Від А до Я")
-                {
-                    books = db.Book.FromSqlRaw("SELECT * FROM Book ORDER BY Name ASC").ToList();
-                }
-                else if (Sort == "Від Я до А")
-                {
-                    books = db.Book.FromSqlRaw("SELECT * FROM Book ORDER BY Name DESC").ToList();
-                }*/
                 string sort, genre, year, language, author, publisher;
                 if(Genre == "Усі")
                 {
@@ -168,7 +119,6 @@ namespace Library
                 {
                     genre = $"WHERE Genre.Name = \'{Genre}\'";
                 }
-
                 if (Year == "Усі")
                 {
                     year = "";
@@ -181,7 +131,6 @@ namespace Library
                 {
                     year = $"AND Book.PublicationYear = {Year}";
                 }
-
                 if (Language == "Усі")
                 {
                     language = "";
@@ -194,8 +143,6 @@ namespace Library
                 {
                     language = $"AND Book.Language = \'{Language}\'";
                 }
-
-
                 if (Author == "Усі")
                 {
                     author = "";
@@ -210,7 +157,6 @@ namespace Library
                     string[] authorNames = Author.Split(' ');
                     author = $"AND Author.LastName = \'{authorNames[0]}\' AND Author.FirstName = \'{authorNames[1]}\'";
                 }
-
                 if (Publisher == "Усі")
                 {
                     publisher = "";
@@ -226,23 +172,12 @@ namespace Library
                 if (Sort == "Від А до Я")
                 {
                     sort = "ASC";
-                    //books = db.Book.FromSqlRaw("SELECT * FROM Book ORDER BY Name ASC").ToList();
                 }
                 else
                 {
                     sort = "DESC";
                 }
-               // string query = $"SELECT * FROM Book INNER JOIN Genre ON Genre.id_genre = Book.id_genre INNER JOIN Author ON Author.id_author = Book.id_author INNER JOIN Publisher ON Publisher.id_publisher = Book.id_publisher {genre} {year} {language} {author} {publisher} ORDER BY Book.Name {sort}";
-               // MessageBox.Show($"{query}", "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
                 books = db.Book.FromSqlRaw($"SELECT Book.* FROM Book INNER JOIN Genre ON Genre.id_genre = Book.id_genre INNER JOIN Author ON Author.id_author = Book.id_author INNER JOIN Publisher ON Publisher.id_publisher = Book.id_publisher {genre} {year} {language} {author} {publisher} ORDER BY Book.Name {sort}").ToList();
-
-
-
-
-
-
-
-                //var books = db.Book.FromSqlRaw("SELECT * FROM Book").ToList();
                 textBoxes = new TextBox[books.Count];
                 string baseDirectory = AppContext.BaseDirectory;
                 int i = 0;
@@ -251,14 +186,11 @@ namespace Library
                     string fullPath = System.IO.Path.Combine(baseDirectory, "..", "..", "..", "..", b.Image);
                     fullPath = System.IO.Path.GetFullPath(fullPath);
                     CreateBookStackPanel(fullPath, i, b.Name);
-                    /*System.Windows.Controls.Image image = CreateImage(fullPath, i, b.Name);
-                    BookCatalogStackPanel.Children.Add(image);*/
                     i++;
                 }
-
             }
         }
-        public /*System.Windows.Controls.Image*/ void CreateBookStackPanel(string url, int i, string text)
+        public void CreateBookStackPanel(string url, int i, string text)
         {
             var stackPanel = new StackPanel();
             stackPanel.Name = $"StackPanel{i}";
@@ -300,7 +232,6 @@ namespace Library
             stackPanel.Children.Add(textBoxes[i]);
             stackPanel.Children.Add(button);
             BookCatalogStackPanel.Children.Add(border);
-            //return image;
         }
         private void Button_Click(object sender, RoutedEventArgs e)
         {
@@ -314,13 +245,9 @@ namespace Library
                     Window parentWindow = Window.GetWindow(this);
                     var bookInfoWindow = new BookInfoWindow(book[0], parentWindow, User);
                     parentWindow.Visibility = Visibility.Hidden;
-                    //this.Visibility = Visibility.Hidden;
                     bookInfoWindow.Show();
-                    /*Application.Current.Windows.OfType<BookCatalogWindow>().FirstOrDefault()*/
                 }
             }
         }
-
-
     }
 }

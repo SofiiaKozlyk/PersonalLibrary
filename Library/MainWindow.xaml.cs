@@ -18,38 +18,24 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Library
 {
-    /// <summary>
-    /// Interaction logic for MainWindow.xaml
-    /// </summary>
     public partial class MainWindow : Window
     {
         public MainWindow()
         {
             InitializeComponent();
-            //Show();
         }
-
         private void HasAccountButton_Click(object sender, RoutedEventArgs e)
         {
-            /*BookCatalogWindow loginWindow = new BookCatalogWindow();
-            this.Visibility = Visibility.Hidden;
-            loginWindow.Show();*/
-
             LoginWindow loginWindow = new LoginWindow();
             this.Visibility = Visibility.Hidden;
             loginWindow.Show();
-
-            /*ShowWindow loginWindow = new ShowWindow();
-            this.Visibility = Visibility.Hidden;
-            loginWindow.Show();*/
         }
-
         private void RegistrationButton_Click(object sender, RoutedEventArgs e)
         {
             using (ApplicationContext db = new ApplicationContext())
             {
                 List<User> userList = new List<User>();
-                userList = db.User.FromSqlRaw($"SELECT * FROM [User] WHERE User.Login = \'{LoginText.Text}\' OR Email = \'{EmailText.Text}\'").ToList();
+                userList = db.User.FromSqlRaw($"SELECT * FROM [User] WHERE [User].Login = \'{LoginText.Text}\' OR Email = \'{EmailText.Text}\'").ToList();
                 string namePattern = @"^[А-ЩЬЮЯҐЄIІЇ][а-щьюяґєії']*$";
                 string emailPattern = @"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$";
                 string datePattern = @"^(0[1-9]|[12][0-9]|3[01])\.(0[1-9]|1[0-2])\.\d{4}$";
@@ -88,9 +74,9 @@ namespace Library
                     DateTime currentDate = DateTime.Now;
                     string formattedDate = currentDate.ToString("dd.MM.yyyy");
                     db.Database.ExecuteSqlRaw($"EXEC procAddUser @login = '{LoginText.Text}', @password = '{PasswordText.Text}', " +
-                        $"@firstName = \'{FirstNameText.Text}\', @firstName = '{LastNameText.Text}', @email = \'{EmailText.Text}\', " +
+                        $"@firstName = \'{FirstNameText.Text}\', @lastName = '{LastNameText.Text}', @email = \'{EmailText.Text}\', " +
                         $"@birthday = \'{@BirthdayText.Text}\', @registrationDate = '{formattedDate}'");
-                    MessageBox.Show("Користувача зареєстровано!", "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show("Користувача зареєстровано!", "Успішно", MessageBoxButton.OK, MessageBoxImage.Information);
                     List<User> user = db.User.FromSqlInterpolated($"SELECT * FROM [User] WHERE Login = {LoginText.Text} AND Password = {PasswordText.Text}").ToList();
                     if (user.Count > 0)
                     {
@@ -99,35 +85,11 @@ namespace Library
                         userWindow.Show();
                     }
                 }
-
-
             }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
         }
-
-
-
-
         static bool IsValidStr(string str, string pattern)
         {
             return Regex.IsMatch(str, pattern);
         }
-
-
-
     }
 }

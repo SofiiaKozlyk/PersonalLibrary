@@ -20,9 +20,6 @@ using static System.Reflection.Metadata.BlobBuilder;
 
 namespace Library
 {
-    /// <summary>
-    /// Логика взаимодействия для BookCatalogWindow.xaml
-    /// </summary>
     public partial class BookCatalogWindow : Window
     {
         private ComboBoxItem sortSelectedItem;
@@ -42,9 +39,7 @@ namespace Library
         {
             InitializeComponent();
             AddFilter();
-            // SortComboBox.SelectionChanged += SortComboBox_SelectionChanged;
             SortComboBox.SelectedIndex = 0;
-
             sortSelectedItem = (ComboBoxItem)SortComboBox.Items[SortComboBox.SelectedIndex];
             genresSelectedItem = (ComboBoxItem)genresComboBox.Items[genresComboBox.SelectedIndex];
             booksYearSelectedItem = (ComboBoxItem)booksYearComboBox.Items[booksYearComboBox.SelectedIndex];
@@ -52,8 +47,6 @@ namespace Library
             authorsSelectedItem = (ComboBoxItem)authorsComboBox.Items[authorsComboBox.SelectedIndex];
             publishersSelectedItem = (ComboBoxItem)publishersComboBox.Items[publishersComboBox.SelectedIndex];
             User = user;
-
-
             BookCatalogFrame.Content = new BookCatalogPage(sortSelectedItem.Content.ToString(), genresSelectedItem.Content.ToString(), booksYearSelectedItem.Content.ToString(), booksLanguageSelectedItem.Content.ToString(), authorsSelectedItem.Content.ToString(), publishersSelectedItem.Content.ToString(), this, User);
             User = user;
             if (User.Status.Trim() != "Admin")
@@ -61,13 +54,7 @@ namespace Library
                 ComboBoxItem windowSelectedItem = (ComboBoxItem)WindowComboBox.Items[3];
                 windowSelectedItem.IsEnabled = false;
             }
-            //AddFilter();
         }
-        /*private void SortComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
-        {
-            *//*sortSelectedItem = (ComboBoxItem)SortComboBox.Items[SortComboBox.SelectedIndex];
-            BookCatalogFrame.Content = new BookCatalogPage(sortSelectedItem.Content.ToString());*//*
-        }*/
         private void AddFilter()
         {
             using (ApplicationContext db = new ApplicationContext())
@@ -119,7 +106,6 @@ namespace Library
                         publishersList.Add(item.Name.Trim());
                     }
                 }
-
 
                 wrapPanel = new WrapPanel();
                 wrapPanel.Orientation = Orientation.Horizontal;
@@ -179,7 +165,6 @@ namespace Library
 
                 }
                 wrapPanel.Children.Add(genresComboBox);
-
 
                 booksYearComboBox = new ComboBox();
                 booksYearComboBox.Name = $"BooksYearComboBox";
@@ -264,12 +249,8 @@ namespace Library
 
                 }
                 wrapPanel.Children.Add(publishersComboBox);
-
-
             }
         }
-
-
         private void FilterButton_Click(object sender, RoutedEventArgs e)
         {
             if (BookGrid.Children.Contains(wrapPanel))
@@ -279,11 +260,8 @@ namespace Library
             else
             {
                 BookGrid.Children.Add(wrapPanel);
-                //AddFilter();
             }
-            //AddFilter();
         }
-
         private void ApplyButton_Click(object sender, RoutedEventArgs e)
         {
             sortSelectedItem = (ComboBoxItem)SortComboBox.Items[SortComboBox.SelectedIndex];
@@ -292,16 +270,10 @@ namespace Library
             booksLanguageSelectedItem = (ComboBoxItem)booksLanguageComboBox.Items[booksLanguageComboBox.SelectedIndex];
             authorsSelectedItem = (ComboBoxItem)authorsComboBox.Items[authorsComboBox.SelectedIndex];
             publishersSelectedItem = (ComboBoxItem)publishersComboBox.Items[publishersComboBox.SelectedIndex];
-
-
-
             BookCatalogFrame.Content = new BookCatalogPage(sortSelectedItem.Content.ToString(), genresSelectedItem.Content.ToString(), booksYearSelectedItem.Content.ToString(), booksLanguageSelectedItem.Content.ToString(), authorsSelectedItem.Content.ToString(), publishersSelectedItem.Content.ToString(), this, User);
-
         }
-
         private void WindowComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            // windowSelectedItem = (ComboBoxItem)WindowComboBox.Items[WindowComboBox.SelectedIndex];
             if (WindowComboBox.SelectedIndex == 0)
             {
                 UserWindow userWindow = new UserWindow(User);
@@ -327,7 +299,5 @@ namespace Library
                 mainWindow.Show();
             }
         }
-
-
     }
 }
