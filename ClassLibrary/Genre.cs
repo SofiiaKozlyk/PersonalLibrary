@@ -1,25 +1,19 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.ComponentModel.DataAnnotations;
 
-namespace ClassLibrary
+namespace ClassLibrary;
+
+public class Genre
 {
-    public class Genre
+    [Key]
+    public int id_genre { get; set; }
+    public string Name { get; set; }
+    public string Description { get; set; }
+    public Genre()
     {
-        [Key]
-        public int id_genre { get; set; }
-        public string Name { get; set; }
-        public string Description { get; set; }
-        public Genre()
-        {
-        }
-        public Genre(string name, string description)
-        {
-            Name = name;
-            Description = description;
-        }
+    }
+    public Genre(string name, string description)
+    {
+        Name = name;
+        Description = description;
     }
 }
