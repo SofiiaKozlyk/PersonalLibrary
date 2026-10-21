@@ -4,6 +4,7 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using ClassLibrary;
+using ClassLibrary.Entities;
 using Microsoft.EntityFrameworkCore;
 
 namespace Library;
@@ -31,7 +32,7 @@ public partial class BookInfoWindow : Window
             BookAuthor.Text = $"{authorName}";
             List<Genre> genre = db.Genre.FromSqlInterpolated($"SELECT * FROM [Genre] WHERE id_genre = {Book.id_genre}").ToList();
             BookGenre.Text = $"{genre[0].Name}";
-            List<ClassLibrary.Publisher> publisher = db.Publisher.FromSqlInterpolated($"SELECT * FROM [Publisher] WHERE id_publisher = {Book.id_publisher}").ToList();
+            List<Publisher> publisher = db.Publisher.FromSqlInterpolated($"SELECT * FROM [Publisher] WHERE id_publisher = {Book.id_publisher}").ToList();
             BookPublisher.Text = $"{publisher[0].Name}";
             List<AddBook> addBook = db.AddBook.FromSqlInterpolated($"SELECT * FROM [AddBook] WHERE id_user = {User.id_user} AND id_book = {Book.id_book}").ToList();
             if (addBook.Count > 0)

@@ -1,4 +1,4 @@
-﻿namespace ClassLibrary;
+﻿namespace ClassLibrary.Entities;
 
 public class AddBook
 {

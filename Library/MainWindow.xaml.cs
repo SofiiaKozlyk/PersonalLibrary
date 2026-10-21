@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text.RegularExpressions;
 using System.Windows;
 using ClassLibrary;
+using ClassLibrary.Entities;
 using Microsoft.EntityFrameworkCore;
 
 namespace Library;

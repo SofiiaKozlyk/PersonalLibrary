@@ -1,4 +1,4 @@
-﻿using ClassLibrary;
+﻿using ClassLibrary.Entities;
 using System.Windows;
 using System.Windows.Controls;
 

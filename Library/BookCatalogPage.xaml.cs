@@ -1,4 +1,5 @@
 ﻿using ClassLibrary;
+using ClassLibrary.Entities;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;

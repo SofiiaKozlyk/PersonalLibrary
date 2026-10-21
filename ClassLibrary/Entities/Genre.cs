@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace ClassLibrary;
+namespace ClassLibrary.Entities;
 
 public class Genre
 {
