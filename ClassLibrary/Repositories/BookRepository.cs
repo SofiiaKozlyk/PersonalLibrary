@@ -47,4 +47,29 @@ public class BookRepository
             .AsNoTracking()
             .ToList();
     }
+    public List<Book> GetFilteredBooks(int? genreId, int? year, string language, int? authorId, int? publisherId, string sort)
+    {
+        using var db = new ApplicationContext();
+        var query = db.Book.AsNoTracking().AsQueryable();
+        if (genreId.HasValue)
+            query = query.Where(b => b.id_genre == genreId.Value);
+
+        if (year.HasValue)
+            query = query.Where(b => b.PublicationYear == year.Value);
+
+        if (!string.IsNullOrWhiteSpace(language))
+            query = query.Where(b => b.Language == language);
+
+        if (authorId.HasValue)
+            query = query.Where(b => b.id_author == authorId.Value);
+
+        if (publisherId.HasValue)
+            query = query.Where(b => b.id_publisher == publisherId.Value);
+
+        query = sort == "Від А до Я"
+            ? query.OrderBy(b => b.Name)
+            : query.OrderByDescending(b => b.Name);
+
+        return query.ToList();
+    }
 }

@@ -52,20 +52,25 @@ public partial class BookInfoWindow : Window
             UserWindow userWindow = (UserWindow)Window;
             this.Visibility = Visibility.Hidden;
             ComboBoxItem sortSelectedItem = (ComboBoxItem)userWindow.BookStatusComboBox.Items[userWindow.BookStatusComboBox.SelectedIndex];
-            userWindow.BookCatalogFrame.Content = new BookCatalogPage($"{sortSelectedItem.Content}", "Усі", "Усі", "Усі", "Усі", "Усі", userWindow, User);
+            userWindow.BookCatalogFrame.Content = new BookCatalogPage($"{sortSelectedItem.Content}", null, null, "Усі", null, null, userWindow, User);
             userWindow.Show();
         }
         else if(Window is BookCatalogWindow)
         {
             BookCatalogWindow bookCatalogWindow = (BookCatalogWindow)Window;
             this.Visibility = Visibility.Hidden;
-            ComboBoxItem sortSelectedItem = (ComboBoxItem)bookCatalogWindow.SortComboBox.Items[bookCatalogWindow.SortComboBox.SelectedIndex];
-            ComboBoxItem genresSelectedItem = (ComboBoxItem)bookCatalogWindow.genresComboBox.Items[bookCatalogWindow.genresComboBox.SelectedIndex];
-            ComboBoxItem booksYearSelectedItem = (ComboBoxItem)bookCatalogWindow.booksYearComboBox.Items[bookCatalogWindow.booksYearComboBox.SelectedIndex];
-            ComboBoxItem booksLanguageSelectedItem = (ComboBoxItem)bookCatalogWindow.booksLanguageComboBox.Items[bookCatalogWindow.booksLanguageComboBox.SelectedIndex];
-            ComboBoxItem authorsSelectedItem = (ComboBoxItem)bookCatalogWindow.authorsComboBox.Items[bookCatalogWindow.authorsComboBox.SelectedIndex];
-            ComboBoxItem publishersSelectedItem = (ComboBoxItem)bookCatalogWindow.publishersComboBox.Items[bookCatalogWindow.publishersComboBox.SelectedIndex];
-            bookCatalogWindow.BookCatalogFrame.Content = new BookCatalogPage(sortSelectedItem.Content.ToString(), genresSelectedItem.Content.ToString(), booksYearSelectedItem.Content.ToString(), booksLanguageSelectedItem.Content.ToString(), authorsSelectedItem.Content.ToString(), publishersSelectedItem.Content.ToString(), bookCatalogWindow, User);
+
+            string sort = ((ComboBoxItem)bookCatalogWindow.SortComboBox.SelectedItem).Content.ToString();
+            int? genreId = ((ComboBoxItem)bookCatalogWindow.genresComboBox.SelectedItem).Tag as int?;
+            int? year = int.TryParse(
+                ((ComboBoxItem)bookCatalogWindow.booksYearComboBox.SelectedItem).Content.ToString(),
+                out int parsedYear) ? parsedYear : null;
+
+            string language = ((ComboBoxItem)bookCatalogWindow.booksLanguageComboBox.SelectedItem).Tag as string;
+            int? authorId = ((ComboBoxItem)bookCatalogWindow.authorsComboBox.SelectedItem).Tag as int?;
+            int? publisherId = ((ComboBoxItem)bookCatalogWindow.publishersComboBox.SelectedItem).Tag as int?;
+
+            bookCatalogWindow.BookCatalogFrame.Content = new BookCatalogPage(sort, genreId, year, language, authorId, publisherId, bookCatalogWindow, User);
             bookCatalogWindow.Show();
         }
         else if (Window is BookSearchWindow)
@@ -73,7 +78,7 @@ public partial class BookInfoWindow : Window
             BookSearchWindow bookSearchWindow = (BookSearchWindow)Window;
             this.Visibility = Visibility.Hidden;
             TextBox searchTextBox = bookSearchWindow.SearchText;
-            bookSearchWindow.BookCatalogFrame.Content = new BookCatalogPage(searchTextBox.Text, "Усі", "Усі", "Усі", "Усі", "Усі", bookSearchWindow, User);
+            bookSearchWindow.BookCatalogFrame.Content = new BookCatalogPage(searchTextBox.Text, null, null, "Усі", null, null, bookSearchWindow, User);
             bookSearchWindow.Show();
         }
     }

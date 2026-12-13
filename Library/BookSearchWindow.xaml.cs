@@ -19,7 +19,7 @@ public partial class BookSearchWindow : Window
     }
     private void SearchButton_Click(object sender, RoutedEventArgs e)
     {
-        BookCatalogFrame.Content = new BookCatalogPage(SearchText.Text, "Усі", "Усі", "Усі", "Усі", "Усі", this, User);
+        BookCatalogFrame.Content = new BookCatalogPage(SearchText.Text, null, null, "Усі", null, null, this, User);
     }
     private void WindowComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {

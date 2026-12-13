@@ -11,33 +11,21 @@ namespace Library;
 
 public partial class BookCatalogWindow : Window
 {
-    private ComboBoxItem sortSelectedItem;
-    private ComboBoxItem genresSelectedItem;
-    private ComboBoxItem booksYearSelectedItem;
-    private ComboBoxItem booksLanguageSelectedItem;
-    private ComboBoxItem authorsSelectedItem;
-    private ComboBoxItem publishersSelectedItem;
     WrapPanel wrapPanel;
     public ComboBox genresComboBox;
     public ComboBox booksYearComboBox;
     public ComboBox booksLanguageComboBox;
     public ComboBox authorsComboBox;
     public ComboBox publishersComboBox;
-    private User User;
+    private readonly User User;
+
     public BookCatalogWindow(User user)
     {
         InitializeComponent();
         AddFilter();
         SortComboBox.SelectedIndex = 0;
-        sortSelectedItem = (ComboBoxItem)SortComboBox.Items[SortComboBox.SelectedIndex];
-        genresSelectedItem = (ComboBoxItem)genresComboBox.Items[genresComboBox.SelectedIndex];
-        booksYearSelectedItem = (ComboBoxItem)booksYearComboBox.Items[booksYearComboBox.SelectedIndex];
-        booksLanguageSelectedItem = (ComboBoxItem)booksLanguageComboBox.Items[booksLanguageComboBox.SelectedIndex];
-        authorsSelectedItem = (ComboBoxItem)authorsComboBox.Items[authorsComboBox.SelectedIndex];
-        publishersSelectedItem = (ComboBoxItem)publishersComboBox.Items[publishersComboBox.SelectedIndex];
         User = user;
-        BookCatalogFrame.Content = new BookCatalogPage(sortSelectedItem.Content.ToString(), genresSelectedItem.Content.ToString(), booksYearSelectedItem.Content.ToString(), booksLanguageSelectedItem.Content.ToString(), authorsSelectedItem.Content.ToString(), publishersSelectedItem.Content.ToString(), this, User);
-        User = user;
+        CreateBookCatalogPage();
         if (User.Status.Trim() != "Admin")
         {
             ComboBoxItem windowSelectedItem = (ComboBoxItem)WindowComboBox.Items[3];
@@ -206,16 +194,12 @@ public partial class BookCatalogWindow : Window
             BookGrid.Children.Add(wrapPanel);
         }
     }
+
     private void ApplyButton_Click(object sender, RoutedEventArgs e)
     {
-        sortSelectedItem = (ComboBoxItem)SortComboBox.Items[SortComboBox.SelectedIndex];
-        genresSelectedItem = (ComboBoxItem)genresComboBox.Items[genresComboBox.SelectedIndex];
-        booksYearSelectedItem = (ComboBoxItem)booksYearComboBox.Items[booksYearComboBox.SelectedIndex];
-        booksLanguageSelectedItem = (ComboBoxItem)booksLanguageComboBox.Items[booksLanguageComboBox.SelectedIndex];
-        authorsSelectedItem = (ComboBoxItem)authorsComboBox.Items[authorsComboBox.SelectedIndex];
-        publishersSelectedItem = (ComboBoxItem)publishersComboBox.Items[publishersComboBox.SelectedIndex];
-        BookCatalogFrame.Content = new BookCatalogPage(sortSelectedItem.Content.ToString(), genresSelectedItem.Content.ToString(), booksYearSelectedItem.Content.ToString(), booksLanguageSelectedItem.Content.ToString(), authorsSelectedItem.Content.ToString(), publishersSelectedItem.Content.ToString(), this, User);
+        CreateBookCatalogPage();
     }
+
     private void WindowComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
         if (WindowComboBox.SelectedIndex == 0)
@@ -251,5 +235,20 @@ public partial class BookCatalogWindow : Window
             Content = content,
             Tag = tag
         };
+    }
+
+    private void CreateBookCatalogPage()
+    {
+        string sort = ((ComboBoxItem)SortComboBox.SelectedItem).Content.ToString();
+        int? genreId = ((ComboBoxItem)genresComboBox.SelectedItem).Tag as int?;
+        int? year = int.TryParse(
+            ((ComboBoxItem)booksYearComboBox.SelectedItem).Content.ToString(),
+            out int parsedYear) ? parsedYear : null;
+
+        string language = ((ComboBoxItem)booksLanguageComboBox.SelectedItem).Tag as string;
+        int? authorId = ((ComboBoxItem)authorsComboBox.SelectedItem).Tag as int?;
+        int? publisherId = ((ComboBoxItem)publishersComboBox.SelectedItem).Tag as int?;
+
+        BookCatalogFrame.Content = new BookCatalogPage(sort, genreId, year, language, authorId, publisherId, this, User);
     }
 }

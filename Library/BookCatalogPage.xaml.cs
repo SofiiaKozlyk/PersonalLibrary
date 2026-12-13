@@ -16,23 +16,23 @@ public partial class BookCatalogPage : Page
 {
     private TextBox[] textBoxes;
     private string Sort;
-    private string Genre;
-    private string Year;
+    private int? GenreId;
+    private int? Year;
     private string Language;
-    private string Author;
-    private string Publisher;
+    private int? AuthorId;
+    private int? PublisherId;
     private User User;
     private readonly BookRepository _bookRepository = new();
 
-    public BookCatalogPage(string sortItem, string genreItem, string yearItem, string languageItem, string authorItem, string publisherItem, Window window, User user)
+    public BookCatalogPage(string sortItem, int? genreId, int? year, string language, int? authorId, int? publisherId, Window window, User user)
     {
         InitializeComponent();
         Sort = sortItem;
-        Genre = genreItem;
-        Year = yearItem;
-        Language = languageItem;
-        Author = authorItem;
-        Publisher = publisherItem;
+        GenreId = genreId;
+        Year = year;
+        Language = language;
+        AuthorId = authorId;
+        PublisherId = publisherId;
         User = user;
         if(window is UserWindow)
         {
@@ -62,89 +62,10 @@ public partial class BookCatalogPage : Page
 
     private void Show()
     {
-        using (ApplicationContext db = new ApplicationContext())
-        {
-            List<Book> books = new List<Book>();
-            string sort, genre, year, language, author, publisher;
-            if(Genre == "Усі")
-            {
-                genre = "";
-            }
-            else
-            {
-                genre = $"WHERE Genre.Name = \'{Genre}\'";
-            }
-            if (Year == "Усі")
-            {
-                year = "";
-            }
-            else if(genre == "")
-            {
-                year = $"WHERE Book.PublicationYear = {Year}";
-            }
-            else
-            {
-                year = $"AND Book.PublicationYear = {Year}";
-            }
-            if (Language == "Усі")
-            {
-                language = "";
-            }
-            else if (genre == "" && year == "")
-            {
-                language = $"WHERE Book.Language = \'{Language}\'";
-            }
-            else
-            {
-                language = $"AND Book.Language = \'{Language}\'";
-            }
-            if (Author == "Усі")
-            {
-                author = "";
-            }
-            else if (genre == "" && year == "" && language == "")
-            {
-                string[] authorNames = Author.Split(' ');
-                author = $"WHERE Author.LastName = \'{authorNames[0]}\' AND Author.FirstName = \'{authorNames[1]}\'";
-            }
-            else
-            {
-                string[] authorNames = Author.Split(' ');
-                author = $"AND Author.LastName = \'{authorNames[0]}\' AND Author.FirstName = \'{authorNames[1]}\'";
-            }
-            if (Publisher == "Усі")
-            {
-                publisher = "";
-            }
-            else if (genre == "" && year == "" && language == "" && author == "")
-            {
-                publisher = $"WHERE Publisher.Name = \'{Publisher}\'";
-            }
-            else
-            {
-                publisher = $"AND Publisher.Name = \'{Publisher}\'";
-            }
-            if (Sort == "Від А до Я")
-            {
-                sort = "ASC";
-            }
-            else
-            {
-                sort = "DESC";
-            }
-            books = db.Book.FromSqlRaw($"SELECT Book.* FROM Book INNER JOIN Genre ON Genre.id_genre = Book.id_genre INNER JOIN Author ON Author.id_author = Book.id_author INNER JOIN Publisher ON Publisher.id_publisher = Book.id_publisher {genre} {year} {language} {author} {publisher} ORDER BY Book.Name {sort}").ToList();
-            textBoxes = new TextBox[books.Count];
-            string baseDirectory = AppContext.BaseDirectory;
-            int i = 0;
-            foreach (Book b in books)
-            {
-                string fullPath = System.IO.Path.Combine(baseDirectory, "..", "..", "..", "..", b.Image);
-                fullPath = System.IO.Path.GetFullPath(fullPath);
-                CreateBookStackPanel(fullPath, i, b.Name);
-                i++;
-            }
-        }
+        var books = _bookRepository.GetFilteredBooks(GenreId, Year, Language, AuthorId, PublisherId, Sort);
+        ShowBooks(books);
     }
+
     public void CreateBookStackPanel(string url, int i, string text)
     {
         var stackPanel = new StackPanel();
@@ -188,6 +109,7 @@ public partial class BookCatalogPage : Page
         stackPanel.Children.Add(button);
         BookCatalogStackPanel.Children.Add(border);
     }
+
     private void Button_Click(object sender, RoutedEventArgs e)
     {
         Button button = sender as Button;

@@ -7,7 +7,7 @@ namespace Library;
 public partial class UserWindow : Window
 {
     private User User;
-    private ComboBoxItem windowSelectedItem;
+
     public UserWindow(User user)
     {
         InitializeComponent();
@@ -20,7 +20,7 @@ public partial class UserWindow : Window
             UserLastNameLabel.Content = $"{User.LastName}";
             UserBirthdayLabel.Content = $"{User.Birthday}";
             UserRegistrationDateLabel.Content = $"{User.RegistrationDate}";
-            BookCatalogFrame.Content = new BookCatalogPage("Усі", "Усі", "Усі", "Усі", "Усі", "Усі", this, User);
+            BookCatalogFrame.Content = new BookCatalogPage("Усі", null, null, "Усі", null, null, this, User);
             if (User.Status.Trim() != "Admin")
             {
                 ComboBoxItem windowSelectedItem = (ComboBoxItem)WindowComboBox.Items[3];
@@ -58,6 +58,6 @@ public partial class UserWindow : Window
     private void BookStatusComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
         ComboBoxItem bookStatusSelectedItem = (ComboBoxItem)BookStatusComboBox.Items[BookStatusComboBox.SelectedIndex];
-        BookCatalogFrame.Content = new BookCatalogPage($"{bookStatusSelectedItem.Content}", "Усі", "Усі", "Усі", "Усі", "Усі", this, User);
+        BookCatalogFrame.Content = new BookCatalogPage($"{bookStatusSelectedItem.Content}", null, null, "Усі", null, null, this, User);
     }
 }
