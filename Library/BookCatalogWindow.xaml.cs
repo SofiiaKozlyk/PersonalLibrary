@@ -48,194 +48,149 @@ public partial class BookCatalogWindow : Window
     {
         using (ApplicationContext db = new ApplicationContext())
         {
-            var genres = db.Genre.FromSqlRaw("SELECT * FROM Genre ORDER BY Name ASC").ToList();
-            var booksYear = db.Book.FromSqlRaw("SELECT * FROM Book ORDER BY PublicationYear ASC").ToList();
-            var booksLanguage = db.Book.FromSqlRaw("SELECT * FROM Book ORDER BY Language ASC").ToList();
-            var authors = db.Author.FromSqlRaw("SELECT * FROM Author ORDER BY LastName ASC").ToList();
-            var publishers = db.Publisher.FromSqlRaw("SELECT * FROM Publisher ORDER BY Name ASC").ToList();
+            var genres = db.Genre.AsNoTracking().OrderBy(g => g.Name).ToList();
+            var booksYear = db.Book.Select(b => b.PublicationYear).Distinct().OrderBy(y => y).ToList();
+            var booksLanguage = db.Book.Select(b => b.Language).Distinct().OrderBy(l => l).ToList();
+            var authors = db.Author.AsNoTracking().OrderBy(a => a.LastName).ThenBy(a => a.FirstName).ToList();
+            var publishers = db.Publisher.AsNoTracking().OrderBy(p => p.Name).ToList();
 
-            List<string> genresList = new List<string>();
-            foreach (Genre item in genres)
+            wrapPanel = new WrapPanel
             {
-                if (!genresList.Contains(item.Name.Trim()))
-                {
-                    genresList.Add(item.Name.Trim());
-                }
-            }
-            List<int> booksYearList = new List<int>();
-            foreach (Book item in booksYear)
-            {
-                if (!booksYearList.Contains(item.PublicationYear))
-                {
-                    booksYearList.Add(item.PublicationYear);
-                }
-            }
-            List<string> booksLanguageList = new List<string>();
-            foreach (Book item in booksLanguage)
-            {
-                if (!booksLanguageList.Contains(item.Language.Trim()))
-                {
-                    booksLanguageList.Add(item.Language.Trim());
-                }
-            }
-            List<string> authorsList = new List<string>();
-            foreach (Author item in authors)
-            {
-                var author = $"{item.LastName.Trim()} {item.FirstName.Trim()}";
-                if (!authorsList.Contains(author))
-                {
-                    authorsList.Add(author);
-                }
-            }
-            List<string> publishersList = new List<string>();
-            foreach (Publisher item in publishers)
-            {
-                if (!publishersList.Contains(item.Name.Trim()))
-                {
-                    publishersList.Add(item.Name.Trim());
-                }
-            }
-
-            wrapPanel = new WrapPanel();
-            wrapPanel.Orientation = Orientation.Horizontal;
-            wrapPanel.Height = 250;
-            wrapPanel.Width = 700;
-            wrapPanel.Background = new SolidColorBrush(Colors.White);
-            wrapPanel.VerticalAlignment = VerticalAlignment.Top;
+                Orientation = Orientation.Horizontal,
+                Height = 250,
+                Width = 700,
+                Background = new SolidColorBrush(Colors.White),
+                VerticalAlignment = VerticalAlignment.Top
+            };
             Grid.SetRow(wrapPanel, 1);
 
-            Label genresLabel = new Label();
-            genresLabel.Content = "Жанр: ";
-            genresLabel.Height = 30;
-            genresLabel.Width = 150;
-            genresLabel.Margin = new Thickness(10, 10, 10, 10);
-            genresLabel.VerticalAlignment = VerticalAlignment.Top;
+            var genresLabel = new Label
+            {
+                Content = "Жанр: ",
+                Height = 30,
+                Width = 150,
+                Margin = new Thickness(10, 10, 10, 10),
+                VerticalAlignment = VerticalAlignment.Top
+            };
             wrapPanel.Children.Add(genresLabel);
 
-            Label booksYearLabel = new Label();
-            booksYearLabel.Content = "Рік публікації: ";
-            booksYearLabel.Height = 30;
-            booksYearLabel.Width = 150;
-            booksYearLabel.Margin = new Thickness(10, 10, 10, 10);
-            booksYearLabel.VerticalAlignment = VerticalAlignment.Top;
+            var booksYearLabel = new Label
+            {
+                Content = "Рік публікації: ",
+                Height = 30,
+                Width = 150,
+                Margin = new Thickness(10, 10, 10, 10),
+                VerticalAlignment = VerticalAlignment.Top
+            };
             wrapPanel.Children.Add(booksYearLabel);
 
-            Label booksLanguageLabel = new Label();
-            booksLanguageLabel.Content = "Мова: ";
-            booksLanguageLabel.Height = 30;
-            booksLanguageLabel.Width = 150;
-            booksLanguageLabel.Margin = new Thickness(10, 10, 10, 10);
-            booksLanguageLabel.VerticalAlignment = VerticalAlignment.Top;
+            var booksLanguageLabel = new Label
+            {
+                Content = "Мова: ",
+                Height = 30,
+                Width = 150,
+                Margin = new Thickness(10, 10, 10, 10),
+                VerticalAlignment = VerticalAlignment.Top
+            };
             wrapPanel.Children.Add(booksLanguageLabel);
 
-            Label authorsLabel = new Label();
-            authorsLabel.Content = "Автор: ";
-            authorsLabel.Height = 30;
-            authorsLabel.Width = 150;
-            authorsLabel.Margin = new Thickness(10, 10, 10, 10);
-            authorsLabel.VerticalAlignment = VerticalAlignment.Top;
+            var authorsLabel = new Label
+            {
+                Content = "Автор: ",
+                Height = 30,
+                Width = 150,
+                Margin = new Thickness(10, 10, 10, 10),
+                VerticalAlignment = VerticalAlignment.Top
+            };
             wrapPanel.Children.Add(authorsLabel);
 
-            genresComboBox = new ComboBox();
-            genresComboBox.Name = $"GenresComboBox";
-            genresComboBox.SelectedIndex = 0;
-            genresComboBox.Height = 30;
-            genresComboBox.Width = 150;
-            genresComboBox.Margin = new Thickness(10, 10, 10, 10);
-            genresComboBox.VerticalAlignment = VerticalAlignment.Top;
-            ComboBoxItem genresitem0 = new ComboBoxItem();
-            genresitem0.Content = $"Усі";
-            genresComboBox.Items.Add(genresitem0);
-            for (int i = 1; i < genresList.Count + 1; i++)
+            genresComboBox = new ComboBox
             {
-                ComboBoxItem item = new ComboBoxItem();
-                item.Content = $"{genresList[i - 1]}";
-                genresComboBox.Items.Add(item);
-
+                Name = $"GenresComboBox",
+                SelectedIndex = 0,
+                Height = 30,
+                Width = 150,
+                Margin = new Thickness(10, 10, 10, 10),
+                VerticalAlignment = VerticalAlignment.Top
+            };
+            genresComboBox.Items.Add(CreateComboBoxItem("Усі", null));
+            foreach (var genre in genres)
+            {
+                genresComboBox.Items.Add(CreateComboBoxItem(genre.Name.Trim(), genre.id_genre));
             }
             wrapPanel.Children.Add(genresComboBox);
 
-            booksYearComboBox = new ComboBox();
-            booksYearComboBox.Name = $"BooksYearComboBox";
-            booksYearComboBox.SelectedIndex = 0;
-            booksYearComboBox.Height = 30;
-            booksYearComboBox.Width = 150;
-            booksYearComboBox.Margin = new Thickness(10, 10, 10, 10);
-            booksYearComboBox.VerticalAlignment = VerticalAlignment.Top;
-            ComboBoxItem booksYearitem0 = new ComboBoxItem();
-            booksYearitem0.Content = $"Усі";
-            booksYearComboBox.Items.Add(booksYearitem0);
-            for (int i = 1; i < booksYearList.Count + 1; i++)
+            booksYearComboBox = new ComboBox
             {
-                ComboBoxItem item = new ComboBoxItem();
-                item.Content = $"{booksYearList[i - 1]}";
-                booksYearComboBox.Items.Add(item);
-
+                Name = $"BooksYearComboBox",
+                SelectedIndex = 0,
+                Height = 30,
+                Width = 150,
+                Margin = new Thickness(10, 10, 10, 10),
+                VerticalAlignment = VerticalAlignment.Top
+            };
+            booksYearComboBox.Items.Add(CreateComboBoxItem("Усі", null));
+            foreach (var year in booksYear)
+            {
+                booksYearComboBox.Items.Add(CreateComboBoxItem($"{year}", year));
             }
             wrapPanel.Children.Add(booksYearComboBox);
 
-            booksLanguageComboBox = new ComboBox();
-            booksLanguageComboBox.Name = $"BooksLanguageComboBox";
-            booksLanguageComboBox.SelectedIndex = 0;
-            booksLanguageComboBox.Height = 30;
-            booksLanguageComboBox.Width = 150;
-            booksLanguageComboBox.Margin = new Thickness(10, 10, 10, 10);
-            booksLanguageComboBox.VerticalAlignment = VerticalAlignment.Top;
-            ComboBoxItem booksLanguageitem0 = new ComboBoxItem();
-            booksLanguageitem0.Content = $"Усі";
-            booksLanguageComboBox.Items.Add(booksLanguageitem0);
-            for (int i = 1; i < booksLanguageList.Count + 1; i++)
+            booksLanguageComboBox = new ComboBox
             {
-                ComboBoxItem item = new ComboBoxItem();
-                item.Content = $"{booksLanguageList[i - 1]}";
-                booksLanguageComboBox.Items.Add(item);
-
+                Name = $"BooksLanguageComboBox",
+                SelectedIndex = 0,
+                Height = 30,
+                Width = 150,
+                Margin = new Thickness(10, 10, 10, 10),
+                VerticalAlignment = VerticalAlignment.Top
+            };
+            booksLanguageComboBox.Items.Add(CreateComboBoxItem("Усі", null));
+            foreach (var language in booksLanguage)
+            {
+                booksLanguageComboBox.Items.Add(CreateComboBoxItem(language, language));
             }
             wrapPanel.Children.Add(booksLanguageComboBox);
 
-            authorsComboBox = new ComboBox();
-            authorsComboBox.Name = $"AuthorsComboBox";
-            authorsComboBox.SelectedIndex = 0;
-            authorsComboBox.Height = 30;
-            authorsComboBox.Width = 150;
-            authorsComboBox.Margin = new Thickness(10, 10, 10, 10);
-            authorsComboBox.VerticalAlignment = VerticalAlignment.Top;
-            ComboBoxItem authorsitem0 = new ComboBoxItem();
-            authorsitem0.Content = $"Усі";
-            authorsComboBox.Items.Add(authorsitem0);
-            for (int i = 1; i < authorsList.Count + 1; i++)
+            authorsComboBox = new ComboBox
             {
-                ComboBoxItem item = new ComboBoxItem();
-                item.Content = $"{authorsList[i - 1]}";
-                authorsComboBox.Items.Add(item);
-
+                Name = $"AuthorsComboBox",
+                SelectedIndex = 0,
+                Height = 30,
+                Width = 150,
+                Margin = new Thickness(10, 10, 10, 10),
+                VerticalAlignment = VerticalAlignment.Top
+            };
+            authorsComboBox.Items.Add(CreateComboBoxItem("Усі", null));
+            foreach (var author in authors)
+            {
+                authorsComboBox.Items.Add(CreateComboBoxItem($"{author.LastName.Trim()} {author.FirstName.Trim()}", author.id_author));
             }
             wrapPanel.Children.Add(authorsComboBox);
 
-            Label publishersLabel = new Label();
-            publishersLabel.Content = "Видавництво: ";
-            publishersLabel.Height = 30;
-            publishersLabel.Width = 150;
-            publishersLabel.Margin = new Thickness(10, 10, 500, 10);
-            publishersLabel.VerticalAlignment = VerticalAlignment.Top;
+            Label publishersLabel = new Label
+            {
+                Content = "Видавництво: ",
+                Height = 30,
+                Width = 150,
+                Margin = new Thickness(10, 10, 500, 10),
+                VerticalAlignment = VerticalAlignment.Top
+            };
             wrapPanel.Children.Add(publishersLabel);
 
-            publishersComboBox = new ComboBox();
-            publishersComboBox.Name = $"PublishersComboBox";
-            publishersComboBox.SelectedIndex = 0;
-            publishersComboBox.Height = 30;
-            publishersComboBox.Width = 150;
-            publishersComboBox.Margin = new Thickness(10, 10, 10, 10);
-            publishersComboBox.VerticalAlignment = VerticalAlignment.Top;
-            ComboBoxItem publishersitem0 = new ComboBoxItem();
-            publishersitem0.Content = $"Усі";
-            publishersComboBox.Items.Add(publishersitem0);
-            for (int i = 1; i < publishersList.Count + 1; i++)
+            publishersComboBox = new ComboBox
             {
-                ComboBoxItem item = new ComboBoxItem();
-                item.Content = $"{publishersList[i - 1]}";
-                publishersComboBox.Items.Add(item);
-
+                Name = $"PublishersComboBox",
+                SelectedIndex = 0,
+                Height = 30,
+                Width = 150,
+                Margin = new Thickness(10, 10, 10, 10),
+                VerticalAlignment = VerticalAlignment.Top
+            };
+            publishersComboBox.Items.Add(CreateComboBoxItem("Усі", null));
+            foreach (var publisher in publishers)
+            {
+                publishersComboBox.Items.Add(CreateComboBoxItem(publisher.Name.Trim(), publisher.id_publisher));
             }
             wrapPanel.Children.Add(publishersComboBox);
         }
@@ -287,5 +242,14 @@ public partial class BookCatalogWindow : Window
             this.Visibility = Visibility.Hidden;
             mainWindow.Show();
         }
+    }
+
+    private static ComboBoxItem CreateComboBoxItem(string content, object? tag)
+    {
+        return new ComboBoxItem
+        {
+            Content = content,
+            Tag = tag
+        };
     }
 }
