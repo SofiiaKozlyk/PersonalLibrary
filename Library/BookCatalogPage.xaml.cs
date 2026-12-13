@@ -1,20 +1,17 @@
-﻿using ClassLibrary;
-using ClassLibrary.Entities;
+﻿using ClassLibrary.Entities;
 using ClassLibrary.Repositories;
-using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
+using System.Windows.Media.Imaging;
 
 namespace Library;
 
 public partial class BookCatalogPage : Page
 {
-    private TextBox[] textBoxes;
     private string Sort;
     private int? GenreId;
     private int? Year;
@@ -66,81 +63,86 @@ public partial class BookCatalogPage : Page
         ShowBooks(books);
     }
 
-    public void CreateBookStackPanel(string url, int i, string text)
+    public void CreateBookStackPanel(Book book)
     {
-        var stackPanel = new StackPanel();
-        stackPanel.Name = $"StackPanel{i}";
-        stackPanel.Margin = new Thickness(0, 10, 10, 10);
-        stackPanel.Orientation = Orientation.Horizontal;
-        textBoxes[i] = new TextBox();
-        textBoxes[i].Text = text;
-        textBoxes[i].MinHeight = 50;
-        textBoxes[i].Width = 400;
-        textBoxes[i].FontFamily = new FontFamily("Arial");
-        textBoxes[i].FontSize = 16;
-        textBoxes[i].HorizontalAlignment = HorizontalAlignment.Center;
-        textBoxes[i].VerticalAlignment = VerticalAlignment.Center;
-        textBoxes[i].TextAlignment = TextAlignment.Center;
-        textBoxes[i].Background = new SolidColorBrush(Colors.Transparent);
-        textBoxes[i].Foreground = new SolidColorBrush(Colors.White);
-        textBoxes[i].IsReadOnly = true;
-        Border border = new Border();
-        border.BorderBrush = Brushes.White;
-        border.BorderThickness = new Thickness(2);
-        border.Child = stackPanel;
-        textBoxes[i].BorderThickness = new Thickness(0);
-        border.Margin = new Thickness(0, 0, 0, 10);
+        string baseDirectory = AppContext.BaseDirectory;
+        string fullPath = Path.GetFullPath(Path.Combine(baseDirectory, "..", "..", "..", "..", book.Image));
 
-        Button button = new Button();
-        button.Content = "Переглянути";
-        button.Foreground = new SolidColorBrush(Colors.White);
-        button.Background = new SolidColorBrush(Colors.Transparent);
-        button.Height = 100;
-        button.Width = 200;
-        button.Click += Button_Click;
-        button.Name = $"Button{i}";
+        var stackPanel = new StackPanel
+        {
+            Margin = new Thickness(0, 10, 10, 10),
+            Orientation = Orientation.Horizontal
+        };
 
-        System.Windows.Controls.Image image = new System.Windows.Controls.Image();
-        image.Width = 100;
-        image.Height = 100;
-        image.Source = new System.Windows.Media.Imaging.BitmapImage(new Uri(url));
+        var border = new Border
+        {
+            BorderBrush = Brushes.White,
+            BorderThickness = new Thickness(2),
+            Margin = new Thickness(0, 0, 0, 10),
+            Child = stackPanel
+        };
+
+        var image = new Image
+        {
+            Width = 100,
+            Height = 100,
+            Source = new BitmapImage(new Uri(fullPath, UriKind.Absolute))
+        };
+
+        var textBlock = new TextBlock
+        {
+            Text = book.Name,
+            MinHeight = 50,
+            Width = 400,
+            FontFamily = new FontFamily("Arial"),
+            FontSize = 16,
+            HorizontalAlignment = HorizontalAlignment.Center,
+            VerticalAlignment = VerticalAlignment.Center,
+            TextAlignment = TextAlignment.Center,
+            Foreground = Brushes.White
+        };
+
+        var button = new Button
+        {
+            Content = "Переглянути",
+            Foreground = Brushes.White,
+            Background = Brushes.Transparent,
+            Height = 100,
+            Width = 200,
+            Tag = book.id_book
+        };
+
+        button.Click += ViewBookButton_Click;
+
         stackPanel.Children.Add(image);
-        stackPanel.Children.Add(textBoxes[i]);
+        stackPanel.Children.Add(textBlock);
         stackPanel.Children.Add(button);
+
         BookCatalogStackPanel.Children.Add(border);
     }
 
-    private void Button_Click(object sender, RoutedEventArgs e)
+    private void ViewBookButton_Click(object sender, RoutedEventArgs e)
     {
-        Button button = sender as Button;
-        if (button.Name.StartsWith("Button") && int.TryParse(button.Name.Substring(6), out int number))
-        {
-            using (ApplicationContext db = new ApplicationContext())
-            {
+        if (sender is not Button button || button.Tag is not int bookId)
+            return;
 
-                List<Book> book = db.Book.FromSqlInterpolated($"SELECT * FROM [Book] WHERE Name = {textBoxes[number].Text}").ToList();
-                Window parentWindow = Window.GetWindow(this);
-                var bookInfoWindow = new BookInfoWindow(book[0], parentWindow, User);
-                parentWindow.Visibility = Visibility.Hidden;
-                bookInfoWindow.Show();
-            }
-        }
+        var book = _bookRepository.GetBookById(bookId);
+        if (book == null)
+            return;
+
+        Window parentWindow = Window.GetWindow(this);
+        var bookInfoWindow = new BookInfoWindow(book, parentWindow, User);
+
+        parentWindow.Visibility = Visibility.Hidden;
+        bookInfoWindow.Show();
     }
 
     private void ShowBooks(List<Book> books)
     {
-        textBoxes = new TextBox[books.Count];
-        string baseDirectory = AppContext.BaseDirectory;
-        for (int i = 0; i < books.Count; i++)
+        BookCatalogStackPanel.Children.Clear();
+        foreach (var book in books)
         {
-            Book book = books[i];
-            string fullPath = Path.GetFullPath(
-                Path.Combine(
-                    baseDirectory,
-                    "..", "..", "..", "..",
-                    book.Image));
-
-            CreateBookStackPanel(fullPath, i, book.Name);
+            CreateBookStackPanel(book);
         }
     }
 }

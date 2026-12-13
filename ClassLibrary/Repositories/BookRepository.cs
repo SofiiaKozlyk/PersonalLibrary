@@ -72,4 +72,9 @@ public class BookRepository
 
         return query.ToList();
     }
+    public Book? GetBookById(int bookId)
+    {
+        using var db = new ApplicationContext();
+        return db.Book.AsNoTracking().FirstOrDefault(b => b.id_book == bookId);
+    }
 }
