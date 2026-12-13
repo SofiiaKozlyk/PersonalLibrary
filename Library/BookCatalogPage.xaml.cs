@@ -1,8 +1,10 @@
 ﻿using ClassLibrary;
 using ClassLibrary.Entities;
+using ClassLibrary.Repositories;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
@@ -20,6 +22,8 @@ public partial class BookCatalogPage : Page
     private string Author;
     private string Publisher;
     private User User;
+    private readonly BookRepository _bookRepository = new();
+
     public BookCatalogPage(string sortItem, string genreItem, string yearItem, string languageItem, string authorItem, string publisherItem, Window window, User user)
     {
         InitializeComponent();
@@ -43,54 +47,19 @@ public partial class BookCatalogPage : Page
             BookSearchShow();
         }
     }
+
     private void BookSearchShow()
     {
-        using (ApplicationContext db = new ApplicationContext())
-        {
-            var books = new List<Book>();
-            books = db.Book.FromSqlRaw($"SELECT Book.* FROM Book " +
-                $"INNER JOIN Genre ON Genre.id_genre = Book.id_genre " +
-                $"INNER JOIN Author ON Author.id_author = Book.id_author " +
-                $"INNER JOIN Publisher ON Publisher.id_publisher = Book.id_publisher " +
-                $"WHERE Book.Name LIKE '%{Sort}%' OR Book.Description LIKE '%{Sort}%' OR " +
-                $"Author.FirstName LIKE '%{Sort}%' OR Author.LastName LIKE '%{Sort}%' OR Genre.Name LIKE '%{Sort}%'").ToList();
-            textBoxes = new TextBox[books.Count];
-            string baseDirectory = AppContext.BaseDirectory;
-            int i = 0;
-            foreach (Book b in books)
-            {
-                string fullPath = System.IO.Path.Combine(baseDirectory, "..", "..", "..", "..", b.Image);
-                fullPath = System.IO.Path.GetFullPath(fullPath);
-                CreateBookStackPanel(fullPath, i, b.Name);
-                i++;
-            }
-        }
+        var books = _bookRepository.SearchBooks(Sort);
+        ShowBooks(books);
     }
+
     private void MyBookShow()
     {
-        using (ApplicationContext db = new ApplicationContext())
-        {
-            var books = new List<Book>();
-            if(Sort == "Усі")
-            {
-                books = db.Book.FromSqlRaw($"SELECT Book.* FROM Book INNER JOIN AddBook ON AddBook.id_book = Book.id_book WHERE AddBook.id_user = {User.id_user}").ToList();
-            }
-            else
-            {
-                books = db.Book.FromSqlRaw($"SELECT Book.* FROM Book INNER JOIN AddBook ON AddBook.id_book = Book.id_book WHERE AddBook.id_user = {User.id_user} AND AddBook.Status = \'{Sort}\'").ToList();
-            }
-            textBoxes = new TextBox[books.Count];
-            string baseDirectory = AppContext.BaseDirectory;
-            int i = 0;
-            foreach (Book b in books)
-            {
-                string fullPath = System.IO.Path.Combine(baseDirectory, "..", "..", "..", "..", b.Image);
-                fullPath = System.IO.Path.GetFullPath(fullPath);
-                CreateBookStackPanel(fullPath, i, b.Name);
-                i++;
-            }
-        }
+        var books = _bookRepository.GetMyBooks(User.id_user, Sort);
+        ShowBooks(books);
     }
+
     private void Show()
     {
         using (ApplicationContext db = new ApplicationContext())
@@ -233,6 +202,23 @@ public partial class BookCatalogPage : Page
                 parentWindow.Visibility = Visibility.Hidden;
                 bookInfoWindow.Show();
             }
+        }
+    }
+
+    private void ShowBooks(List<Book> books)
+    {
+        textBoxes = new TextBox[books.Count];
+        string baseDirectory = AppContext.BaseDirectory;
+        for (int i = 0; i < books.Count; i++)
+        {
+            Book book = books[i];
+            string fullPath = Path.GetFullPath(
+                Path.Combine(
+                    baseDirectory,
+                    "..", "..", "..", "..",
+                    book.Image));
+
+            CreateBookStackPanel(fullPath, i, book.Name);
         }
     }
 }
