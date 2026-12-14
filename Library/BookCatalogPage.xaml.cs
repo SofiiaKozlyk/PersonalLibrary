@@ -126,7 +126,7 @@ public partial class BookCatalogPage : Page
         if (sender is not Button button || button.Tag is not int bookId)
             return;
 
-        var book = _bookRepository.GetBookById(bookId);
+        var book = _bookRepository.GetById(bookId);
         if (book == null)
             return;
 

@@ -19,7 +19,7 @@ public class ApplicationContext : DbContext
     }
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        modelBuilder.Entity<AddBook>().HasNoKey();
+        modelBuilder.Entity<AddBook>().HasKey(ab => new { ab.id_user, ab.id_book });
         modelBuilder.Entity<Statistics>().HasNoKey();
         base.OnModelCreating(modelBuilder);
     }
