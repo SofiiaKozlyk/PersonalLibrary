@@ -1,11 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
+﻿using ClassLibrary.Entities;
+using ClassLibrary.Repositories;
+using System;
 using System.Windows;
 using System.Windows.Controls;
-using ClassLibrary;
-using ClassLibrary.Entities;
-using Microsoft.EntityFrameworkCore;
 
 namespace Library;
 
@@ -14,6 +11,10 @@ public partial class BookInfoWindow : Window
     private Window Window;
     private User User;
     private Book Book;
+    private readonly AuthorRepository _authorRepository = new();
+    private readonly GenreRepository _genreRepository = new();
+    private readonly PublisherRepository _publisherRepository = new();
+    private readonly UserBookRepository _userBookRepository = new();
     public BookInfoWindow(Book book, Window window, User user)
     {
         InitializeComponent();
@@ -25,21 +26,26 @@ public partial class BookInfoWindow : Window
         fullPath = System.IO.Path.GetFullPath(fullPath);
         BookImage.Source = new System.Windows.Media.Imaging.BitmapImage(new Uri(fullPath));
         BookName.Text = Book.Name;
-        using (ApplicationContext db = new ApplicationContext())
+        var author = _authorRepository.GetById(Book.id_author);
+        var genre = _genreRepository.GetById(Book.id_genre);
+        var publisher = _publisherRepository.GetById(Book.id_publisher);
+
+        if (author != null)
         {
-            List<Author> author = db.Author.FromSqlInterpolated($"SELECT * FROM [Author] WHERE id_author = {Book.id_author}").ToList();
-            string authorName = $"{author[0].FirstName.Replace(" ", "").Replace("\r", "").Replace("\n", "")} {author[0].LastName.Replace(" ", "").Replace("\r", "").Replace("\n", "")}";
-            BookAuthor.Text = $"{authorName}";
-            List<Genre> genre = db.Genre.FromSqlInterpolated($"SELECT * FROM [Genre] WHERE id_genre = {Book.id_genre}").ToList();
-            BookGenre.Text = $"{genre[0].Name}";
-            List<Publisher> publisher = db.Publisher.FromSqlInterpolated($"SELECT * FROM [Publisher] WHERE id_publisher = {Book.id_publisher}").ToList();
-            BookPublisher.Text = $"{publisher[0].Name}";
-            List<AddBook> addBook = db.AddBook.FromSqlInterpolated($"SELECT * FROM [AddBook] WHERE id_user = {User.id_user} AND id_book = {Book.id_book}").ToList();
-            if (addBook.Count > 0)
-            {
-                AddButton.IsEnabled = false;
-            }
+            BookAuthor.Text = $"{author.FirstName.Trim()} {author.LastName.Trim()}";
         }
+
+        if (genre != null)
+        {
+            BookGenre.Text = genre.Name;
+        }
+
+        if (publisher != null)
+        {
+            BookPublisher.Text = publisher.Name;
+        }
+
+        AddButton.IsEnabled = !_userBookRepository.IsBookAdded(User.id_user, Book.id_book);
         BookDescription.Text = Book.Description;
         BookPublicationYear.Text = $"{Book.PublicationYear}";
         BookLanguage.Text = Book.Language;
@@ -84,22 +90,27 @@ public partial class BookInfoWindow : Window
     }
     private void AddButton_Click(object sender, RoutedEventArgs e)
     {
-        using (ApplicationContext db = new ApplicationContext())
-        {
-            ComboBoxItem bookStatusSelectedItem = (ComboBoxItem)BookStatusComboBox.Items[BookStatusComboBox.SelectedIndex];
-            db.Database.ExecuteSqlRaw($"INSERT INTO [AddBook] ([id_user], [id_book], [Status]) Values ('{User.id_user}', '{Book.id_book}', '{bookStatusSelectedItem.Content}')");
-            AddButton.IsEnabled = false;
-        }
+        if (BookStatusComboBox.SelectedItem is not ComboBoxItem selectedItem)
+            return;
+
+        var status = selectedItem.Content.ToString();
+        if (status == null)
+            return;
+
+        _userBookRepository.Add(User.id_user, Book.id_book, status);
+        AddButton.IsEnabled = false;
     }
     private void BookStatusComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
-        using (ApplicationContext db = new ApplicationContext())
-        {
-            if(User != null)
-            {
-                ComboBoxItem bookStatusSelectedItem = (ComboBoxItem)BookStatusComboBox.Items[BookStatusComboBox.SelectedIndex];
-                db.Database.ExecuteSqlRaw($"UPDATE [AddBook] SET Status = '{bookStatusSelectedItem.Content}' WHERE id_user = {User.id_user} AND id_book = {Book.id_book}");
-            }
-        }
+        if (User == null || Book == null)
+            return;
+
+        if (BookStatusComboBox.SelectedItem is not ComboBoxItem selectedItem)
+            return;
+
+        if (!_userBookRepository.IsBookAdded(User.id_user, Book.id_book))
+            return;
+
+        _userBookRepository.UpdateStatus(User.id_user, Book.id_book, selectedItem.Content.ToString());
     }
 }
