@@ -240,15 +240,28 @@ public partial class BookCatalogWindow : Window
     private void CreateBookCatalogPage()
     {
         string sort = ((ComboBoxItem)SortComboBox.SelectedItem).Content.ToString();
-        int? genreId = ((ComboBoxItem)genresComboBox.SelectedItem).Tag as int?;
-        int? year = int.TryParse(
-            ((ComboBoxItem)booksYearComboBox.SelectedItem).Content.ToString(),
-            out int parsedYear) ? parsedYear : null;
-
-        string language = ((ComboBoxItem)booksLanguageComboBox.SelectedItem).Tag as string;
-        int? authorId = ((ComboBoxItem)authorsComboBox.SelectedItem).Tag as int?;
-        int? publisherId = ((ComboBoxItem)publishersComboBox.SelectedItem).Tag as int?;
+        int? genreId = GetSelectedId(genresComboBox);
+        int? year = GetSelectedYear();
+        string language = GetSelectedLanguage();
+        int? authorId = GetSelectedId(authorsComboBox);
+        int? publisherId = GetSelectedId(publishersComboBox);
 
         BookCatalogFrame.Content = new BookCatalogPage(sort, genreId, year, language, authorId, publisherId, this, User);
+    }
+
+    internal int? GetSelectedId(ComboBox comboBox)
+    {
+        return ((ComboBoxItem)comboBox.SelectedItem).Tag as int?;
+    }
+
+    internal int? GetSelectedYear()
+    {
+        var selectedItem = (ComboBoxItem)booksYearComboBox.SelectedItem;
+        return int.TryParse(selectedItem.Content.ToString(), out int year) ? year : null;
+    }
+
+    internal string GetSelectedLanguage()
+    {
+        return ((ComboBoxItem)booksLanguageComboBox.SelectedItem).Tag as string;
     }
 }

@@ -15,6 +15,7 @@ public partial class BookInfoWindow : Window
     private readonly GenreRepository _genreRepository = new();
     private readonly PublisherRepository _publisherRepository = new();
     private readonly UserBookRepository _userBookRepository = new();
+
     public BookInfoWindow(Book book, Window window, User user)
     {
         InitializeComponent();
@@ -26,10 +27,10 @@ public partial class BookInfoWindow : Window
         fullPath = System.IO.Path.GetFullPath(fullPath);
         BookImage.Source = new System.Windows.Media.Imaging.BitmapImage(new Uri(fullPath));
         BookName.Text = Book.Name;
+
         var author = _authorRepository.GetById(Book.id_author);
         var genre = _genreRepository.GetById(Book.id_genre);
         var publisher = _publisherRepository.GetById(Book.id_publisher);
-
         if (author != null)
         {
             BookAuthor.Text = $"{author.FirstName.Trim()} {author.LastName.Trim()}";
@@ -53,41 +54,14 @@ public partial class BookInfoWindow : Window
 
     private void ReturnButton_Click(object sender, RoutedEventArgs e)
     {
-        if(Window is UserWindow)
-        {
-            UserWindow userWindow = (UserWindow)Window;
-            this.Visibility = Visibility.Hidden;
-            ComboBoxItem sortSelectedItem = (ComboBoxItem)userWindow.BookStatusComboBox.Items[userWindow.BookStatusComboBox.SelectedIndex];
-            userWindow.BookCatalogFrame.Content = new BookCatalogPage($"{sortSelectedItem.Content}", null, null, "Усі", null, null, userWindow, User);
-            userWindow.Show();
-        }
-        else if(Window is BookCatalogWindow)
-        {
-            BookCatalogWindow bookCatalogWindow = (BookCatalogWindow)Window;
-            this.Visibility = Visibility.Hidden;
-
-            string sort = ((ComboBoxItem)bookCatalogWindow.SortComboBox.SelectedItem).Content.ToString();
-            int? genreId = ((ComboBoxItem)bookCatalogWindow.genresComboBox.SelectedItem).Tag as int?;
-            int? year = int.TryParse(
-                ((ComboBoxItem)bookCatalogWindow.booksYearComboBox.SelectedItem).Content.ToString(),
-                out int parsedYear) ? parsedYear : null;
-
-            string language = ((ComboBoxItem)bookCatalogWindow.booksLanguageComboBox.SelectedItem).Tag as string;
-            int? authorId = ((ComboBoxItem)bookCatalogWindow.authorsComboBox.SelectedItem).Tag as int?;
-            int? publisherId = ((ComboBoxItem)bookCatalogWindow.publishersComboBox.SelectedItem).Tag as int?;
-
-            bookCatalogWindow.BookCatalogFrame.Content = new BookCatalogPage(sort, genreId, year, language, authorId, publisherId, bookCatalogWindow, User);
-            bookCatalogWindow.Show();
-        }
-        else if (Window is BookSearchWindow)
-        {
-            BookSearchWindow bookSearchWindow = (BookSearchWindow)Window;
-            this.Visibility = Visibility.Hidden;
-            TextBox searchTextBox = bookSearchWindow.SearchText;
-            bookSearchWindow.BookCatalogFrame.Content = new BookCatalogPage(searchTextBox.Text, null, null, "Усі", null, null, bookSearchWindow, User);
-            bookSearchWindow.Show();
-        }
+        if (Window is UserWindow userWindow)
+            ReturnToUserWindow(userWindow);
+        else if (Window is BookCatalogWindow catalogWindow)
+            ReturnToCatalogWindow(catalogWindow);
+        else if (Window is BookSearchWindow searchWindow)
+            ReturnToSearchWindow(searchWindow);
     }
+
     private void AddButton_Click(object sender, RoutedEventArgs e)
     {
         if (BookStatusComboBox.SelectedItem is not ComboBoxItem selectedItem)
@@ -100,6 +74,7 @@ public partial class BookInfoWindow : Window
         _userBookRepository.Add(User.id_user, Book.id_book, status);
         AddButton.IsEnabled = false;
     }
+
     private void BookStatusComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
         if (User == null || Book == null)
@@ -112,5 +87,46 @@ public partial class BookInfoWindow : Window
             return;
 
         _userBookRepository.UpdateStatus(User.id_user, Book.id_book, selectedItem.Content.ToString());
+    }
+
+    private void ReturnToUserWindow(UserWindow userWindow)
+    {
+        var selectedItem = userWindow.BookStatusComboBox.SelectedItem as ComboBoxItem;
+        if (selectedItem == null)
+            return;
+
+        var page = new BookCatalogPage(selectedItem.Content.ToString()!, null, null, "Усі", null, null, userWindow, User);
+        userWindow.BookCatalogFrame.Content = page;
+        Hide();
+        userWindow.Show();
+    }
+
+    private void ReturnToCatalogWindow(BookCatalogWindow catalogWindow)
+    {
+        var selectedItem = catalogWindow.SortComboBox.SelectedItem as ComboBoxItem;
+        if (selectedItem == null)
+            return;
+
+        var page = new BookCatalogPage(
+            selectedItem.Content.ToString(),
+            catalogWindow.GetSelectedId(catalogWindow.genresComboBox),
+            catalogWindow.GetSelectedYear(),
+            catalogWindow.GetSelectedLanguage(),
+            catalogWindow.GetSelectedId(catalogWindow.authorsComboBox),
+            catalogWindow.GetSelectedId(catalogWindow.publishersComboBox),
+            catalogWindow, User);
+
+        catalogWindow.BookCatalogFrame.Content = page;
+        Hide();
+        catalogWindow.Show();
+    }
+
+    private void ReturnToSearchWindow(BookSearchWindow searchWindow)
+    {
+        var searchText = searchWindow.SearchText.Text;
+        var page = new BookCatalogPage(searchText, null, null, "Усі", null, null, searchWindow, User);
+        searchWindow.BookCatalogFrame.Content = page;
+        Hide();
+        searchWindow.Show();
     }
 }
