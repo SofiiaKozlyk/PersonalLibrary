@@ -1,0 +1,34 @@
+﻿using ClassLibrary.Entities;
+using Microsoft.EntityFrameworkCore;
+
+namespace ClassLibrary.Repositories;
+
+public class UserRepository
+{
+    public bool ExistsByLoginOrEmail(string login, string email)
+    {
+        using var db = new ApplicationContext();
+        return db.User.Any(u => u.Login == login || u.Email == email);
+    }
+
+    public User? GetByLogin(string login)
+    {
+        using var db = new ApplicationContext();
+        return db.User.FirstOrDefault(u => u.Login == login);
+    }
+
+    public void Add(User user)
+    {
+        using var db = new ApplicationContext();
+        db.Database.ExecuteSqlInterpolated(
+                    $@"EXEC procAddUser
+                        @login = {user.Login},
+                        @password = {user.Password},
+                        @firstName = {user.FirstName},
+                        @lastName = {user.LastName},
+                        @email = {user.Email},
+                        @birthday = {user.Birthday},
+                        @registrationDate = {user.RegistrationDate}");
+
+    }
+}
