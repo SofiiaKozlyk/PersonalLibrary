@@ -1,11 +1,12 @@
-﻿using System;
+﻿using ClassLibrary;
+using ClassLibrary.Entities;
+using ClassLibrary.Helpers;
+using Microsoft.EntityFrameworkCore;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
 using System.Windows;
-using ClassLibrary;
-using ClassLibrary.Entities;
-using Microsoft.EntityFrameworkCore;
 
 namespace Library;
 
@@ -15,12 +16,7 @@ public partial class MainWindow : Window
     {
         InitializeComponent();
     }
-    private void HasAccountButton_Click(object sender, RoutedEventArgs e)
-    {
-        LoginWindow loginWindow = new LoginWindow();
-        this.Visibility = Visibility.Hidden;
-        loginWindow.Show();
-    }
+
     private void RegistrationButton_Click(object sender, RoutedEventArgs e)
     {
         using (ApplicationContext db = new ApplicationContext())
@@ -35,7 +31,7 @@ public partial class MainWindow : Window
             if (string.IsNullOrEmpty(FirstNameText.Text) ||
                 string.IsNullOrEmpty(LastNameText.Text) ||
                 string.IsNullOrEmpty(LoginText.Text) ||
-                string.IsNullOrEmpty(PasswordText.Text) ||
+                string.IsNullOrEmpty(PasswordBox.Password) ||
                 string.IsNullOrEmpty(BirthdayText.Text))
             {
                 MessageBox.Show("Заповніть усі поля!", "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
@@ -64,20 +60,35 @@ public partial class MainWindow : Window
             {
                 DateTime currentDate = DateTime.Now;
                 string formattedDate = currentDate.ToString("dd.MM.yyyy");
-                db.Database.ExecuteSqlRaw($"EXEC procAddUser @login = '{LoginText.Text}', @password = '{PasswordText.Text}', " +
-                    $"@firstName = \'{FirstNameText.Text}\', @lastName = '{LastNameText.Text}', @email = \'{EmailText.Text}\', " +
-                    $"@birthday = \'{@BirthdayText.Text}\', @registrationDate = '{formattedDate}'");
+                string passwordHash = PasswordHasher.Hash(PasswordBox.Password);
+                db.Database.ExecuteSqlInterpolated(
+                    $@"EXEC procAddUser
+                        @login = {LoginText.Text},
+                        @password = {passwordHash},
+                        @firstName = {FirstNameText.Text},
+                        @lastName = {LastNameText.Text},
+                        @email = {EmailText.Text},
+                        @birthday = {formattedDate},
+                        @registrationDate = {DateTime.Today}");
                 MessageBox.Show("Користувача зареєстровано!", "Успішно", MessageBoxButton.OK, MessageBoxImage.Information);
-                List<User> user = db.User.FromSqlInterpolated($"SELECT * FROM [User] WHERE Login = {LoginText.Text} AND Password = {PasswordText.Text}").ToList();
-                if (user.Count > 0)
+                var user = db.User.FirstOrDefault(u => u.Login == LoginText.Text);
+                if (user != null && PasswordHasher.Verify(PasswordBox.Password, user.Password))
                 {
-                    UserWindow userWindow = new UserWindow(user[0]);
-                    this.Visibility = Visibility.Hidden;
+                    var userWindow = new UserWindow(user);
                     userWindow.Show();
+                    Close();
                 }
             }
         }
     }
+
+    private void HasAccountButton_Click(object sender, RoutedEventArgs e)
+    {
+        var loginWindow = new LoginWindow();
+        loginWindow.Show();
+        Close();
+    }
+
     static bool IsValidStr(string str, string pattern)
     {
         return Regex.IsMatch(str, pattern);

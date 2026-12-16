@@ -1,7 +1,5 @@
 ﻿using ClassLibrary;
-using ClassLibrary.Entities;
-using Microsoft.EntityFrameworkCore;
-using System.Collections.Generic;
+using ClassLibrary.Helpers;
 using System.Linq;
 using System.Windows;
 
@@ -13,30 +11,40 @@ public partial class LoginWindow : Window
     {
         InitializeComponent();
     }
-    public List<User> user;
+
     private void LoginButton_Click(object sender, RoutedEventArgs e)
     {
-        using (ApplicationContext db = new ApplicationContext())
+        string login = LoginText.Text.Trim();
+        string password = PasswordBox.Password;
+        if (string.IsNullOrWhiteSpace(login) || string.IsNullOrWhiteSpace(password))
         {
-            user = db.User.FromSqlInterpolated($"SELECT * FROM [User] WHERE Login = {LoginText.Text} AND Password = {PasswordText.Text}").ToList();
-            if (user.Count > 0)
-            {
-                MessageBox.Show("Користувача знайдено!", "Успішно", MessageBoxButton.OK, MessageBoxImage.Information);
-                UserWindow userWindow = new UserWindow(user[0]);
-                this.Visibility = Visibility.Hidden;
-                userWindow.Show();
-            }
-            else
-            {
-                MessageBox.Show("Такого користувача немає!", "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
-                return;
-            }
+            MessageBox.Show("Введіть логін і пароль!", "Помилка", MessageBoxButton.OK, MessageBoxImage.Warning);
+            return;
         }
+
+        using var db = new ApplicationContext();
+        var user = db.User.FirstOrDefault(u => u.Login == login);
+        if (user == null || !PasswordHasher.Verify(password, user.Password))
+        {
+            MessageBox.Show("Неправильний логін або пароль!", "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
+            return;
+        }
+
+        // Gradual migration of an old password to BCrypt
+        if (!PasswordHasher.IsHashed(user.Password))
+        {
+            user.Password = PasswordHasher.Hash(password);
+            db.SaveChanges();
+        }
+
+        var userWindow = new UserWindow(user);
+        userWindow.Show();
+        Close();
     }
     private void NotHasAccountButton_Click(object sender, RoutedEventArgs e)
     {
-        MainWindow mainWindow = new MainWindow();
-        this.Visibility = Visibility.Hidden;
+        var mainWindow = new MainWindow();
         mainWindow.Show();
+        Close();
     }
 }
