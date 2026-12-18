@@ -10,4 +10,19 @@ public class GenreRepository
         using var db = new ApplicationContext();
         return db.Genre.AsNoTracking().FirstOrDefault(g => g.id_genre == genreId);
     }
+
+    public bool Exists(string name)
+    {
+        using var db = new ApplicationContext();
+        return db.Genre.Any(g => g.Name == name);
+    }
+
+    public void Add(Genre genre)
+    {
+        using var db = new ApplicationContext();
+        db.Database.ExecuteSqlInterpolated(
+            $@"EXEC procAddGenre
+              @name = {genre.Name},
+              @description = {genre.Description}");
+    }
 }

@@ -1,8 +1,5 @@
-﻿using ClassLibrary;
-using ClassLibrary.Entities;
-using Microsoft.EntityFrameworkCore;
-using System.Collections.Generic;
-using System.Linq;
+﻿using ClassLibrary.Entities;
+using ClassLibrary.Repositories;
 using System.Windows;
 using System.Windows.Controls;
 
@@ -10,29 +7,38 @@ namespace Library;
 
 public partial class AddGenrePage : Page
 {
+    private readonly GenreRepository _genreRepository = new();
+
     public AddGenrePage()
     {
         InitializeComponent();
     }
+
     private void AddButton_Click(object sender, RoutedEventArgs e)
     {
-        using (ApplicationContext db = new ApplicationContext())
+        string name = NameText.Text.Trim();
+        string description = DescriptionText.Text.Trim();
+
+        if (string.IsNullOrWhiteSpace(name) ||
+            string.IsNullOrWhiteSpace(description))
         {
-            List<Genre> genreList = new List<Genre>();
-            genreList = db.Genre.FromSqlRaw($"SELECT * FROM Genre WHERE Name = \'{NameText.Text}\'").ToList();
-            if (string.IsNullOrEmpty(NameText.Text) ||
-                string.IsNullOrEmpty(DescriptionText.Text))
-            {
-                MessageBox.Show("Заповніть усі поля!", "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
-            }
-            else if (genreList.Count > 0)
-            {
-                MessageBox.Show("Такий жанр вже існує!", "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
-            }
-            else
-            {
-                db.Database.ExecuteSqlRaw($"EXEC procAddGenre @name = \'{NameText.Text}\', @description = \'{DescriptionText.Text}\'");
-            }
+            MessageBox.Show("Заповніть усі поля!", "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
+            return;
         }
+
+        if (_genreRepository.Exists(name))
+        {
+            MessageBox.Show("Такий жанр вже існує!", "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
+            return;
+        }
+
+        var genre = new Genre
+        {
+            Name = name,
+            Description = description
+        };
+
+        _genreRepository.Add(genre);
+        MessageBox.Show("Жанр успішно додано!", "Успіх", MessageBoxButton.OK, MessageBoxImage.Information);
     }
 }
