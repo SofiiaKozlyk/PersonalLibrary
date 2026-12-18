@@ -1,12 +1,13 @@
-﻿using ClassLibrary;
-using ClassLibrary.Helpers;
-using System.Linq;
+﻿using ClassLibrary.Helpers;
+using ClassLibrary.Repositories;
 using System.Windows;
 
 namespace Library;
 
 public partial class LoginWindow : Window
 {
+    private readonly UserRepository _userRepository = new();
+
     public LoginWindow()
     {
         InitializeComponent();
@@ -22,8 +23,7 @@ public partial class LoginWindow : Window
             return;
         }
 
-        using var db = new ApplicationContext();
-        var user = db.User.FirstOrDefault(u => u.Login == login);
+        var user = _userRepository.GetByLogin(login);
         if (user == null || !PasswordHasher.Verify(password, user.Password))
         {
             MessageBox.Show("Неправильний логін або пароль!", "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
@@ -34,7 +34,7 @@ public partial class LoginWindow : Window
         if (!PasswordHasher.IsHashed(user.Password))
         {
             user.Password = PasswordHasher.Hash(password);
-            db.SaveChanges();
+            _userRepository.Update(user);
         }
 
         var userWindow = new UserWindow(user);

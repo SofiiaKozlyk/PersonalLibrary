@@ -31,4 +31,11 @@ public class UserRepository
                         @registrationDate = {user.RegistrationDate}");
 
     }
+
+    public void Update(User user)
+    {
+        using var db = new ApplicationContext();
+        db.User.Update(user);
+        db.SaveChanges();
+    }
 }

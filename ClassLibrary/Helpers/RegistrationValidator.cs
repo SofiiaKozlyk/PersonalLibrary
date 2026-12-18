@@ -1,4 +1,5 @@
-﻿using System.Text.RegularExpressions;
+﻿using System.Text;
+using System.Text.RegularExpressions;
 
 namespace ClassLibrary.Helpers;
 
@@ -24,6 +25,15 @@ public static class RegistrationValidator
 
         if (!Regex.IsMatch(lastName, NamePattern))
             return "Ви неправильно ввели своє прізвище!";
+
+        if (login.Length > 50)
+            return "Логін не повинен перевищувати 50 символів!";
+
+        if (password.Length < 8)
+            return "Пароль повинен містити щонайменше 8 символів!";
+
+        if (Encoding.UTF8.GetByteCount(password) > 72)
+            return "Пароль занадто довгий!";
 
         if (!Regex.IsMatch(email, EmailPattern))
             return "Ви неправильно ввели свою електронну адресу!";
