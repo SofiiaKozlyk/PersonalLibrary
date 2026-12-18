@@ -1,7 +1,8 @@
-﻿using System.Text;
+﻿using System.Globalization;
+using System.Text;
 using System.Text.RegularExpressions;
 
-namespace ClassLibrary.Helpers;
+namespace ClassLibrary.Helpers.Validators;
 
 public static class RegistrationValidator
 {
@@ -41,8 +42,8 @@ public static class RegistrationValidator
         if (!DateTime.TryParseExact(
                 birthday,
                 "dd.MM.yyyy",
-                System.Globalization.CultureInfo.InvariantCulture,
-                System.Globalization.DateTimeStyles.None,
+                CultureInfo.InvariantCulture,
+                DateTimeStyles.None,
                 out DateTime birthDate) ||
             birthDate >= DateTime.Today)
         {

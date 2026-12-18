@@ -15,11 +15,7 @@ public partial class UserWindow : Window
         BookStatusComboBox.SelectionChanged += BookStatusComboBox_SelectionChanged;
         if(User != null)
         {
-            UserLoginLabel.Content = $"{User.Login}";
-            UserFirstNameLabel.Content = $"{User.FirstName}";
-            UserLastNameLabel.Content = $"{User.LastName}";
-            UserBirthdayLabel.Content = $"{User.Birthday}";
-            UserRegistrationDateLabel.Content = $"{User.RegistrationDate}";
+            LoadUserInfo();
             BookCatalogFrame.Content = new BookCatalogPage("Усі", null, null, "Усі", null, null, this, User);
             if (User.Status.Trim() != "Admin")
             {
@@ -59,5 +55,14 @@ public partial class UserWindow : Window
     {
         ComboBoxItem bookStatusSelectedItem = (ComboBoxItem)BookStatusComboBox.Items[BookStatusComboBox.SelectedIndex];
         BookCatalogFrame.Content = new BookCatalogPage($"{bookStatusSelectedItem.Content}", null, null, "Усі", null, null, this, User);
+    }
+
+    private void LoadUserInfo()
+    {
+        UserLoginLabel.Content = $"{User.Login}";
+        UserFirstNameLabel.Content = $"{User.FirstName}";
+        UserLastNameLabel.Content = $"{User.LastName}";
+        UserBirthdayLabel.Content = $"{User.Birthday}";
+        UserRegistrationDateLabel.Content = $"{User.RegistrationDate}";
     }
 }

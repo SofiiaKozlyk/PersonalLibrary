@@ -1,10 +1,8 @@
-﻿using ClassLibrary;
-using ClassLibrary.Entities;
-using Microsoft.EntityFrameworkCore;
+﻿using ClassLibrary.Entities;
+using ClassLibrary.Helpers.Validators;
+using ClassLibrary.Repositories;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text.RegularExpressions;
+using System.Globalization;
 using System.Windows;
 using System.Windows.Controls;
 
@@ -12,55 +10,44 @@ namespace Library;
 
 public partial class AddAuthorPage : Page
 {
+    private readonly AuthorRepository _authorRepository = new();
+
     public AddAuthorPage()
     {
         InitializeComponent();
     }
+
     private void AddButton_Click(object sender, RoutedEventArgs e)
     {
-        using (ApplicationContext db = new ApplicationContext())
+        string firstName = FirstNameText.Text.Trim();
+        string lastName = LastNameText.Text.Trim();
+        string birthdayText = BirthdayText.Text.Trim();
+        string country = CountryText.Text.Trim();
+
+        string? validationError = AuthorValidator.Validate(firstName, lastName, birthdayText, country);
+        if (validationError != null)
         {
-            List<Author> authorList = new List<Author>();
-            authorList = db.Author.FromSqlRaw($"SELECT * FROM Author WHERE FirstName = \'{FirstNameText.Text}\' AND LastName = \'{LastNameText.Text}\'").ToList();
-            string namePattern = @"^[А-ЩЬЮЯҐЄIІЇ][а-щьюяґєії']*$";
-            string datePattern = @"^(0[1-9]|[12][0-9]|3[01])\.(0[1-9]|1[0-2])\.\d{4}$";
-            DateTime today = DateTime.Today;
-            DateTime date;
-            if (string.IsNullOrEmpty(FirstNameText.Text) ||
-                string.IsNullOrEmpty(LastNameText.Text) ||
-               string.IsNullOrEmpty(BirthdayText.Text) ||
-                string.IsNullOrEmpty(CountryText.Text))
-            {
-                MessageBox.Show("Заповніть усі поля!", "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
-            }
-            else if (!IsValidStr(FirstNameText.Text, namePattern))
-            {
-                MessageBox.Show("Ви неправильно ввели ім'я автора!", "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
-            }
-            else if (!IsValidStr(LastNameText.Text, namePattern))
-            {
-                MessageBox.Show("Ви неправильно ввели прізвище автора!", "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
-            }
-            else if (!IsValidStr(BirthdayText.Text, datePattern) || !(DateTime.TryParse(BirthdayText.Text, out date) && date < today))
-            {
-                MessageBox.Show("Ви неправильно ввели день народження автора!", "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
-            }
-            else if (!IsValidStr(CountryText.Text, namePattern))
-            {
-                MessageBox.Show("Ви неправильно ввели країну автора!", "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
-            }
-            else if (authorList.Count > 0)
-            {
-                MessageBox.Show("Такий автор вже існує!", "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
-            }
-            else
-            {
-                db.Database.ExecuteSqlRaw($"EXEC procAddAuthor @firstName = \'{FirstNameText.Text}\', @lastName = \'{LastNameText.Text}\', @birthday = \'{BirthdayText.Text}\', @country = \'{CountryText.Text}\'");
-            }
+            MessageBox.Show(validationError, "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
+            return;
         }
-    }
-    static bool IsValidStr(string str, string pattern)
-    {
-        return Regex.IsMatch(str, pattern);
+
+        if (_authorRepository.Exists(firstName, lastName))
+        {
+            MessageBox.Show("Такий автор вже існує!", "Помилка",
+                MessageBoxButton.OK, MessageBoxImage.Error);
+            return;
+        }
+
+        DateTime birthday = DateTime.ParseExact(birthdayText, "dd.MM.yyyy", CultureInfo.InvariantCulture);
+        var author = new Author
+        {
+            FirstName = firstName,
+            LastName = lastName,
+            Birthday = birthday,
+            Country = country
+        };
+
+        _authorRepository.Add(author);
+        MessageBox.Show("Автора успішно додано!", "Успіх", MessageBoxButton.OK, MessageBoxImage.Information);
     }
 }

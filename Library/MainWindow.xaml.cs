@@ -1,5 +1,6 @@
 ﻿using ClassLibrary.Entities;
 using ClassLibrary.Helpers;
+using ClassLibrary.Helpers.Validators;
 using ClassLibrary.Repositories;
 using System;
 using System.Windows;
