@@ -6,103 +6,91 @@ namespace Library;
 
 public partial class ShowWindow : Window
 {
-    private User User;
+    private readonly User _user;
+
     public ShowWindow(User user)
     {
         InitializeComponent();
-        ComboBoxItem tableSelectedItem = (ComboBoxItem)TablesComboBox.Items[TablesComboBox.SelectedIndex];
-        ComboBoxItem actionSelectedItem = (ComboBoxItem)ActionsComboBox.Items[ActionsComboBox.SelectedIndex];
-        DataGridFrame.Content = new ShowPage(TableName(tableSelectedItem.Content.ToString()), actionSelectedItem.Content.ToString());
-        User = user;
+
+        _user = user;
+
+        if (TablesComboBox.SelectedItem is ComboBoxItem tableItem &&
+            ActionsComboBox.SelectedItem is ComboBoxItem actionItem)
+        {
+            DataGridFrame.Content = new ShowPage(
+                TableName(tableItem.Content.ToString()),
+                actionItem.Content.ToString());
+        }
     }
+
     private void WindowComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
-        if (WindowComboBox.SelectedIndex == 1)
+        Window? window = WindowComboBox.SelectedIndex switch
         {
-            BookCatalogWindow bookCatalogWindow = new BookCatalogWindow(User);
-            this.Visibility = Visibility.Hidden;
-            bookCatalogWindow.Show();
-        }
-        else if (WindowComboBox.SelectedIndex == 0)
-        {
-            UserWindow userWindow = new UserWindow(User);
-            this.Visibility = Visibility.Hidden;
-            userWindow.Show();
-        }
-        else if (WindowComboBox.SelectedIndex == 2)
-        {
-            BookSearchWindow bookSearchWindow = new BookSearchWindow(User);
-            this.Visibility = Visibility.Hidden;
-            bookSearchWindow.Show();
-        }
-        else if (WindowComboBox.SelectedIndex == 4)
-        {
-            MainWindow mainWindow = new MainWindow();
-            this.Visibility = Visibility.Hidden;
-            mainWindow.Show();
-        }
+            0 => new UserWindow(_user),
+            1 => new BookCatalogWindow(_user),
+            2 => new BookSearchWindow(_user),
+            4 => new MainWindow(),
+            _ => null
+        };
+
+        if (window == null)
+            return;
+
+        window.Show();
+        Close();
     }
+
     private void ApplyButton_Click(object sender, RoutedEventArgs e)
     {
-        ComboBoxItem tableSelectedItem = (ComboBoxItem)TablesComboBox.Items[TablesComboBox.SelectedIndex];
-        if (ActionsComboBox.SelectedIndex == 3)
+        if (TablesComboBox.SelectedItem is not ComboBoxItem tableItem ||
+            ActionsComboBox.SelectedItem is not ComboBoxItem actionItem)
         {
-            if (tableSelectedItem.Content.ToString() == "Автори")
-            {
-                DataGridFrame.Content = new AddAuthorPage();
-            }
-            else if (tableSelectedItem.Content.ToString() == "Видавництва")
-            {
-                DataGridFrame.Content = new AddPublisherPage();
-            }
-            else if (tableSelectedItem.Content.ToString() == "Жанри")
-            {
-                DataGridFrame.Content = new AddGenrePage();
-            }
-            else if (tableSelectedItem.Content.ToString() == "Книги")
-            {
-                DataGridFrame.Content = new AddBookPage();
-            }
-            else
-            {
-                MessageBox.Show("Ви не можете додавати користувачів та вибрані ними книги!", "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
-            }
+            MessageBox.Show("Виберіть таблицю та дію!");
+            return;
         }
-        else if (ActionsComboBox.SelectedIndex == 4)
+
+        string table = TableName(tableItem.Content.ToString());
+        string action = actionItem.Content.ToString();
+        if (action == "Додати")
+        {
+            DataGridFrame.Content = table switch
+            {
+                "Author" => new AddAuthorPage(),
+                "Publisher" => new AddPublisherPage(),
+                "Genre" => new AddGenrePage(),
+                "Book" => new AddBookPage(),
+                _ => null
+            };
+
+            if (DataGridFrame.Content == null)
+            {
+                MessageBox.Show("Ви не можете додавати користувачів та вибрані ними книги!", "Помилка",
+                    MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+
+            return;
+        }
+
+        if (action == "Статистика")
         {
             DataGridFrame.Content = new ShowStatisticsPage();
+            return;
         }
-        else
-        {
-            ComboBoxItem actionSelectedItem = (ComboBoxItem)ActionsComboBox.Items[ActionsComboBox.SelectedIndex];
-            DataGridFrame.Content = new ShowPage(TableName(tableSelectedItem.Content.ToString()), actionSelectedItem.Content.ToString());
-        }
+
+        DataGridFrame.Content = new ShowPage(table, action);
     }
+
     private string TableName(string name)
     {
-        if (name == "Автори")
+        return name switch
         {
-            return "Author";
-        }
-        else if (name == "Видавництва")
-        {
-            return "Publisher";
-        }
-        else if (name == "Жанри")
-        {
-            return "Genre";
-        }
-        else if (name == "Користувачі")
-        {
-            return "User";
-        }
-        else if (name == "Книги")
-        {
-            return "Book";
-        }
-        else
-        {
-            return "AddBook";
-        }
+            "Автори" => "Author",
+            "Видавництва" => "Publisher",
+            "Жанри" => "Genre",
+            "Користувачі" => "User",
+            "Книги" => "Book",
+            _ => "AddBook"
+        };
     }
 }
