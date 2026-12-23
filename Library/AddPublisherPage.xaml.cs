@@ -1,9 +1,6 @@
-﻿using ClassLibrary;
-using ClassLibrary.Entities;
-using Microsoft.EntityFrameworkCore;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text.RegularExpressions;
+﻿using ClassLibrary.Entities;
+using ClassLibrary.Helpers.Validators;
+using ClassLibrary.Repositories;
 using System.Windows;
 using System.Windows.Controls;
 
@@ -11,44 +8,41 @@ namespace Library;
 
 public partial class AddPublisherPage : Page
 {
+    private readonly PublisherRepository _publisherRepository = new();
+
     public AddPublisherPage()
     {
         InitializeComponent();
     }
+
     private void AddButton_Click(object sender, RoutedEventArgs e)
     {
-        using (ApplicationContext db = new ApplicationContext())
+        string name = NameText.Text.Trim();
+        string email = EmailText.Text.Trim();
+        string country = CountryText.Text.Trim();
+
+        string? validationError = PublisherValidator.Validate(name, email, country);
+        if (validationError != null)
         {
-            List<Publisher> publisherList = new List<Publisher>();
-            publisherList = db.Publisher.FromSqlRaw($"SELECT * FROM Publisher WHERE Name = \'{NameText.Text}\' OR Email = \'{EmailText.Text}\'").ToList();
-            string namePattern = @"^[А-ЩЬЮЯҐЄIІЇ][а-щьюяґєії']*$";
-            string emailPattern = @"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$";
-            if (string.IsNullOrEmpty(NameText.Text) ||
-                string.IsNullOrEmpty(EmailText.Text) ||
-                string.IsNullOrEmpty(CountryText.Text))
-            {
-                MessageBox.Show("Заповніть усі поля!", "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
-            }
-            else if (!IsValidStr(EmailText.Text, emailPattern))
-            {
-                MessageBox.Show("Ви неправильно ввели електронну адресу видавництва!", "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
-            }
-            else if (!IsValidStr(CountryText.Text, namePattern))
-            {
-                MessageBox.Show("Ви неправильно ввели країну видавництва!", "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
-            }
-            else if (publisherList.Count > 0)
-            {
-                MessageBox.Show("Таке видавництво вже існує!", "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
-            }
-            else
-            {
-                db.Database.ExecuteSqlRaw($"EXEC procAddPublisher @name = \'{NameText.Text}\', @email = \'{EmailText.Text}\', @country = \'{CountryText.Text}\'");
-            }
+            MessageBox.Show(validationError, "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
+            return;
         }
-    }
-    static bool IsValidStr(string str, string pattern)
-    {
-        return Regex.IsMatch(str, pattern);
+
+        if (_publisherRepository.ExistsByNameOrEmail(name, email))
+        {
+            MessageBox.Show("Таке видавництво вже існує!", "Помилка",
+                MessageBoxButton.OK, MessageBoxImage.Error);
+            return;
+        }
+
+        var publisher = new Publisher
+        {
+            Name = name,
+            Email = email,
+            Country = country
+        };
+
+        _publisherRepository.Add(publisher);
+        MessageBox.Show("Видавництво успішно додано!", "Успіх", MessageBoxButton.OK, MessageBoxImage.Information);
     }
 }
