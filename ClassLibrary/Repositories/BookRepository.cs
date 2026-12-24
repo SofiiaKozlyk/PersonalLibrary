@@ -5,6 +5,12 @@ namespace ClassLibrary.Repositories;
 
 public class BookRepository
 {
+    public List<object> GetAll()
+    {
+        using var db = new ApplicationContext();
+        return db.Book.AsNoTracking().Cast<object>().ToList();
+    }
+
     public List<Book> SearchBooks(string search)
     {
         using var db = new ApplicationContext();
@@ -76,5 +82,12 @@ public class BookRepository
     {
         using var db = new ApplicationContext();
         return db.Book.AsNoTracking().FirstOrDefault(b => b.id_book == bookId);
+    }
+
+    public void Delete(object entity)
+    {
+        using var db = new ApplicationContext();
+        db.Book.Remove((Book)entity);
+        db.SaveChanges();
     }
 }

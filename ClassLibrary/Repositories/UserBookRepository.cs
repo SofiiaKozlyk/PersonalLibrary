@@ -1,9 +1,16 @@
 ﻿using ClassLibrary.Entities;
+using Microsoft.EntityFrameworkCore;
 
 namespace ClassLibrary.Repositories;
 
 public class UserBookRepository
 {
+    public List<object> GetAll()
+    {
+        using var db = new ApplicationContext();
+        return db.AddBook.AsNoTracking().Cast<object>().ToList();
+    }
+
     public bool IsBookAdded(int userId, int bookId)
     {
         using var db = new ApplicationContext();
@@ -26,6 +33,13 @@ public class UserBookRepository
             return;
 
         userBook.Status = status;
+        db.SaveChanges();
+    }
+
+    public void Delete(object entity)
+    {
+        using var db = new ApplicationContext();
+        db.AddBook.Remove((AddBook)entity);
         db.SaveChanges();
     }
 }

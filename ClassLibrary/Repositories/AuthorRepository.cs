@@ -5,6 +5,12 @@ namespace ClassLibrary.Repositories;
 
 public class AuthorRepository
 {
+    public List<object> GetAll()
+    {
+        using var db = new ApplicationContext();
+        return db.Author.AsNoTracking().Cast<object>().ToList();
+    }
+
     public Author? GetById(int authorId)
     {
         using var db = new ApplicationContext();
@@ -28,5 +34,12 @@ public class AuthorRepository
               @lastName = {author.LastName},
               @birthday = {author.Birthday},
               @country = {author.Country}");
+    }
+
+    public void Delete(object entity)
+    {
+        using var db = new ApplicationContext();
+        db.Author.Remove((Author)entity);
+        db.SaveChanges();
     }
 }

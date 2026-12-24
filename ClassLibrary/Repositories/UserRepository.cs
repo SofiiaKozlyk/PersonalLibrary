@@ -5,6 +5,12 @@ namespace ClassLibrary.Repositories;
 
 public class UserRepository
 {
+    public List<object> GetAll()
+    {
+        using var db = new ApplicationContext();
+        return db.User.AsNoTracking().Cast<object>().ToList();
+    }
+
     public bool ExistsByLoginOrEmail(string login, string email)
     {
         using var db = new ApplicationContext();
@@ -36,6 +42,13 @@ public class UserRepository
     {
         using var db = new ApplicationContext();
         db.User.Update(user);
+        db.SaveChanges();
+    }
+
+    public void Delete(object entity)
+    {
+        using var db = new ApplicationContext();
+        db.User.Remove((User)entity);
         db.SaveChanges();
     }
 }
