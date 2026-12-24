@@ -32,10 +32,18 @@ public class GenreRepository
               @description = {genre.Description}");
     }
 
-    public void Delete(object entity)
+    public void Update(Genre genre, string propertyName)
     {
         using var db = new ApplicationContext();
-        db.Genre.Remove((Genre)entity);
+        var entry = db.Attach(genre);
+        entry.Property(propertyName).IsModified = true;
+        db.SaveChanges();
+    }
+
+    public void Delete(Genre entity)
+    {
+        using var db = new ApplicationContext();
+        db.Genre.Remove(entity);
         db.SaveChanges();
     }
 }

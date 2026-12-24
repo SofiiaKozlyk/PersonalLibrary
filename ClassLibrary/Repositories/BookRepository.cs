@@ -84,10 +84,18 @@ public class BookRepository
         return db.Book.AsNoTracking().FirstOrDefault(b => b.id_book == bookId);
     }
 
-    public void Delete(object entity)
+    public void Update(Book book, string propertyName)
     {
         using var db = new ApplicationContext();
-        db.Book.Remove((Book)entity);
+        var entry = db.Attach(book);
+        entry.Property(propertyName).IsModified = true;
+        db.SaveChanges();
+    }
+
+    public void Delete(Book entity)
+    {
+        using var db = new ApplicationContext();
+        db.Book.Remove(entity);
         db.SaveChanges();
     }
 }

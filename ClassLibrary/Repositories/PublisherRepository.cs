@@ -35,10 +35,18 @@ public class PublisherRepository
               @country = {publisher.Country}");
     }
 
-    public void Delete(object entity)
+    public void Update(Publisher publisher, string propertyName)
     {
         using var db = new ApplicationContext();
-        db.Publisher.Remove((Publisher)entity);
+        var entry = db.Attach(publisher);
+        entry.Property(propertyName).IsModified = true;
+        db.SaveChanges();
+    }
+
+    public void Delete(Publisher entity)
+    {
+        using var db = new ApplicationContext();
+        db.Publisher.Remove(entity);
         db.SaveChanges();
     }
 }

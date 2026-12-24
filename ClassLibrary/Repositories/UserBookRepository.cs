@@ -36,10 +36,18 @@ public class UserBookRepository
         db.SaveChanges();
     }
 
-    public void Delete(object entity)
+    public void Update(AddBook userBook, string propertyName)
     {
         using var db = new ApplicationContext();
-        db.AddBook.Remove((AddBook)entity);
+        var entry = db.Attach(userBook);
+        entry.Property(propertyName).IsModified = true;
+        db.SaveChanges();
+    }
+
+    public void Delete(AddBook entity)
+    {
+        using var db = new ApplicationContext();
+        db.AddBook.Remove(entity);
         db.SaveChanges();
     }
 }

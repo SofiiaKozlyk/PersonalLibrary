@@ -45,10 +45,18 @@ public class UserRepository
         db.SaveChanges();
     }
 
-    public void Delete(object entity)
+    public void Update(User user, string propertyName)
     {
         using var db = new ApplicationContext();
-        db.User.Remove((User)entity);
+        var entry = db.Attach(user);
+        entry.Property(propertyName).IsModified = true;
+        db.SaveChanges();
+    }
+
+    public void Delete(User entity)
+    {
+        using var db = new ApplicationContext();
+        db.User.Remove(entity);
         db.SaveChanges();
     }
 }

@@ -1,10 +1,10 @@
-﻿using ClassLibrary;
-using ClassLibrary.Entities;
+﻿using ClassLibrary.Entities;
 using ClassLibrary.Repositories;
-using Microsoft.EntityFrameworkCore;
 using System;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Threading;
 
 namespace Library;
 
@@ -30,6 +30,7 @@ public partial class ShowPage : Page
 
         ShowTable();
     }
+
     private void ShowTable()
     {
         TableDataGrid.ItemsSource = _table switch
@@ -77,27 +78,32 @@ public partial class ShowPage : Page
 
     private void TableDataGrid_CellEditEnding(object sender, DataGridCellEditEndingEventArgs e)
     {
-        if(_action == "Змінити")
+        if (_action != "Змінити" || e.EditAction != DataGridEditAction.Commit)
+            return;
+
+        if (e.Column is not DataGridBoundColumn column || column.Binding is not Binding binding)
+            return;
+
+        string propertyName = binding.Path?.Path;
+        if (string.IsNullOrWhiteSpace(propertyName) || propertyName.Contains('.'))
+            return;
+
+        var selectedObject = e.Row.Item;
+        Dispatcher.BeginInvoke(DispatcherPriority.Background, new Action(() =>
         {
-            using (ApplicationContext db = new ApplicationContext())
+            try
             {
-                string columnName = e.Column.Header.ToString();
-                string editedValue = (e.EditingElement as TextBox).Text;
-                var selectedObject = TableDataGrid.SelectedItem;
-                string zeroColumnName = TableDataGrid.Columns[0].Header.ToString();
-                var zeroColumnValue = selectedObject.GetType().GetProperty(zeroColumnName).GetValue(selectedObject, null);
-                if(_table == "AddBook")
-                {
-                    string firstColumnName = TableDataGrid.Columns[1].Header.ToString();
-                    var firstColumnValue = selectedObject.GetType().GetProperty(firstColumnName).GetValue(selectedObject, null);
-                    db.Database.ExecuteSqlRaw($"UPDATE [{_table}] SET {columnName} = '{editedValue}' WHERE {zeroColumnName} = {zeroColumnValue} AND {firstColumnName} = {firstColumnValue}");
-                }
-                else
-                {
-                    db.Database.ExecuteSqlRaw($"UPDATE [{_table}] SET {columnName} = '{editedValue}' WHERE {zeroColumnName} = {zeroColumnValue}");
-                }
+                UpdateSelected(selectedObject, propertyName);
+                ShowTable();
             }
-        }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Не вдалося зберегти зміни: {ex.Message}", "Помилка",
+                    MessageBoxButton.OK, MessageBoxImage.Error);
+
+                ShowTable();
+            }
+        }));
     }
 
     private void DeleteSelected(object entity)
@@ -126,6 +132,39 @@ public partial class ShowPage : Page
 
             case "AddBook":
                 _userBookRepository.Delete((AddBook)entity);
+                break;
+
+            default:
+                throw new ArgumentException("Невідома таблиця.");
+        }
+    }
+
+    private void UpdateSelected(object entity, string propertyName)
+    {
+        switch (_table)
+        {
+            case "Author":
+                _authorRepository.Update((Author)entity, propertyName);
+                break;
+
+            case "Publisher":
+                _publisherRepository.Update((Publisher)entity, propertyName);
+                break;
+
+            case "Genre":
+                _genreRepository.Update((Genre)entity, propertyName);
+                break;
+
+            case "User":
+                _userRepository.Update((User)entity, propertyName);
+                break;
+
+            case "Book":
+                _bookRepository.Update((Book)entity, propertyName);
+                break;
+
+            case "AddBook":
+                _userBookRepository.Update((AddBook)entity, propertyName);
                 break;
 
             default:

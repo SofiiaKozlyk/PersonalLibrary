@@ -36,10 +36,18 @@ public class AuthorRepository
               @country = {author.Country}");
     }
 
-    public void Delete(object entity)
+    public void Update(Author author, string propertyName)
     {
         using var db = new ApplicationContext();
-        db.Author.Remove((Author)entity);
+        var entry = db.Attach(author);
+        entry.Property(propertyName).IsModified = true;
+        db.SaveChanges();
+    }
+
+    public void Delete(Author entity)
+    {
+        using var db = new ApplicationContext();
+        db.Author.Remove(entity);
         db.SaveChanges();
     }
 }
