@@ -1,9 +1,10 @@
 ﻿using ClassLibrary.Entities;
+using ClassLibrary.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
 namespace ClassLibrary.Repositories;
 
-public class BookRepository
+public class BookRepository : IBookRepository
 {
     public List<object> GetAll()
     {
@@ -78,10 +79,10 @@ public class BookRepository
 
         return query.ToList();
     }
-    public Book? GetById(int bookId)
+    public Book? GetById(int id)
     {
         using var db = new ApplicationContext();
-        return db.Book.AsNoTracking().FirstOrDefault(b => b.id_book == bookId);
+        return db.Book.AsNoTracking().FirstOrDefault(b => b.id_book == id);
     }
 
     public void Update(Book book, string propertyName)
@@ -92,10 +93,10 @@ public class BookRepository
         db.SaveChanges();
     }
 
-    public void Delete(Book entity)
+    public void Delete(Book book)
     {
         using var db = new ApplicationContext();
-        db.Book.Remove(entity);
+        db.Book.Remove(book);
         db.SaveChanges();
     }
 }

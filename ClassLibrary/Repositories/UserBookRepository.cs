@@ -1,9 +1,10 @@
 ﻿using ClassLibrary.Entities;
+using ClassLibrary.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
 namespace ClassLibrary.Repositories;
 
-public class UserBookRepository
+public class UserBookRepository : IUserBookRepository
 {
     public List<object> GetAll()
     {
@@ -44,10 +45,10 @@ public class UserBookRepository
         db.SaveChanges();
     }
 
-    public void Delete(AddBook entity)
+    public void Delete(AddBook userBook)
     {
         using var db = new ApplicationContext();
-        db.AddBook.Remove(entity);
+        db.AddBook.Remove(userBook);
         db.SaveChanges();
     }
 }

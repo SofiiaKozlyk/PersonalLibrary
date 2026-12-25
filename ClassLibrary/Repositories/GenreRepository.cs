@@ -1,9 +1,10 @@
 ﻿using ClassLibrary.Entities;
+using ClassLibrary.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
 namespace ClassLibrary.Repositories;
 
-public class GenreRepository
+public class GenreRepository : IGenreRepository
 {
     public List<object> GetAll()
     {
@@ -11,10 +12,10 @@ public class GenreRepository
         return db.Genre.AsNoTracking().Cast<object>().ToList();
     }
 
-    public Genre? GetById(int genreId)
+    public Genre? GetById(int id)
     {
         using var db = new ApplicationContext();
-        return db.Genre.AsNoTracking().FirstOrDefault(g => g.id_genre == genreId);
+        return db.Genre.AsNoTracking().FirstOrDefault(g => g.id_genre == id);
     }
 
     public bool Exists(string name)
@@ -40,10 +41,10 @@ public class GenreRepository
         db.SaveChanges();
     }
 
-    public void Delete(Genre entity)
+    public void Delete(Genre genre)
     {
         using var db = new ApplicationContext();
-        db.Genre.Remove(entity);
+        db.Genre.Remove(genre);
         db.SaveChanges();
     }
 }

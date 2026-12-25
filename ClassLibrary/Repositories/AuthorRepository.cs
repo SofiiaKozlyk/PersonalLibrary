@@ -1,9 +1,10 @@
 ﻿using ClassLibrary.Entities;
+using ClassLibrary.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
 namespace ClassLibrary.Repositories;
 
-public class AuthorRepository
+public class AuthorRepository : IAuthorRepository
 {
     public List<object> GetAll()
     {
@@ -11,10 +12,10 @@ public class AuthorRepository
         return db.Author.AsNoTracking().Cast<object>().ToList();
     }
 
-    public Author? GetById(int authorId)
+    public Author? GetById(int id)
     {
         using var db = new ApplicationContext();
-        return db.Author.AsNoTracking().FirstOrDefault(a => a.id_author == authorId);
+        return db.Author.AsNoTracking().FirstOrDefault(a => a.id_author == id);
     }
 
     public bool Exists(string firstName, string lastName)
@@ -44,10 +45,10 @@ public class AuthorRepository
         db.SaveChanges();
     }
 
-    public void Delete(Author entity)
+    public void Delete(Author author)
     {
         using var db = new ApplicationContext();
-        db.Author.Remove(entity);
+        db.Author.Remove(author);
         db.SaveChanges();
     }
 }

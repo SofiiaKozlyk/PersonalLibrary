@@ -1,9 +1,10 @@
 ﻿using ClassLibrary.Entities;
+using ClassLibrary.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
 namespace ClassLibrary.Repositories;
 
-public class PublisherRepository
+public class PublisherRepository : IPublisherRepository
 {
     public List<object> GetAll()
     {
@@ -11,10 +12,10 @@ public class PublisherRepository
         return db.Publisher.AsNoTracking().Cast<object>().ToList();
     }
 
-    public Publisher? GetById(int publisherId)
+    public Publisher? GetById(int id)
     {
         using var db = new ApplicationContext();
-        return db.Publisher.AsNoTracking().FirstOrDefault(p => p.id_publisher == publisherId);
+        return db.Publisher.AsNoTracking().FirstOrDefault(p => p.id_publisher == id);
     }
 
     public bool ExistsByNameOrEmail(string name, string email)
@@ -43,10 +44,10 @@ public class PublisherRepository
         db.SaveChanges();
     }
 
-    public void Delete(Publisher entity)
+    public void Delete(Publisher publisher)
     {
         using var db = new ApplicationContext();
-        db.Publisher.Remove(entity);
+        db.Publisher.Remove(publisher);
         db.SaveChanges();
     }
 }
