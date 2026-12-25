@@ -1,5 +1,6 @@
 ﻿using ClassLibrary;
 using ClassLibrary.Entities;
+using Library.Services;
 using Microsoft.EntityFrameworkCore;
 using System.Collections.Generic;
 using System.Linq;
@@ -17,16 +18,20 @@ public partial class BookCatalogWindow : Window
     public ComboBox booksLanguageComboBox;
     public ComboBox authorsComboBox;
     public ComboBox publishersComboBox;
-    private readonly User User;
 
-    public BookCatalogWindow(User user)
+    private readonly User _user;
+    private readonly IWindowNavigationService _navigationService;
+
+    public BookCatalogWindow(User user, IWindowNavigationService navigationService)
     {
         InitializeComponent();
         AddFilter();
         SortComboBox.SelectedIndex = 0;
-        User = user;
+        _user = user;
+        _navigationService = navigationService;
+
         CreateBookCatalogPage();
-        if (User.Status.Trim() != "Admin")
+        if (_user.Status.Trim() != "Admin")
         {
             ComboBoxItem windowSelectedItem = (ComboBoxItem)WindowComboBox.Items[3];
             windowSelectedItem.IsEnabled = false;
@@ -202,29 +207,23 @@ public partial class BookCatalogWindow : Window
 
     private void WindowComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
-        if (WindowComboBox.SelectedIndex == 0)
+        switch (WindowComboBox.SelectedIndex)
         {
-            UserWindow userWindow = new UserWindow(User);
-            this.Visibility = Visibility.Hidden;
-            userWindow.Show();
-        }
-        else if (WindowComboBox.SelectedIndex == 2)
-        {
-            BookSearchWindow bookSearchWindow = new BookSearchWindow(User);
-            this.Visibility = Visibility.Hidden;
-            bookSearchWindow.Show();
-        }
-        else if (WindowComboBox.SelectedIndex == 3)
-        {
-            ShowWindow showWindow = new ShowWindow(User);
-            this.Visibility = Visibility.Hidden;
-            showWindow.Show();
-        }
-        else if (WindowComboBox.SelectedIndex == 4)
-        {
-            MainWindow mainWindow = new MainWindow();
-            this.Visibility = Visibility.Hidden;
-            mainWindow.Show();
+            case 0:
+                _navigationService.NavigateTo<UserWindow>(this, _user);
+                break;
+
+            case 2:
+                _navigationService.NavigateTo<BookSearchWindow>(this, _user);
+                break;
+
+            case 3:
+                _navigationService.NavigateTo<ShowWindow>(this, _user);
+                break;
+
+            case 4:
+                _navigationService.NavigateTo<MainWindow>(this);
+                break;
         }
     }
 
@@ -246,7 +245,7 @@ public partial class BookCatalogWindow : Window
         int? authorId = GetSelectedId(authorsComboBox);
         int? publisherId = GetSelectedId(publishersComboBox);
 
-        BookCatalogFrame.Content = new BookCatalogPage(sort, genreId, year, language, authorId, publisherId, this, User);
+        BookCatalogFrame.Content = new BookCatalogPage(sort, genreId, year, language, authorId, publisherId, this, _user);
     }
 
     internal int? GetSelectedId(ComboBox comboBox)

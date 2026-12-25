@@ -1,4 +1,5 @@
 ﻿using ClassLibrary.Entities;
+using Library.Services;
 using System.Windows;
 using System.Windows.Controls;
 
@@ -7,12 +8,14 @@ namespace Library;
 public partial class ShowWindow : Window
 {
     private readonly User _user;
+    private readonly IWindowNavigationService _navigationService;
 
-    public ShowWindow(User user)
+    public ShowWindow(User user, IWindowNavigationService navigationService)
     {
         InitializeComponent();
 
         _user = user;
+        _navigationService = navigationService;
 
         if (TablesComboBox.SelectedItem is ComboBoxItem tableItem &&
             ActionsComboBox.SelectedItem is ComboBoxItem actionItem)
@@ -25,20 +28,24 @@ public partial class ShowWindow : Window
 
     private void WindowComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
-        Window? window = WindowComboBox.SelectedIndex switch
+        switch (WindowComboBox.SelectedIndex)
         {
-            0 => new UserWindow(_user),
-            1 => new BookCatalogWindow(_user),
-            2 => new BookSearchWindow(_user),
-            4 => new MainWindow(),
-            _ => null
-        };
+            case 0:
+                _navigationService.NavigateTo<UserWindow>(this, _user);
+                break;
 
-        if (window == null)
-            return;
+            case 1:
+                _navigationService.NavigateTo<BookCatalogWindow>(this, _user);
+                break;
 
-        window.Show();
-        Close();
+            case 2:
+                _navigationService.NavigateTo<BookSearchWindow>(this, _user);
+                break;
+
+            case 4:
+                _navigationService.NavigateTo<MainWindow>(this);
+                break;
+        }
     }
 
     private void ApplyButton_Click(object sender, RoutedEventArgs e)

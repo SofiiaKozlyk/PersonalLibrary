@@ -1,8 +1,9 @@
 ﻿using ClassLibrary.Interfaces;
 using ClassLibrary.Repositories;
+using Library.Services;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace Library;
+namespace Library.Infrastructure;
 
 public static class DependencyInjection
 {
@@ -15,10 +16,14 @@ public static class DependencyInjection
         services.AddTransient<IBookRepository, BookRepository>();
         services.AddTransient<IUserBookRepository, UserBookRepository>();
 
-        services.AddTransient<LoginWindow>();
+        services.AddSingleton<IWindowNavigationService, WindowNavigationService>();
+
         services.AddTransient<MainWindow>();
-        services.AddTransient<AddAuthorPage>();
-        services.AddTransient<AddGenrePage>();
+        services.AddTransient<UserWindow>();
+        services.AddTransient<BookCatalogWindow>();
+        services.AddTransient<BookSearchWindow>();
+        services.AddTransient<ShowWindow>();
+        services.AddTransient<LoginWindow>();
 
         return services;
     }

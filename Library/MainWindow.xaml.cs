@@ -1,7 +1,8 @@
 ﻿using ClassLibrary.Entities;
 using ClassLibrary.Helpers;
 using ClassLibrary.Helpers.Validators;
-using ClassLibrary.Repositories;
+using ClassLibrary.Interfaces;
+using Library.Services;
 using System;
 using System.Windows;
 
@@ -9,11 +10,14 @@ namespace Library;
 
 public partial class MainWindow : Window
 {
-    private readonly UserRepository _userRepository = new();
+    private readonly IUserRepository _userRepository;
+    private readonly IWindowNavigationService _navigationService;
 
-    public MainWindow()
+    public MainWindow(IUserRepository userRepository, IWindowNavigationService navigationService)
     {
         InitializeComponent();
+        _userRepository = userRepository;
+        _navigationService = navigationService;
     }
 
     private void RegistrationButton_Click(object sender, RoutedEventArgs e)
@@ -62,9 +66,7 @@ public partial class MainWindow : Window
             var registeredUser = _userRepository.GetByLogin(login);
             if (registeredUser != null && PasswordHasher.Verify(password, user.Password))
             {
-                var userWindow = new UserWindow(registeredUser);
-                userWindow.Show();
-                Close();
+                _navigationService.NavigateTo<UserWindow>(this, registeredUser);
             }
         }
         catch (Exception)
@@ -76,8 +78,6 @@ public partial class MainWindow : Window
 
     private void HasAccountButton_Click(object sender, RoutedEventArgs e)
     {
-        var loginWindow = new LoginWindow();
-        loginWindow.Show();
-        Close();
+        _navigationService.NavigateTo<LoginWindow>(this);
     }
 }

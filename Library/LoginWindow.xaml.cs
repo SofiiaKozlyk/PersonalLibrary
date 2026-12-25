@@ -1,16 +1,20 @@
 ﻿using ClassLibrary.Helpers;
-using ClassLibrary.Repositories;
+using ClassLibrary.Interfaces;
+using Library.Services;
 using System.Windows;
 
 namespace Library;
 
 public partial class LoginWindow : Window
 {
-    private readonly UserRepository _userRepository = new();
+    private readonly IUserRepository _userRepository;
+    private readonly IWindowNavigationService _navigationService;
 
-    public LoginWindow()
+    public LoginWindow(IUserRepository userRepository, IWindowNavigationService navigationService)
     {
         InitializeComponent();
+        _userRepository = userRepository;
+        _navigationService = navigationService;
     }
 
     private void LoginButton_Click(object sender, RoutedEventArgs e)
@@ -37,14 +41,11 @@ public partial class LoginWindow : Window
             _userRepository.Update(user);
         }
 
-        var userWindow = new UserWindow(user);
-        userWindow.Show();
-        Close();
+        _navigationService.NavigateTo<UserWindow>(this, user);
     }
+
     private void NotHasAccountButton_Click(object sender, RoutedEventArgs e)
     {
-        var mainWindow = new MainWindow();
-        mainWindow.Show();
-        Close();
+        _navigationService.NavigateTo<MainWindow>(this);
     }
 }

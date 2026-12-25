@@ -1,4 +1,5 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+﻿using Library.Infrastructure;
+using Microsoft.Extensions.DependencyInjection;
 using System.Windows;
 
 namespace Library;
