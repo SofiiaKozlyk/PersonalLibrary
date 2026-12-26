@@ -17,6 +17,8 @@
 
         <DataGrid x:Name="TableDataGrid"
                   Grid.Row="0"
+                  ItemsSource="{Binding Items}"
+                  SelectedItem="{Binding SelectedItem}"
                   AutoGenerateColumns="True"
                   CanUserAddRows="False"
                   CanUserDeleteRows="False"
@@ -24,7 +26,7 @@
                   CanUserSortColumns="True"
                   SelectionMode="Single"
                   SelectionUnit="FullRow"
-                  IsReadOnly="False"
+                  IsReadOnly="{Binding IsReadOnly}"
                   HeadersVisibility="Column"
                   GridLinesVisibility="Horizontal"
                   AlternationCount="2"
@@ -32,13 +34,22 @@
                   SelectionChanged="TableDataGrid_SelectionChanged"
                   CellEditEnding="TableDataGrid_CellEditEnding"/>
 
-        <Button x:Name="DeleteButton"
-                Grid.Row="1"
+        <Button Grid.Row="1"
                 Content="Видалити вибраний запис"
                 Width="200"
                 Height="35"
                 HorizontalAlignment="Right"
-                Visibility="Collapsed"
-                Click="DeleteButton_Click"/>
+                Command="{Binding DeleteSelectedCommand}">
+            <Button.Style>
+                <Style TargetType="Button">
+                    <Setter Property="Visibility" Value="Collapsed"/>
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding CanDelete}" Value="True">
+                            <Setter Property="Visibility" Value="Visible"/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Button.Style>
+        </Button>
     </Grid>
 </Page>

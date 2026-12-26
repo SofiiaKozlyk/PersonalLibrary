@@ -1,7 +1,7 @@
-﻿using ClassLibrary.Entities;
-using ClassLibrary.Interfaces;
+﻿using Library.Factories;
+using Library.Models;
+using Library.ViewModels.Administration;
 using System;
-using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Threading;
@@ -11,45 +11,12 @@ namespace Library.Views.Administration;
 public partial class ShowPage : Page
 {
     private readonly string _table;
-    private readonly string _action;
-    private readonly IAuthorRepository _authorRepository;
-    private readonly IPublisherRepository _publisherRepository;
-    private readonly IGenreRepository _genreRepository;
-    private readonly IUserRepository _userRepository;
-    private readonly IBookRepository _bookRepository;
-    private readonly IUserBookRepository _userBookRepository;
 
-    public ShowPage(string table, string action, IAuthorRepository authorRepository, IPublisherRepository publisherRepository, IGenreRepository genreRepository,
-        IUserRepository userRepository, IBookRepository bookRepository, IUserBookRepository userBookRepository)
+    public ShowPage(string table, string action, ShowViewModelFactory viewModelFactory)
     {
         InitializeComponent();
         _table = table;
-        _action = action;
-        _authorRepository = authorRepository;
-        _publisherRepository = publisherRepository;
-        _genreRepository = genreRepository;
-        _userRepository = userRepository;
-        _bookRepository = bookRepository;
-        _userBookRepository = userBookRepository;
-
-        DeleteButton.Visibility = _action == "Видалити" ? Visibility.Visible : Visibility.Collapsed;
-        TableDataGrid.IsReadOnly = _action != "Змінити";
-
-        ShowTable();
-    }
-
-    private void ShowTable()
-    {
-        TableDataGrid.ItemsSource = _table switch
-        {
-            "Author" => _authorRepository.GetAll(),
-            "Publisher" => _publisherRepository.GetAll(),
-            "Genre" => _genreRepository.GetAll(),
-            "User" => _userRepository.GetAll(),
-            "Book" => _bookRepository.GetAll(),
-            "AddBook" => _userBookRepository.GetAll(),
-            _ => throw new ArgumentException("Невідома таблиця.")
-        };
+        DataContext = viewModelFactory.Create(table, action);
     }
 
     private void TableDataGrid_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -64,28 +31,9 @@ public partial class ShowPage : Page
         }
     }
 
-    private void DeleteButton_Click(object sender, RoutedEventArgs e)
-    {
-        var selectedObject = TableDataGrid.SelectedItem;
-        if (selectedObject == null)
-        {
-            MessageBox.Show("Виберіть запис для видалення!");
-            return;
-        }
-
-        var result = MessageBox.Show("Ви дійсно хочете видалити цей запис?", "Підтвердження видалення",
-            MessageBoxButton.YesNo, MessageBoxImage.Question);
-
-        if (result != MessageBoxResult.Yes)
-            return;
-
-        DeleteSelected(selectedObject);
-        ShowTable();
-    }
-
     private void TableDataGrid_CellEditEnding(object sender, DataGridCellEditEndingEventArgs e)
     {
-        if (_action != "Змінити" || e.EditAction != DataGridEditAction.Commit)
+        if (e.EditAction != DataGridEditAction.Commit)
             return;
 
         if (e.Column is not DataGridBoundColumn column || column.Binding is not Binding binding)
@@ -95,87 +43,18 @@ public partial class ShowPage : Page
         if (string.IsNullOrWhiteSpace(propertyName) || propertyName.Contains('.'))
             return;
 
-        var selectedObject = e.Row.Item;
+        var entity = e.Row.Item;
         Dispatcher.BeginInvoke(DispatcherPriority.Background, new Action(() =>
         {
-            try
+            if (DataContext is ShowViewModel viewModel)
             {
-                UpdateSelected(selectedObject, propertyName);
-                ShowTable();
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show($"Не вдалося зберегти зміни: {ex.Message}", "Помилка",
-                    MessageBoxButton.OK, MessageBoxImage.Error);
-
-                ShowTable();
+                viewModel.UpdateItemCommand.Execute(
+                    new CellEditInfo
+                    {
+                        Entity = entity,
+                        PropertyName = propertyName
+                    });
             }
         }));
-    }
-
-    private void DeleteSelected(object entity)
-    {
-        switch (_table)
-        {
-            case "Author":
-                _authorRepository.Delete((Author)entity);
-                break;
-
-            case "Publisher":
-                _publisherRepository.Delete((Publisher)entity);
-                break;
-
-            case "Genre":
-                _genreRepository.Delete((Genre)entity);
-                break;
-
-            case "User":
-                _userRepository.Delete((User)entity);
-                break;
-
-            case "Book":
-                _bookRepository.Delete((Book)entity);
-                break;
-
-            case "AddBook":
-                _userBookRepository.Delete((AddBook)entity);
-                break;
-
-            default:
-                throw new ArgumentException("Невідома таблиця.");
-        }
-    }
-
-    private void UpdateSelected(object entity, string propertyName)
-    {
-        switch (_table)
-        {
-            case "Author":
-                _authorRepository.Update((Author)entity, propertyName);
-                break;
-
-            case "Publisher":
-                _publisherRepository.Update((Publisher)entity, propertyName);
-                break;
-
-            case "Genre":
-                _genreRepository.Update((Genre)entity, propertyName);
-                break;
-
-            case "User":
-                _userRepository.Update((User)entity, propertyName);
-                break;
-
-            case "Book":
-                _bookRepository.Update((Book)entity, propertyName);
-                break;
-
-            case "AddBook":
-                _userBookRepository.Update((AddBook)entity, propertyName);
-                break;
-
-            default:
-                throw new ArgumentException("Невідома таблиця.");
-        }
     }
 }

@@ -1,7 +1,9 @@
 ﻿using ClassLibrary.Interfaces;
 using ClassLibrary.Repositories;
+using Library.Factories;
 using Library.Services;
 using Library.Services.Dialogs;
+using Library.ViewModels.Administration;
 using Library.ViewModels.Authors;
 using Library.ViewModels.Books;
 using Library.ViewModels.Genres;
@@ -53,6 +55,8 @@ public static class DependencyInjection
         services.AddTransient<AddGenreViewModel>();
         services.AddTransient<AddPublisherViewModel>();
         services.AddTransient<AddBookViewModel>();
+
+        services.AddTransient<ShowViewModelFactory>();
 
         return services;
     }
