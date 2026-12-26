@@ -9,12 +9,14 @@ public partial class BookSearchWindow : Window
 {
     private readonly User _user;
     private readonly IWindowNavigationService _navigationService;
+    private readonly IPageNavigationService _pageNavigationService;
 
-    public BookSearchWindow(User user, IWindowNavigationService navigationService)
+    public BookSearchWindow(User user, IWindowNavigationService navigationService, IPageNavigationService pageNavigationService)
     {
         InitializeComponent();
         _user = user;
         _navigationService = navigationService;
+        _pageNavigationService = pageNavigationService;
 
         if (_user.Status.Trim() != "Admin")
         {
@@ -25,7 +27,14 @@ public partial class BookSearchWindow : Window
 
     private void SearchButton_Click(object sender, RoutedEventArgs e)
     {
-        BookCatalogFrame.Content = new BookCatalogPage(SearchText.Text, null, null, "Усі", null, null, this, _user);
+        _pageNavigationService.NavigateTo<BookCatalogPage>(BookCatalogFrame,
+            new BookCatalogPageParameters
+            {
+                SortItem = SearchText.Text,
+                Language = "Усі",
+                Window = this,
+                User = _user
+            });
     }
 
     private void WindowComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)

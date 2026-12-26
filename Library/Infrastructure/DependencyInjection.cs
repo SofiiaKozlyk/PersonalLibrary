@@ -17,13 +17,23 @@ public static class DependencyInjection
         services.AddTransient<IUserBookRepository, UserBookRepository>();
 
         services.AddSingleton<IWindowNavigationService, WindowNavigationService>();
+        services.AddSingleton<IPageNavigationService, PageNavigationService>();
 
         services.AddTransient<MainWindow>();
         services.AddTransient<UserWindow>();
         services.AddTransient<BookCatalogWindow>();
+        services.AddTransient<BookInfoWindow>();
         services.AddTransient<BookSearchWindow>();
         services.AddTransient<ShowWindow>();
         services.AddTransient<LoginWindow>();
+
+        services.AddTransient<BookCatalogPage>();
+        services.AddTransient<AddAuthorPage>();
+        services.AddTransient<AddPublisherPage>();
+        services.AddTransient<AddGenrePage>();
+        services.AddTransient<AddBookPage>();
+        services.AddTransient<ShowPage>();
+        services.AddTransient<ShowStatisticsPage>();
 
         return services;
     }

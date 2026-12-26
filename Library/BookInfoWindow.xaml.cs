@@ -1,5 +1,6 @@
 ﻿using ClassLibrary.Entities;
 using ClassLibrary.Repositories;
+using Library.Services;
 using System;
 using System.IO;
 using System.Windows;
@@ -17,13 +18,15 @@ public partial class BookInfoWindow : Window
     private readonly GenreRepository _genreRepository = new();
     private readonly PublisherRepository _publisherRepository = new();
     private readonly UserBookRepository _userBookRepository = new();
+    private readonly IPageNavigationService _pageNavigationService;
 
-    public BookInfoWindow(Book book, Window window, User user)
+    public BookInfoWindow(Book book, Window window, User user, IPageNavigationService pageNavigationService)
     {
         InitializeComponent();
         _parentWindow = window;
         _user = user;
         _book = book;
+        _pageNavigationService = pageNavigationService;
 
         LoadBookInfo();
     }
@@ -71,10 +74,17 @@ public partial class BookInfoWindow : Window
         if (selectedItem == null)
             return;
 
-        var page = new BookCatalogPage(selectedItem.Content.ToString()!, null, null, "Усі", null, null, userWindow, _user);
-        userWindow.BookCatalogFrame.Content = page;
-        Hide();
+        _pageNavigationService.NavigateTo<BookCatalogPage>(userWindow.BookCatalogFrame,
+            new BookCatalogPageParameters
+            {
+                SortItem = selectedItem.Content.ToString(),
+                Language = "Усі",
+                Window = userWindow,
+                User = _user
+            });
+
         userWindow.Show();
+        Close();
     }
 
     private void ReturnToCatalogWindow(BookCatalogWindow catalogWindow)
@@ -83,27 +93,37 @@ public partial class BookInfoWindow : Window
         if (selectedItem == null)
             return;
 
-        var page = new BookCatalogPage(
-            selectedItem.Content.ToString(),
-            catalogWindow.GetSelectedId(catalogWindow.genresComboBox),
-            catalogWindow.GetSelectedYear(),
-            catalogWindow.GetSelectedLanguage(),
-            catalogWindow.GetSelectedId(catalogWindow.authorsComboBox),
-            catalogWindow.GetSelectedId(catalogWindow.publishersComboBox),
-            catalogWindow, _user);
+        _pageNavigationService.NavigateTo<BookCatalogPage>(catalogWindow.BookCatalogFrame,
+            new BookCatalogPageParameters
+            {
+                SortItem = selectedItem.Content.ToString(),
+                GenreId = catalogWindow.GetSelectedId(catalogWindow.genresComboBox),
+                Year = catalogWindow.GetSelectedYear(),
+                Language = catalogWindow.GetSelectedLanguage(),
+                AuthorId = catalogWindow.GetSelectedId(catalogWindow.authorsComboBox),
+                PublisherId = catalogWindow.GetSelectedId(catalogWindow.publishersComboBox),
+                Window = catalogWindow,
+                User = _user
+            });
 
-        catalogWindow.BookCatalogFrame.Content = page;
-        Hide();
         catalogWindow.Show();
+        Close();
     }
 
     private void ReturnToSearchWindow(BookSearchWindow searchWindow)
     {
         var searchText = searchWindow.SearchText.Text;
-        var page = new BookCatalogPage(searchText, null, null, "Усі", null, null, searchWindow, _user);
-        searchWindow.BookCatalogFrame.Content = page;
-        Hide();
+        _pageNavigationService.NavigateTo<BookCatalogPage>(searchWindow.BookCatalogFrame,
+            new BookCatalogPageParameters
+            {
+                SortItem = searchText,
+                Language = "Усі",
+                Window = searchWindow,
+                User = _user
+            });
+
         searchWindow.Show();
+        Close();
     }
 
     private void LoadBookInfo()

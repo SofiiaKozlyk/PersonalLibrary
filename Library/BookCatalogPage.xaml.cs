@@ -1,5 +1,6 @@
 ﻿using ClassLibrary.Entities;
-using ClassLibrary.Repositories;
+using ClassLibrary.Interfaces;
+using Library.Services;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -12,54 +13,52 @@ namespace Library;
 
 public partial class BookCatalogPage : Page
 {
-    private string Sort;
-    private int? GenreId;
-    private int? Year;
-    private string Language;
-    private int? AuthorId;
-    private int? PublisherId;
-    private User User;
-    private readonly BookRepository _bookRepository = new();
+    private readonly string _sort;
+    private readonly int? _genreId;
+    private readonly int? _year;
+    private readonly string _language;
+    private readonly int? _authorId;
+    private readonly int? _publisherId;
+    private readonly User _user;
+    private readonly IBookRepository _bookRepository;
+    private readonly IWindowNavigationService _navigationService;
 
-    public BookCatalogPage(string sortItem, int? genreId, int? year, string language, int? authorId, int? publisherId, Window window, User user)
+    public BookCatalogPage(BookCatalogPageParameters parameters, IBookRepository bookRepository, IWindowNavigationService navigationService)
     {
         InitializeComponent();
-        Sort = sortItem;
-        GenreId = genreId;
-        Year = year;
-        Language = language;
-        AuthorId = authorId;
-        PublisherId = publisherId;
-        User = user;
-        if(window is UserWindow)
-        {
+        _sort = parameters.SortItem;
+        _genreId = parameters.GenreId;
+        _year = parameters.Year;
+        _language = parameters.Language;
+        _authorId = parameters.AuthorId;
+        _publisherId = parameters.PublisherId;
+        _user = parameters.User;
+        _bookRepository = bookRepository;
+        _navigationService = navigationService;
+
+        if (parameters.Window is UserWindow)
             MyBookShow();
-        }
-        else if(window is BookCatalogWindow)
-        {
+        else if (parameters.Window is BookCatalogWindow)
             Show();
-        }
-        else if (window is BookSearchWindow)
-        {
+        else if (parameters.Window is BookSearchWindow)
             BookSearchShow();
-        }
     }
 
     private void BookSearchShow()
     {
-        var books = _bookRepository.SearchBooks(Sort);
+        var books = _bookRepository.SearchBooks(_sort);
         ShowBooks(books);
     }
 
     private void MyBookShow()
     {
-        var books = _bookRepository.GetMyBooks(User.id_user, Sort);
+        var books = _bookRepository.GetMyBooks(_user.id_user, _sort);
         ShowBooks(books);
     }
 
     private void Show()
     {
-        var books = _bookRepository.GetFilteredBooks(GenreId, Year, Language, AuthorId, PublisherId, Sort);
+        var books = _bookRepository.GetFilteredBooks(_genreId, _year, _language, _authorId, _publisherId, _sort);
         ShowBooks(books);
     }
 
@@ -131,10 +130,7 @@ public partial class BookCatalogPage : Page
             return;
 
         Window parentWindow = Window.GetWindow(this);
-        var bookInfoWindow = new BookInfoWindow(book, parentWindow, User);
-
-        parentWindow.Visibility = Visibility.Hidden;
-        bookInfoWindow.Show();
+        _navigationService.NavigateToWithoutClosing<BookInfoWindow>(parentWindow, book, parentWindow, _user);
     }
 
     private void ShowBooks(List<Book> books)

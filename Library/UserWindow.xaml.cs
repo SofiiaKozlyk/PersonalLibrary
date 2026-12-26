@@ -9,18 +9,28 @@ public partial class UserWindow : Window
 {
     private readonly User _user;
     private readonly IWindowNavigationService _navigationService;
+    private readonly IPageNavigationService _pageNavigationService;
 
-    public UserWindow(User user, IWindowNavigationService navigationService)
+    public UserWindow(User user, IWindowNavigationService navigationService, IPageNavigationService pageNavigationService)
     {
         InitializeComponent();
         _user = user;
         _navigationService = navigationService;
+        _pageNavigationService = pageNavigationService;
 
         BookStatusComboBox.SelectionChanged += BookStatusComboBox_SelectionChanged;
-        if(_user != null)
+        if (_user != null)
         {
             LoadUserInfo();
-            BookCatalogFrame.Content = new BookCatalogPage("Усі", null, null, "Усі", null, null, this, _user);
+            _pageNavigationService.NavigateTo<BookCatalogPage>(BookCatalogFrame, 
+                new BookCatalogPageParameters
+                {
+                    SortItem = "Усі",
+                    Language = "Усі",
+                    Window = this,
+                    User = _user
+                });
+
             if (_user.Status.Trim() != "Admin")
             {
                 ComboBoxItem windowSelectedItem = (ComboBoxItem)WindowComboBox.Items[3];
@@ -53,8 +63,17 @@ public partial class UserWindow : Window
 
     private void BookStatusComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
-        ComboBoxItem bookStatusSelectedItem = (ComboBoxItem)BookStatusComboBox.Items[BookStatusComboBox.SelectedIndex];
-        BookCatalogFrame.Content = new BookCatalogPage($"{bookStatusSelectedItem.Content}", null, null, "Усі", null, null, this, _user);
+        if (BookStatusComboBox.SelectedItem is not ComboBoxItem selectedItem)
+            return;
+
+        _pageNavigationService.NavigateTo<BookCatalogPage>(BookCatalogFrame,
+            new BookCatalogPageParameters
+            {
+                SortItem = selectedItem.Content.ToString(),
+                Language = "Усі",
+                Window = this,
+                User = _user
+            });
     }
 
     private void LoadUserInfo()

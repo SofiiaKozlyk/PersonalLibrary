@@ -21,14 +21,16 @@ public partial class BookCatalogWindow : Window
 
     private readonly User _user;
     private readonly IWindowNavigationService _navigationService;
+    private readonly IPageNavigationService _pageNavigationService;
 
-    public BookCatalogWindow(User user, IWindowNavigationService navigationService)
+    public BookCatalogWindow(User user, IWindowNavigationService navigationService, IPageNavigationService pageNavigationService)
     {
         InitializeComponent();
         AddFilter();
         SortComboBox.SelectedIndex = 0;
         _user = user;
         _navigationService = navigationService;
+        _pageNavigationService = pageNavigationService;
 
         CreateBookCatalogPage();
         if (_user.Status.Trim() != "Admin")
@@ -245,7 +247,18 @@ public partial class BookCatalogWindow : Window
         int? authorId = GetSelectedId(authorsComboBox);
         int? publisherId = GetSelectedId(publishersComboBox);
 
-        BookCatalogFrame.Content = new BookCatalogPage(sort, genreId, year, language, authorId, publisherId, this, _user);
+        _pageNavigationService.NavigateTo<BookCatalogPage>(BookCatalogFrame,
+            new BookCatalogPageParameters
+            {
+                SortItem = sort,
+                GenreId = genreId,
+                Year = year,
+                Language = language,
+                AuthorId = authorId,
+                PublisherId = publisherId,
+                Window = this,
+                User = _user
+            });
     }
 
     internal int? GetSelectedId(ComboBox comboBox)

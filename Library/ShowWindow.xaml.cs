@@ -9,20 +9,20 @@ public partial class ShowWindow : Window
 {
     private readonly User _user;
     private readonly IWindowNavigationService _navigationService;
+    private readonly IPageNavigationService _pageNavigationService;
 
-    public ShowWindow(User user, IWindowNavigationService navigationService)
+    public ShowWindow(User user, IWindowNavigationService navigationService, IPageNavigationService pageNavigationService)
     {
         InitializeComponent();
 
         _user = user;
         _navigationService = navigationService;
+        _pageNavigationService = pageNavigationService;
 
         if (TablesComboBox.SelectedItem is ComboBoxItem tableItem &&
             ActionsComboBox.SelectedItem is ComboBoxItem actionItem)
         {
-            DataGridFrame.Content = new ShowPage(
-                TableName(tableItem.Content.ToString()),
-                actionItem.Content.ToString());
+            _pageNavigationService.NavigateTo<ShowPage>(DataGridFrame, TableName(tableItem.Content.ToString()), actionItem.Content.ToString());
         }
     }
 
@@ -61,19 +61,28 @@ public partial class ShowWindow : Window
         string action = actionItem.Content.ToString();
         if (action == "Додати")
         {
-            DataGridFrame.Content = table switch
+            switch (table)
             {
-                "Author" => new AddAuthorPage(),
-                "Publisher" => new AddPublisherPage(),
-                "Genre" => new AddGenrePage(),
-                "Book" => new AddBookPage(),
-                _ => null
-            };
+                case "Author":
+                    _pageNavigationService.NavigateTo<AddAuthorPage>(DataGridFrame);
+                    break;
 
-            if (DataGridFrame.Content == null)
-            {
-                MessageBox.Show("Ви не можете додавати користувачів та вибрані ними книги!", "Помилка",
-                    MessageBoxButton.OK, MessageBoxImage.Error);
+                case "Publisher":
+                    _pageNavigationService.NavigateTo<AddPublisherPage>(DataGridFrame);
+                    break;
+
+                case "Genre":
+                    _pageNavigationService.NavigateTo<AddGenrePage>(DataGridFrame);
+                    break;
+
+                case "Book":
+                    _pageNavigationService.NavigateTo<AddBookPage>(DataGridFrame);
+                    break;
+
+                default:
+                    MessageBox.Show("Ви не можете додавати користувачів та вибрані ними книги!", "Помилка",
+                        MessageBoxButton.OK, MessageBoxImage.Error);
+                    break;
             }
 
             return;
@@ -81,11 +90,11 @@ public partial class ShowWindow : Window
 
         if (action == "Статистика")
         {
-            DataGridFrame.Content = new ShowStatisticsPage();
+            _pageNavigationService.NavigateTo<ShowStatisticsPage>(DataGridFrame);
             return;
         }
 
-        DataGridFrame.Content = new ShowPage(table, action);
+        _pageNavigationService.NavigateTo<ShowPage>(DataGridFrame, table, action);
     }
 
     private string TableName(string name)
