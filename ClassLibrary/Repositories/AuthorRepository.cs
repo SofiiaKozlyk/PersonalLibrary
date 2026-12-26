@@ -12,6 +12,12 @@ public class AuthorRepository : IAuthorRepository
         return db.Author.AsNoTracking().Cast<object>().ToList();
     }
 
+    public List<Author> GetAllAuthors()
+    {
+        using var db = new ApplicationContext();
+        return db.Author.AsNoTracking().OrderBy(a => a.LastName).ToList();
+    }
+
     public Author? GetById(int id)
     {
         using var db = new ApplicationContext();

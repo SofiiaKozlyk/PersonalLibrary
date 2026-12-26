@@ -12,6 +12,12 @@ public class PublisherRepository : IPublisherRepository
         return db.Publisher.AsNoTracking().Cast<object>().ToList();
     }
 
+    public List<Publisher> GetAllPublishers()
+    {
+        using var db = new ApplicationContext();
+        return db.Publisher.AsNoTracking().OrderBy(p => p.Name).ToList();
+    }
+
     public Publisher? GetById(int id)
     {
         using var db = new ApplicationContext();

@@ -12,6 +12,12 @@ public class GenreRepository : IGenreRepository
         return db.Genre.AsNoTracking().Cast<object>().ToList();
     }
 
+    public List<Genre> GetAllGenres()
+    {
+        using var db = new ApplicationContext();
+        return db.Genre.AsNoTracking().OrderBy(g => g.Name).ToList();
+    }
+
     public Genre? GetById(int id)
     {
         using var db = new ApplicationContext();

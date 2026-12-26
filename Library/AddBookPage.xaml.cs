@@ -1,9 +1,6 @@
-﻿using ClassLibrary;
-using ClassLibrary.Entities;
-using Microsoft.EntityFrameworkCore;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text.RegularExpressions;
+﻿using ClassLibrary.Entities;
+using ClassLibrary.Helpers.Validators;
+using ClassLibrary.Interfaces;
 using System.Windows;
 using System.Windows.Controls;
 
@@ -11,85 +8,101 @@ namespace Library;
 
 public partial class AddBookPage : Page
 {
-    public AddBookPage()
+    private readonly IBookRepository _bookRepository;
+    private readonly IGenreRepository _genreRepository;
+    private readonly IAuthorRepository _authorRepository;
+    private readonly IPublisherRepository _publisherRepository;
+
+    public AddBookPage(IBookRepository bookRepository, IGenreRepository genreRepository, 
+        IAuthorRepository authorRepository, IPublisherRepository publisherRepository)
     {
         InitializeComponent();
+
+        _bookRepository = bookRepository;
+        _genreRepository = genreRepository;
+        _authorRepository = authorRepository;
+        _publisherRepository = publisherRepository;
+
         AddComboBoxItems();
     }
+
     private void AddComboBoxItems()
     {
-        using (ApplicationContext db = new ApplicationContext())
+        foreach (var genre in _genreRepository.GetAllGenres())
         {
-            var genres = db.Genre.FromSqlRaw("SELECT * FROM Genre ORDER BY Name ASC").ToList();
-            var authors = db.Author.FromSqlRaw("SELECT * FROM Author ORDER BY LastName ASC").ToList();
-            var publishers = db.Publisher.FromSqlRaw("SELECT * FROM Publisher ORDER BY Name ASC").ToList();
-            for (int i = 0; i < genres.Count; i++)
+            GenreComboBox.Items.Add(new ComboBoxItem
             {
-                ComboBoxItem item = new ComboBoxItem();
-                item.Content = $"{genres[i].Name.Trim()}";
-                GenreComboBox.Items.Add(item);
-            }
-            for (int i = 0; i < authors.Count; i++)
+                Content = genre.Name.Trim(),
+                Tag = genre.id_genre
+            });
+        }
+
+        foreach (var author in _authorRepository.GetAllAuthors())
+        {
+            AuthorComboBox.Items.Add(new ComboBoxItem
             {
-                ComboBoxItem item = new ComboBoxItem();
-                item.Content = $"{authors[i].LastName.Trim()} {authors[i].FirstName.Trim()}";
-                AuthorComboBox.Items.Add(item);
-            }
-            for (int i = 0; i < publishers.Count; i++)
+                Content = $"{author.LastName.Trim()} {author.FirstName.Trim()}",
+                Tag = author.id_author
+            });
+        }
+
+        foreach (var publisher in _publisherRepository.GetAllPublishers())
+        {
+            PublisherComboBox.Items.Add(new ComboBoxItem
             {
-                ComboBoxItem item = new ComboBoxItem();
-                item.Content = $"{publishers[i].Name.Trim()}";
-                PublisherComboBox.Items.Add(item);
-            }
+                Content = publisher.Name.Trim(),
+                Tag = publisher.id_publisher
+            });
         }
     }
+
     private void AddButton_Click(object sender, RoutedEventArgs e)
     {
-        using (ApplicationContext db = new ApplicationContext())
-        {
-            List<Book> bookList = new List<Book>();
-            bookList = db.Book.FromSqlRaw($"SELECT * FROM Book WHERE Name = \'{NameText.Text}\'").ToList();
-            string namePattern = @"^[А-ЩЬЮЯҐЄIІЇ][а-щьюяґєії']*$";
-            string imagePattern = @"^Images\/[a-zA-Z0-9_-]+\.(png|jpg|jpeg|gif)$";
-            if (string.IsNullOrEmpty(ImageText.Text) ||
-                string.IsNullOrEmpty(NameText.Text) ||
-               string.IsNullOrEmpty(DescriptionText.Text) ||
-                string.IsNullOrEmpty(LanguageText.Text) ||
-                string.IsNullOrEmpty(PublicationYearText.Text))
-            {
-                MessageBox.Show("Заповніть усі поля!", "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
-            }
-            else if (!IsValidStr(ImageText.Text, imagePattern))
-            {
-                MessageBox.Show("Ви неправильно ввели шлях до зображення!", "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
-            }
-            else if (!IsValidStr(LanguageText.Text, namePattern))
-            {
-                MessageBox.Show("Ви неправильно ввели мову!", "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
-            }
-            else if (bookList.Count > 0)
-            {
-                MessageBox.Show("Така книга вже існує!", "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
-            }
-            else
-            {
-                ComboBoxItem genreSelectedItem = (ComboBoxItem)GenreComboBox.Items[GenreComboBox.SelectedIndex];
-                ComboBoxItem authorSelectedItem = (ComboBoxItem)AuthorComboBox.Items[AuthorComboBox.SelectedIndex];
-                string[] authorNames = authorSelectedItem.Content.ToString().Split(' ');
-                ComboBoxItem publisherSelectedItem = (ComboBoxItem)PublisherComboBox.Items[PublisherComboBox.SelectedIndex];
-                var genres = db.Genre.FromSqlRaw($"SELECT * FROM Genre WHERE Genre.Name = '{genreSelectedItem.Content}'").ToList();
-                var authors = db.Author.FromSqlRaw($"SELECT * FROM Author WHERE Author.LastName = '{authorNames[0]}' AND Author.FirstName = '{authorNames[1]}'").ToList();
-                var publishers = db.Publisher.FromSqlRaw($"SELECT * FROM Publisher WHERE Publisher.Name = '{publisherSelectedItem.Content}'").ToList();
+        string image = ImageText.Text.Trim();
+        string name = NameText.Text.Trim();
+        string description = DescriptionText.Text.Trim();
+        string language = LanguageText.Text.Trim();
+        string publicationYearText = PublicationYearText.Text.Trim();
 
-                db.Database.ExecuteSqlRaw($"EXEC procAddBook @image = \'{ImageText.Text}\', @name = \'{NameText.Text}\', " +
-                    $"@description = \'{DescriptionText.Text}\', @language = \'{LanguageText.Text}\', " +
-                    $"@publicationYear = '{PublicationYearText.Text}', @idGenre = '{genres[0].id_genre}', " +
-                    $"@idPublisher = '{publishers[0].id_publisher}', @idAuthor = '{authors[0].id_author}'");
-            }
+        string? validationError = BookValidator.Validate(image, name, description, language, publicationYearText);
+        if (validationError != null)
+        {
+            MessageBox.Show(validationError, "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
+            return;
         }
-    }
-    static bool IsValidStr(string str, string pattern)
-    {
-        return Regex.IsMatch(str, pattern);
+
+        if (!int.TryParse(PublicationYearText.Text, out int publicationYear))
+            return;
+
+        if (_bookRepository.ExistsByName(name))
+        {
+            MessageBox.Show("Така книга вже існує!", "Помилка",
+                MessageBoxButton.OK, MessageBoxImage.Error);
+            return;
+        }
+
+        if (GenreComboBox.SelectedItem is not ComboBoxItem genreItem ||
+            AuthorComboBox.SelectedItem is not ComboBoxItem authorItem ||
+            PublisherComboBox.SelectedItem is not ComboBoxItem publisherItem)
+        {
+            MessageBox.Show("Виберіть жанр, автора та видавництво!", "Помилка",
+                MessageBoxButton.OK, MessageBoxImage.Error);
+            return;
+        }
+
+        var book = new Book
+        {
+            Image = image,
+            Name = name,
+            Description = description,
+            Language = language,
+            PublicationYear = publicationYear,
+            id_genre = (int)genreItem.Tag,
+            id_publisher = (int)publisherItem.Tag,
+            id_author = (int)authorItem.Tag
+        };
+
+        _bookRepository.Add(book);
+        MessageBox.Show("Книгу успішно додано!", "Успіх", MessageBoxButton.OK, MessageBoxImage.Information);
     }
 }

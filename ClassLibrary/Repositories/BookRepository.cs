@@ -85,6 +85,27 @@ public class BookRepository : IBookRepository
         return db.Book.AsNoTracking().FirstOrDefault(b => b.id_book == id);
     }
 
+    public bool ExistsByName(string name)
+    {
+        using var db = new ApplicationContext();
+        return db.Book.Any(b => b.Name == name);
+    }
+
+    public void Add(Book book)
+    {
+        using var db = new ApplicationContext();
+        db.Database.ExecuteSqlInterpolated($@"
+        EXEC procAddBook
+            @image = {book.Image},
+            @name = {book.Name},
+            @description = {book.Description},
+            @language = {book.Language},
+            @publicationYear = {book.PublicationYear},
+            @idGenre = {book.id_genre},
+            @idPublisher = {book.id_publisher},
+            @idAuthor = {book.id_author}");
+    }
+
     public void Update(Book book, string propertyName)
     {
         using var db = new ApplicationContext();
