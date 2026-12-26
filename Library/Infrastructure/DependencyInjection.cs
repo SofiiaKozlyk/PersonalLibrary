@@ -1,6 +1,13 @@
 ﻿using ClassLibrary.Interfaces;
 using ClassLibrary.Repositories;
 using Library.Services;
+using Library.Views.Administration;
+using Library.Views.Authentication;
+using Library.Views.Authors;
+using Library.Views.Books;
+using Library.Views.Genres;
+using Library.Views.Publishers;
+using Library.Views.Users;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Library.Infrastructure;

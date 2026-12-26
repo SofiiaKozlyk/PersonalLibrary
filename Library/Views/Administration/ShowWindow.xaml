@@ -1,0 +1,98 @@
+﻿<Window x:Class="Library.Views.Administration.ShowWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Library.Views.Administration"
+        mc:Ignorable="d"
+        Title="Адміністрування"
+        Height="550"
+        Width="850"
+        MinHeight="450"
+        MinWidth="700"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None">
+
+    <Grid Background="#F5F5F5">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Margin="20">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <ComboBox x:Name="TablesComboBox"
+                      Grid.Column="0"
+                      SelectedIndex="0"
+                      FontFamily="Segoe UI"
+                      FontSize="15"
+                      Margin="0,0,10,0"
+                      VerticalAlignment="Center">
+                <ComboBoxItem Content="Автори"/>
+                <ComboBoxItem Content="Видавництва"/>
+                <ComboBoxItem Content="Жанри"/>
+                <ComboBoxItem Content="Користувачі"/>
+                <ComboBoxItem Content="Книги"/>
+                <ComboBoxItem Content="Додані книги"/>
+            </ComboBox>
+
+            <ComboBox x:Name="ActionsComboBox"
+                      Grid.Column="1"
+                      SelectedIndex="0"
+                      FontFamily="Segoe UI"
+                      FontSize="15"
+                      Margin="0,0,10,0"
+                      VerticalAlignment="Center">
+                <ComboBoxItem Content="Переглянути"/>
+                <ComboBoxItem Content="Змінити"/>
+                <ComboBoxItem Content="Видалити"/>
+                <ComboBoxItem Content="Додати"/>
+                <ComboBoxItem Content="Статистика"/>
+            </ComboBox>
+
+            <Button x:Name="ApplyButton"
+                    Grid.Column="2"
+                    Content="Застосувати"
+                    FontFamily="Segoe UI"
+                    FontSize="15"
+                    Padding="15,10"
+                    Background="White"
+                    Foreground="Black"
+                    BorderThickness="0"
+                    VerticalAlignment="Center"
+                    Click="ApplyButton_Click"/>
+        </Grid>
+
+        <Grid Grid.Row="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <ComboBox x:Name="WindowComboBox"
+                      Grid.Row="0"
+                      SelectedIndex="3"
+                      FontFamily="Segoe UI"
+                      FontSize="15"
+                      Margin="20,0,20,10"
+                      HorizontalAlignment="Right"
+                      Width="220"
+                      SelectionChanged="WindowComboBox_SelectionChanged">
+                <ComboBoxItem Content="Моя сторінка"/>
+                <ComboBoxItem Content="Каталог книг"/>
+                <ComboBoxItem Content="Пошук"/>
+                <ComboBoxItem Content="Сторінка адміністратора"/>
+                <ComboBoxItem Content="Вийти"/>
+            </ComboBox>
+
+            <Frame x:Name="DataGridFrame"
+                   Grid.Row="1"
+                   NavigationUIVisibility="Hidden"/>
+        </Grid>
+    </Grid>
+</Window>

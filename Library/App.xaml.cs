@@ -1,4 +1,5 @@
 ﻿using Library.Infrastructure;
+using Library.Views.Authentication;
 using Microsoft.Extensions.DependencyInjection;
 using System.Windows;
 

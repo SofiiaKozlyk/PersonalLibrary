@@ -7,87 +7,87 @@
     </ApplicationDefinition>
   </ItemGroup>
   <ItemGroup>
-    <Compile Update="AddAuthorPage.xaml.cs">
+    <Compile Update="Views\Authors\AddAuthorPage.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Update="AddBookPage.xaml.cs">
+    <Compile Update="Views\Books\AddBookPage.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Update="AddGenrePage.xaml.cs">
+    <Compile Update="Views\Genres\AddGenrePage.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Update="AddPublisherPage.xaml.cs">
+    <Compile Update="Views\Publishers\AddPublisherPage.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Update="BookCatalogPage.xaml.cs">
+    <Compile Update="Views\Books\BookCatalogPage.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Update="BookCatalogWindow.xaml.cs">
+    <Compile Update="Views\Books\BookCatalogWindow.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Update="BookInfoWindow.xaml.cs">
+    <Compile Update="Views\Books\BookInfoWindow.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Update="BookSearchWindow.xaml.cs">
+    <Compile Update="Views\Books\BookSearchWindow.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Update="LoginWindow.xaml.cs">
+    <Compile Update="Views\Authentication\LoginWindow.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Update="ShowPage.xaml.cs">
+    <Compile Update="Views\Administration\ShowPage.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Update="ShowStatisticsPage.xaml.cs">
+    <Compile Update="Views\Administration\ShowStatisticsPage.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Update="ShowWindow.xaml.cs">
+    <Compile Update="Views\Administration\ShowWindow.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Update="UserWindow.xaml.cs">
+    <Compile Update="Views\Users\UserWindow.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
   </ItemGroup>
   <ItemGroup>
-    <Page Update="AddAuthorPage.xaml">
+    <Page Update="Views\Authors\AddAuthorPage.xaml">
       <SubType>Designer</SubType>
     </Page>
-    <Page Update="AddBookPage.xaml">
+    <Page Update="Views\Books\AddBookPage.xaml">
       <SubType>Designer</SubType>
     </Page>
-    <Page Update="AddGenrePage.xaml">
+    <Page Update="Views\Genres\AddGenrePage.xaml">
       <SubType>Designer</SubType>
     </Page>
-    <Page Update="AddPublisherPage.xaml">
+    <Page Update="Views\Publishers\AddPublisherPage.xaml">
       <SubType>Designer</SubType>
     </Page>
-    <Page Update="BookCatalogPage.xaml">
+    <Page Update="Views\Books\BookCatalogPage.xaml">
       <SubType>Designer</SubType>
     </Page>
-    <Page Update="BookCatalogWindow.xaml">
+    <Page Update="Views\Books\BookCatalogWindow.xaml">
       <SubType>Designer</SubType>
     </Page>
-    <Page Update="BookInfoWindow.xaml">
+    <Page Update="Views\Books\BookInfoWindow.xaml">
       <SubType>Designer</SubType>
     </Page>
-    <Page Update="BookSearchWindow.xaml">
+    <Page Update="Views\Books\BookSearchWindow.xaml">
       <SubType>Designer</SubType>
     </Page>
-    <Page Update="LoginWindow.xaml">
+    <Page Update="Views\Authentication\LoginWindow.xaml">
       <SubType>Designer</SubType>
     </Page>
-    <Page Update="MainWindow.xaml">
+    <Page Update="Views\Authentication\MainWindow.xaml">
       <SubType>Designer</SubType>
     </Page>
-    <Page Update="ShowPage.xaml">
+    <Page Update="Views\Administration\ShowPage.xaml">
       <SubType>Designer</SubType>
     </Page>
-    <Page Update="ShowStatisticsPage.xaml">
+    <Page Update="Views\Administration\ShowStatisticsPage.xaml">
       <SubType>Designer</SubType>
     </Page>
-    <Page Update="ShowWindow.xaml">
+    <Page Update="Views\Administration\ShowWindow.xaml">
       <SubType>Designer</SubType>
     </Page>
-    <Page Update="UserWindow.xaml">
+    <Page Update="Views\Users\UserWindow.xaml">
       <SubType>Designer</SubType>
     </Page>
   </ItemGroup>
