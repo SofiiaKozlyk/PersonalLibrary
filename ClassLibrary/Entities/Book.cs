@@ -14,9 +14,14 @@ public class Book
     public int id_genre { get; set; }
     public int id_publisher { get; set; }
     public int id_author { get; set; }
+    public Author Author { get; set; }
+    public Genre Genre { get; set; }
+    public Publisher Publisher { get; set; }
+
     public Book()
     {
     }
+
     public Book(string image, string name, string description, string language, int publicationYear, int id_genre, int id_publisher, int id_author)
     {
         Image = image;

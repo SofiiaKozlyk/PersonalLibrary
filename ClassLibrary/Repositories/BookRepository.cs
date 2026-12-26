@@ -15,45 +15,29 @@ public class BookRepository : IBookRepository
     public List<Book> SearchBooks(string search)
     {
         using var db = new ApplicationContext();
-        string pattern = $"%{search}%";
         return db.Book
-            .FromSqlInterpolated($@"
-                SELECT Book.* FROM Book 
-                INNER JOIN Genre ON Genre.id_genre = Book.id_genre 
-                INNER JOIN Author ON Author.id_author = Book.id_author 
-                INNER JOIN Publisher ON Publisher.id_publisher = Book.id_publisher 
-                WHERE Book.Name LIKE {pattern} 
-                   OR Book.Description LIKE {pattern} 
-                   OR Author.FirstName LIKE {pattern} 
-                   OR Author.LastName LIKE {pattern} 
-                   OR Genre.Name LIKE {pattern}")
             .AsNoTracking()
+            .Where(b =>
+                EF.Functions.Like(b.Name, $"%{search}%") ||
+                EF.Functions.Like(b.Description, $"%{search}%") ||
+                EF.Functions.Like(b.Author.FirstName, $"%{search}%") ||
+                EF.Functions.Like(b.Author.LastName, $"%{search}%") ||
+                EF.Functions.Like(b.Genre.Name, $"%{search}%"))
             .ToList();
     }
 
     public List<Book> GetMyBooks(int userId, string status)
     {
         using var db = new ApplicationContext();
-        if (status == "Усі")
-        {
-            return db.Book
-                .FromSqlInterpolated($@"
-                    SELECT Book.* FROM Book 
-                    INNER JOIN AddBook ON AddBook.id_book = Book.id_book 
-                    WHERE AddBook.id_user = {userId}")
-                .AsNoTracking()
-                .ToList();
-        }
-
         return db.Book
-            .FromSqlInterpolated($@"
-                SELECT Book.* FROM Book 
-                INNER JOIN AddBook ON AddBook.id_book = Book.id_book 
-                WHERE AddBook.id_user = {userId} 
-                AND AddBook.Status = {status}")
             .AsNoTracking()
+            .Where(b => db.AddBook.Any(ab =>
+                ab.id_book == b.id_book &&
+                ab.id_user == userId &&
+                (status == "Усі" || ab.Status == status)))
             .ToList();
     }
+
     public List<Book> GetFilteredBooks(int? genreId, int? year, string language, int? authorId, int? publisherId, string sort)
     {
         using var db = new ApplicationContext();
