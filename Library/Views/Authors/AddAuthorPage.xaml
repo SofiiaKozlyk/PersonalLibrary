@@ -9,7 +9,7 @@
       Title="AddAuthorPage" Background="White">
 
     <Grid>
-        <ScrollViewer x:Name="TableScrollViewer">
+        <ScrollViewer>
             <StackPanel>
                 <Grid>
                     <Grid.RowDefinitions>
@@ -19,33 +19,117 @@
                         <RowDefinition Height="70" />
                         <RowDefinition Height="70" />
                         <RowDefinition Height="100" />
+                        <RowDefinition Height="Auto" />
                     </Grid.RowDefinitions>
 
-                    <TextBox Name="AddAuthorText" Text="Сторінка для додавання нового автора" 
-                 HorizontalAlignment="Center" TextWrapping="Wrap" VerticalAlignment="Center" Width="400" BorderThickness="0" IsReadOnly="True" 
-                 Margin="0, 10, 0, 0" FontFamily="Segoe UI" FontSize="20" TextAlignment="Center" Grid.Row="0"/>
+                    <TextBox Text="Сторінка для додавання нового автора"
+                             HorizontalAlignment="Center"
+                             VerticalAlignment="Center"
+                             Width="400"
+                             BorderThickness="0"
+                             IsReadOnly="True"
+                             Margin="0,10,0,0"
+                             FontFamily="Segoe UI"
+                             FontSize="20"
+                             TextAlignment="Center"
+                             Grid.Row="0"/>
 
-                    <Label Name="FirstNameLabel" Content="Ім'я:" FontFamily="Segoe UI" FontSize="16" Margin="130, 0, 0, 0" VerticalAlignment="Center" HorizontalAlignment="Left" Grid.Row="1"/>
-                    <TextBox Name="FirstNameText" FontFamily="Segoe UI" FontSize="16" Margin="300, 0, 0, 0" Height="30" 
-                 Width="200" VerticalAlignment="Center" HorizontalAlignment="Left" Grid.Row="1"/>
+                    <Label Content="Ім'я:"
+                           FontFamily="Segoe UI"
+                           FontSize="16"
+                           Margin="130,0,0,0"
+                           VerticalAlignment="Center"
+                           Grid.Row="1"/>
 
-                    <Label Name="LastNameLabel" Content="Прізвище:" FontFamily="Segoe UI" FontSize="16" Margin="130,0,0,0" VerticalAlignment="Center" HorizontalAlignment="Left" Grid.Row="2"/>
-                    <TextBox Name="LastNameText" FontFamily="Segoe UI" FontSize="16" Margin="300, 0, 0, 0" Height="30" 
-                 Width="200" VerticalAlignment="Center" HorizontalAlignment="Left" Grid.Row="2"/>
+                    <TextBox Text="{Binding FirstName, UpdateSourceTrigger=PropertyChanged}"
+                             FontFamily="Segoe UI"
+                             FontSize="16"
+                             Margin="300,0,0,0"
+                             Height="30"
+                             Width="200"
+                             VerticalAlignment="Center"
+                             HorizontalAlignment="Left"
+                             Grid.Row="1"/>
 
-                    <Label Name="BirthdayLabel" Content="День народження:" FontFamily="Segoe UI" FontSize="16" Margin="130, 0, 0, 0" VerticalAlignment="Center" HorizontalAlignment="Left" Grid.Row="3"/>
-                    <TextBox Name="BirthdayText" FontFamily="Segoe UI" FontSize="16" Margin="300, 0, 0, 0" Height="30" 
-                 Width="200" VerticalAlignment="Center" HorizontalAlignment="Left" Grid.Row="3"/>
+                    <Label Content="Прізвище:"
+                           FontFamily="Segoe UI"
+                           FontSize="16"
+                           Margin="130,0,0,0"
+                           VerticalAlignment="Center"
+                           Grid.Row="2"/>
 
-                    <Label Name="CountryLabel" Content="Країна:" FontFamily="Segoe UI" FontSize="16" Margin="130, 0, 0, 0" VerticalAlignment="Center" HorizontalAlignment="Left" Grid.Row="4"/>
-                    <TextBox Name="CountryText" FontFamily="Segoe UI" FontSize="16" Margin="300, 0, 0, 0" Height="30" 
-                 Width="200" VerticalAlignment="Center" HorizontalAlignment="Left" Grid.Row="4"/>
+                    <TextBox Text="{Binding LastName, UpdateSourceTrigger=PropertyChanged}"
+                             FontFamily="Segoe UI"
+                             FontSize="16"
+                             Margin="300,0,0,0"
+                             Height="30"
+                             Width="200"
+                             VerticalAlignment="Center"
+                             HorizontalAlignment="Left"
+                             Grid.Row="2"/>
 
-                    <Button Name="AddButton" Content="Додати" FontFamily="Segoe UI" FontSize="16" Margin="250, 0, 0, 0" Height="50" 
-                 Width="200" VerticalAlignment="Center" HorizontalAlignment="Left" Click="AddButton_Click" Grid.Row="5"/>
+                    <Label Content="День народження:"
+                           FontFamily="Segoe UI"
+                           FontSize="16"
+                           Margin="130,0,0,0"
+                           VerticalAlignment="Center"
+                           Grid.Row="3"/>
 
+                    <TextBox Text="{Binding Birthday, UpdateSourceTrigger=PropertyChanged}"
+                             FontFamily="Segoe UI"
+                             FontSize="16"
+                             Margin="300,0,0,0"
+                             Height="30"
+                             Width="200"
+                             VerticalAlignment="Center"
+                             HorizontalAlignment="Left"
+                             Grid.Row="3"/>
+
+                    <Label Content="Країна:"
+                           FontFamily="Segoe UI"
+                           FontSize="16"
+                           Margin="130,0,0,0"
+                           VerticalAlignment="Center"
+                           Grid.Row="4"/>
+
+                    <TextBox Text="{Binding Country, UpdateSourceTrigger=PropertyChanged}"
+                             FontFamily="Segoe UI"
+                             FontSize="16"
+                             Margin="300,0,0,0"
+                             Height="30"
+                             Width="200"
+                             VerticalAlignment="Center"
+                             HorizontalAlignment="Left"
+                             Grid.Row="4"/>
+
+                    <Button Content="Додати"
+                            Command="{Binding AddAuthorCommand}"
+                            FontFamily="Segoe UI"
+                            FontSize="16"
+                            Margin="250,0,0,0"
+                            Height="50"
+                            Width="200"
+                            VerticalAlignment="Center"
+                            HorizontalAlignment="Left"
+                            Grid.Row="5"/>
+
+                    <TextBlock Text="{Binding Message}"
+                               FontSize="14"
+                               TextAlignment="Center"
+                               Margin="10"
+                               Grid.Row="6">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Foreground" Value="Green"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsError}" Value="True">
+                                        <Setter Property="Foreground" Value="Red"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
                 </Grid>
-
             </StackPanel>
         </ScrollViewer>
     </Grid>

@@ -1,6 +1,7 @@
 ﻿using ClassLibrary.Interfaces;
 using ClassLibrary.Repositories;
 using Library.Services;
+using Library.ViewModels.Authors;
 using Library.Views.Administration;
 using Library.Views.Authentication;
 using Library.Views.Authors;
@@ -42,6 +43,8 @@ public static class DependencyInjection
         services.AddTransient<AddBookPage>();
         services.AddTransient<ShowPage>();
         services.AddTransient<ShowStatisticsPage>();
+
+        services.AddTransient<AddAuthorViewModel>();
 
         return services;
     }
