@@ -3,6 +3,8 @@ using ClassLibrary.Repositories;
 using Library.Services;
 using Library.Services.Dialogs;
 using Library.ViewModels.Authors;
+using Library.ViewModels.Genres;
+using Library.ViewModels.Publishers;
 using Library.Views.Administration;
 using Library.Views.Authentication;
 using Library.Views.Authors;
@@ -47,6 +49,8 @@ public static class DependencyInjection
         services.AddTransient<ShowStatisticsPage>();
 
         services.AddTransient<AddAuthorViewModel>();
+        services.AddTransient<AddGenreViewModel>();
+        services.AddTransient<AddPublisherViewModel>();
 
         return services;
     }
