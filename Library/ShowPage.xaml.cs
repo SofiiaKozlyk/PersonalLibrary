@@ -1,5 +1,5 @@
 ﻿using ClassLibrary.Entities;
-using ClassLibrary.Repositories;
+using ClassLibrary.Interfaces;
 using System;
 using System.Windows;
 using System.Windows.Controls;
@@ -12,18 +12,25 @@ public partial class ShowPage : Page
 {
     private readonly string _table;
     private readonly string _action;
-    private readonly AuthorRepository _authorRepository = new();
-    private readonly PublisherRepository _publisherRepository = new();
-    private readonly GenreRepository _genreRepository = new();
-    private readonly UserRepository _userRepository = new();
-    private readonly BookRepository _bookRepository = new();
-    private readonly UserBookRepository _userBookRepository = new();
+    private readonly IAuthorRepository _authorRepository;
+    private readonly IPublisherRepository _publisherRepository;
+    private readonly IGenreRepository _genreRepository;
+    private readonly IUserRepository _userRepository;
+    private readonly IBookRepository _bookRepository;
+    private readonly IUserBookRepository _userBookRepository;
 
-    public ShowPage(string table, string action)
+    public ShowPage(string table, string action, IAuthorRepository authorRepository, IPublisherRepository publisherRepository, IGenreRepository genreRepository,
+        IUserRepository userRepository, IBookRepository bookRepository, IUserBookRepository userBookRepository)
     {
         InitializeComponent();
         _table = table;
         _action = action;
+        _authorRepository = authorRepository;
+        _publisherRepository = publisherRepository;
+        _genreRepository = genreRepository;
+        _userRepository = userRepository;
+        _bookRepository = bookRepository;
+        _userBookRepository = userBookRepository;
 
         DeleteButton.Visibility = _action == "Видалити" ? Visibility.Visible : Visibility.Collapsed;
         TableDataGrid.IsReadOnly = _action != "Змінити";

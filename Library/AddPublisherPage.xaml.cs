@@ -1,6 +1,6 @@
 ﻿using ClassLibrary.Entities;
 using ClassLibrary.Helpers.Validators;
-using ClassLibrary.Repositories;
+using ClassLibrary.Interfaces;
 using System.Windows;
 using System.Windows.Controls;
 
@@ -8,11 +8,12 @@ namespace Library;
 
 public partial class AddPublisherPage : Page
 {
-    private readonly PublisherRepository _publisherRepository = new();
+    private readonly IPublisherRepository _publisherRepository;
 
-    public AddPublisherPage()
+    public AddPublisherPage(IPublisherRepository publisherRepository)
     {
         InitializeComponent();
+        _publisherRepository = publisherRepository;
     }
 
     private void AddButton_Click(object sender, RoutedEventArgs e)

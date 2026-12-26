@@ -1,5 +1,5 @@
 ﻿using ClassLibrary.Entities;
-using ClassLibrary.Repositories;
+using ClassLibrary.Interfaces;
 using System.Windows;
 using System.Windows.Controls;
 
@@ -7,11 +7,12 @@ namespace Library;
 
 public partial class AddGenrePage : Page
 {
-    private readonly GenreRepository _genreRepository = new();
+    private readonly IGenreRepository _genreRepository;
 
-    public AddGenrePage()
+    public AddGenrePage(IGenreRepository genreRepository)
     {
         InitializeComponent();
+        _genreRepository = genreRepository;
     }
 
     private void AddButton_Click(object sender, RoutedEventArgs e)

@@ -1,5 +1,5 @@
 ﻿using ClassLibrary.Entities;
-using ClassLibrary.Repositories;
+using ClassLibrary.Interfaces;
 using Library.Services;
 using System;
 using System.IO;
@@ -14,18 +14,23 @@ public partial class BookInfoWindow : Window
     private readonly Window _parentWindow;
     private readonly User _user;
     private readonly Book _book;
-    private readonly AuthorRepository _authorRepository = new();
-    private readonly GenreRepository _genreRepository = new();
-    private readonly PublisherRepository _publisherRepository = new();
-    private readonly UserBookRepository _userBookRepository = new();
+    private readonly IAuthorRepository _authorRepository;
+    private readonly IGenreRepository _genreRepository;
+    private readonly IPublisherRepository _publisherRepository;
+    private readonly IUserBookRepository _userBookRepository;
     private readonly IPageNavigationService _pageNavigationService;
 
-    public BookInfoWindow(Book book, Window window, User user, IPageNavigationService pageNavigationService)
+    public BookInfoWindow(Book book, Window window, User user, IAuthorRepository authorRepository, IGenreRepository genreRepository, 
+        IPublisherRepository publisherRepository, IUserBookRepository userBookRepository, IPageNavigationService pageNavigationService)
     {
         InitializeComponent();
         _parentWindow = window;
         _user = user;
         _book = book;
+        _authorRepository = authorRepository;
+        _genreRepository = genreRepository;
+        _publisherRepository = publisherRepository;
+        _userBookRepository = userBookRepository;
         _pageNavigationService = pageNavigationService;
 
         LoadBookInfo();

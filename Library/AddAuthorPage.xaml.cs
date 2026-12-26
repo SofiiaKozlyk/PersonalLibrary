@@ -1,6 +1,6 @@
 ﻿using ClassLibrary.Entities;
 using ClassLibrary.Helpers.Validators;
-using ClassLibrary.Repositories;
+using ClassLibrary.Interfaces;
 using System;
 using System.Globalization;
 using System.Windows;
@@ -10,11 +10,12 @@ namespace Library;
 
 public partial class AddAuthorPage : Page
 {
-    private readonly AuthorRepository _authorRepository = new();
+    private readonly IAuthorRepository _authorRepository;
 
-    public AddAuthorPage()
+    public AddAuthorPage(IAuthorRepository authorRepository)
     {
         InitializeComponent();
+        _authorRepository = authorRepository;
     }
 
     private void AddButton_Click(object sender, RoutedEventArgs e)
