@@ -3,6 +3,7 @@ using ClassLibrary.Helpers.Validators;
 using ClassLibrary.Interfaces;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Library.Services.Dialogs;
 using System;
 using System.Globalization;
 
@@ -11,10 +12,12 @@ namespace Library.ViewModels.Authors;
 public partial class AddAuthorViewModel : ObservableObject
 {
     private readonly IAuthorRepository _authorRepository;
+    private readonly IDialogService _dialogService;
 
-    public AddAuthorViewModel(IAuthorRepository authorRepository)
+    public AddAuthorViewModel(IAuthorRepository authorRepository, IDialogService dialogService)
     {
         _authorRepository = authorRepository;
+        _dialogService = dialogService;
     }
 
     [ObservableProperty]
@@ -46,13 +49,13 @@ public partial class AddAuthorViewModel : ObservableObject
         string? validationError = AuthorValidator.Validate(normalizedFirstName, normalizedLastName, normalizedBirthday, normalizedCountry);
         if (validationError != null)
         {
-            ShowMessage(validationError, true);
+            _dialogService.ShowError(validationError);
             return;
         }
 
         if (_authorRepository.Exists(normalizedFirstName, normalizedLastName))
         {
-            ShowMessage("Такий автор вже існує!", true);
+            _dialogService.ShowError("Такий автор вже існує!");
             return;
         }
 
@@ -66,12 +69,6 @@ public partial class AddAuthorViewModel : ObservableObject
         };
 
         _authorRepository.Add(author);
-        ShowMessage("Автора успішно додано!", false);
-    }
-
-    private void ShowMessage(string message, bool isError)
-    {
-        Message = message;
-        IsError = isError;
+        _dialogService.ShowInformation("Автора успішно додано!");
     }
 }

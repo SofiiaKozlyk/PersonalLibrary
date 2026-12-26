@@ -1,6 +1,7 @@
 ﻿using ClassLibrary.Interfaces;
 using ClassLibrary.Repositories;
 using Library.Services;
+using Library.Services.Dialogs;
 using Library.ViewModels.Authors;
 using Library.Views.Administration;
 using Library.Views.Authentication;
@@ -27,6 +28,7 @@ public static class DependencyInjection
 
         services.AddSingleton<IWindowNavigationService, WindowNavigationService>();
         services.AddSingleton<IPageNavigationService, PageNavigationService>();
+        services.AddSingleton<IDialogService, DialogService>();
 
         services.AddTransient<MainWindow>();
         services.AddTransient<UserWindow>();

@@ -19,7 +19,6 @@
                         <RowDefinition Height="70" />
                         <RowDefinition Height="70" />
                         <RowDefinition Height="100" />
-                        <RowDefinition Height="Auto" />
                     </Grid.RowDefinitions>
 
                     <TextBox Text="Сторінка для додавання нового автора"
@@ -112,23 +111,6 @@
                             VerticalAlignment="Center"
                             HorizontalAlignment="Left"
                             Grid.Row="5"/>
-
-                    <TextBlock Text="{Binding Message}"
-                               FontSize="14"
-                               TextAlignment="Center"
-                               Margin="10"
-                               Grid.Row="6">
-                        <TextBlock.Style>
-                            <Style TargetType="TextBlock">
-                                <Setter Property="Foreground" Value="Green"/>
-                                <Style.Triggers>
-                                    <DataTrigger Binding="{Binding IsError}" Value="True">
-                                        <Setter Property="Foreground" Value="Red"/>
-                                    </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
-                        </TextBlock.Style>
-                    </TextBlock>
                 </Grid>
             </StackPanel>
         </ScrollViewer>
