@@ -9,7 +9,7 @@
       Title="AddBookPage" Background="White">
 
     <Grid>
-        <ScrollViewer x:Name="TableScrollViewer">
+        <ScrollViewer>
             <StackPanel>
                 <Grid>
                     <Grid.RowDefinitions>
@@ -23,51 +23,174 @@
                         <RowDefinition Height="70" />
                     </Grid.RowDefinitions>
 
-                    <TextBox Name="AddBookText" Text="Сторінка для додавання нової книги" 
-                 HorizontalAlignment="Center" TextWrapping="Wrap" VerticalAlignment="Center" Width="400" BorderThickness="0" IsReadOnly="True" 
-                 Margin="0, 10, 0, 0" FontFamily="Segoe UI" FontSize="20" TextAlignment="Center" Grid.Row="0"/>
+                    <TextBox Text="Сторінка для додавання нової книги"
+                             HorizontalAlignment="Center"
+                             TextWrapping="Wrap"
+                             VerticalAlignment="Center"
+                             Width="400"
+                             BorderThickness="0"
+                             IsReadOnly="True"
+                             Margin="0,10,0,0"
+                             FontFamily="Segoe UI"
+                             FontSize="20"
+                             TextAlignment="Center"
+                             Grid.Row="0"/>
 
-                    <Label Name="ImageLabel" Content="Неповний шлях до обкладинки:" FontFamily="Segoe UI" FontSize="16" Margin="30, 0, 0, 0" VerticalAlignment="Center" HorizontalAlignment="Left" Grid.Row="1"/>
-                    <TextBox Name="ImageText" FontFamily="Segoe UI" FontSize="16" Margin="300, 0, 0, 0" Height="30" 
-                 Width="200" VerticalAlignment="Center" HorizontalAlignment="Left" Grid.Row="1"/>
+                    <Label Content="Неповний шлях до обкладинки:"
+                           FontFamily="Segoe UI"
+                           FontSize="16"
+                           Margin="30,0,0,0"
+                           VerticalAlignment="Center"
+                           Grid.Row="1"/>
 
-                    <Label Name="NameLabel" Content="Назва:" FontFamily="Segoe UI" FontSize="16" Margin="130,0,0,0" VerticalAlignment="Center" HorizontalAlignment="Left" Grid.Row="2"/>
-                    <TextBox Name="NameText" FontFamily="Segoe UI" FontSize="16" Margin="300, 0, 0, 0" Height="30" 
-                 Width="200" VerticalAlignment="Center" HorizontalAlignment="Left" Grid.Row="2"/>
+                    <TextBox Text="{Binding Image, UpdateSourceTrigger=PropertyChanged}"
+                             FontFamily="Segoe UI"
+                             FontSize="16"
+                             Margin="300,0,0,0"
+                             Height="30"
+                             Width="200"
+                             VerticalAlignment="Center"
+                             HorizontalAlignment="Left"
+                             Grid.Row="1"/>
 
-                    <Label Name="DescriptionLabel" Content="Опис:" FontFamily="Segoe UI" FontSize="16" Margin="130, 0, 0, 0" VerticalAlignment="Center" HorizontalAlignment="Left" Grid.Row="3"/>
-                    <TextBox Name="DescriptionText" FontFamily="Segoe UI" FontSize="16" Margin="300, 0, 0, 0" Height="90" 
-                 Width="300" VerticalAlignment="Center" HorizontalAlignment="Left" Grid.Row="3"/>
+                    <Label Content="Назва:"
+                           FontFamily="Segoe UI"
+                           FontSize="16"
+                           Margin="130,0,0,0"
+                           VerticalAlignment="Center"
+                           Grid.Row="2"/>
 
-                    <Label Name="LanguageLabel" Content="Мова:" FontFamily="Segoe UI" FontSize="16" Margin="130, 0, 0, 0" VerticalAlignment="Center" HorizontalAlignment="Left" Grid.Row="4"/>
-                    <TextBox Name="LanguageText" FontFamily="Segoe UI" FontSize="16" Margin="300, 0, 0, 0" Height="30" 
-                 Width="200" VerticalAlignment="Center" HorizontalAlignment="Left" Grid.Row="4"/>
+                    <TextBox Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}"
+                             FontFamily="Segoe UI"
+                             FontSize="16"
+                             Margin="300,0,0,0"
+                             Height="30"
+                             Width="200"
+                             VerticalAlignment="Center"
+                             HorizontalAlignment="Left"
+                             Grid.Row="2"/>
 
-                    <Label Name="PublicationYearLabel" Content="Рік публікації:" FontFamily="Segoe UI" FontSize="16" Margin="130, 0, 0, 0" VerticalAlignment="Center" HorizontalAlignment="Left" Grid.Row="5"/>
-                    <TextBox Name="PublicationYearText" FontFamily="Segoe UI" FontSize="16" Margin="300, 0, 0, 0" Height="30" 
-                 Width="200" VerticalAlignment="Center" HorizontalAlignment="Left" Grid.Row="5"/>
+                    <Label Content="Опис:"
+                           FontFamily="Segoe UI"
+                           FontSize="16"
+                           Margin="130,0,0,0"
+                           VerticalAlignment="Center"
+                           Grid.Row="3"/>
 
+                    <TextBox Text="{Binding Description, UpdateSourceTrigger=PropertyChanged}"
+                             FontFamily="Segoe UI"
+                             FontSize="16"
+                             Margin="300,0,0,0"
+                             Height="90"
+                             Width="300"
+                             VerticalAlignment="Center"
+                             HorizontalAlignment="Left"
+                             TextWrapping="Wrap"
+                             AcceptsReturn="True"
+                             Grid.Row="3"/>
 
-                    <Label Name="GenreLabel" Content="Жанр:" FontFamily="Segoe UI" FontSize="16" Margin="30, 0, 0, 0" VerticalAlignment="Center" HorizontalAlignment="Left" Grid.Row="6"/>
-                    <ComboBox x:Name="GenreComboBox" SelectedIndex="0" FontFamily="Segoe UI" FontSize="16" Margin="90,0,0,0" VerticalAlignment="Center" HorizontalAlignment="Left" Grid.Row="6" Width="80">
-                        
-                    </ComboBox>
+                    <Label Content="Мова:"
+                           FontFamily="Segoe UI"
+                           FontSize="16"
+                           Margin="130,0,0,0"
+                           VerticalAlignment="Center"
+                           Grid.Row="4"/>
 
-                    <Label Name="PublisherLabel" Content="Видавництво:" FontFamily="Segoe UI" FontSize="16" Margin="180, 0, 0, 0" VerticalAlignment="Center" HorizontalAlignment="Left" Grid.Row="6"/>
-                    <ComboBox x:Name="PublisherComboBox" SelectedIndex="0" FontFamily="Segoe UI" FontSize="16" Margin="290,0,0,0" VerticalAlignment="Center" HorizontalAlignment="Left" Grid.Row="6" Width="80">
+                    <TextBox Text="{Binding Language, UpdateSourceTrigger=PropertyChanged}"
+                             FontFamily="Segoe UI"
+                             FontSize="16"
+                             Margin="300,0,0,0"
+                             Height="30"
+                             Width="200"
+                             VerticalAlignment="Center"
+                             HorizontalAlignment="Left"
+                             Grid.Row="4"/>
 
-                    </ComboBox>
+                    <Label Content="Рік публікації:"
+                           FontFamily="Segoe UI"
+                           FontSize="16"
+                           Margin="130,0,0,0"
+                           VerticalAlignment="Center"
+                           Grid.Row="5"/>
 
-                    <Label Name="AuthorLabel" Content="Автор:" FontFamily="Segoe UI" FontSize="16" Margin="380, 0, 0, 0" VerticalAlignment="Center" HorizontalAlignment="Left" Grid.Row="6"/>
-                    <ComboBox x:Name="AuthorComboBox" SelectedIndex="0" FontFamily="Segoe UI" FontSize="16" Margin="440,0,0,0" VerticalAlignment="Center" HorizontalAlignment="Left" Grid.Row="6" Width="80">
+                    <TextBox Text="{Binding PublicationYear, UpdateSourceTrigger=PropertyChanged}"
+                             FontFamily="Segoe UI"
+                             FontSize="16"
+                             Margin="300,0,0,0"
+                             Height="30"
+                             Width="200"
+                             VerticalAlignment="Center"
+                             HorizontalAlignment="Left"
+                             Grid.Row="5"/>
 
-                    </ComboBox>
+                    <Label Content="Жанр:"
+                           FontFamily="Segoe UI"
+                           FontSize="16"
+                           Margin="30,0,0,0"
+                           VerticalAlignment="Center"
+                           Grid.Row="6"/>
 
-                    <Button Name="AddButton" Content="Додати" FontFamily="Segoe UI" FontSize="16" Margin="250, 0, 0, 0" Height="50" 
-                 Width="200" VerticalAlignment="Center" HorizontalAlignment="Left" Click="AddButton_Click" Grid.Row="7"/>
+                    <ComboBox ItemsSource="{Binding Genres}"
+                              DisplayMemberPath="DisplayName"
+                              SelectedValuePath="Id"
+                              SelectedValue="{Binding SelectedGenreId}"
+                              FontFamily="Segoe UI"
+                              FontSize="16"
+                              Margin="90,0,0,0"
+                              VerticalAlignment="Center"
+                              HorizontalAlignment="Left"
+                              Grid.Row="6"
+                              Width="80"/>
 
+                    <Label Content="Видавництво:"
+                           FontFamily="Segoe UI"
+                           FontSize="16"
+                           Margin="180,0,0,0"
+                           VerticalAlignment="Center"
+                           Grid.Row="6"/>
+
+                    <ComboBox ItemsSource="{Binding Publishers}"
+                              DisplayMemberPath="DisplayName"
+                              SelectedValuePath="Id"
+                              SelectedValue="{Binding SelectedPublisherId}"
+                              FontFamily="Segoe UI"
+                              FontSize="16"
+                              Margin="290,0,0,0"
+                              VerticalAlignment="Center"
+                              HorizontalAlignment="Left"
+                              Grid.Row="6"
+                              Width="80"/>
+
+                    <Label Content="Автор:"
+                           FontFamily="Segoe UI"
+                           FontSize="16"
+                           Margin="380,0,0,0"
+                           VerticalAlignment="Center"
+                           Grid.Row="6"/>
+
+                    <ComboBox ItemsSource="{Binding Authors}"
+                              DisplayMemberPath="DisplayName"
+                              SelectedValuePath="Id"
+                              SelectedValue="{Binding SelectedAuthorId}"
+                              FontFamily="Segoe UI"
+                              FontSize="16"
+                              Margin="440,0,0,0"
+                              VerticalAlignment="Center"
+                              HorizontalAlignment="Left"
+                              Grid.Row="6"
+                              Width="80"/>
+
+                    <Button Content="Додати"
+                            Command="{Binding AddBookCommand}"
+                            FontFamily="Segoe UI"
+                            FontSize="16"
+                            Margin="250,0,0,0"
+                            Height="50"
+                            Width="200"
+                            VerticalAlignment="Center"
+                            HorizontalAlignment="Left"
+                            Grid.Row="7"/>
                 </Grid>
-
             </StackPanel>
         </ScrollViewer>
     </Grid>
