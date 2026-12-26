@@ -1,19 +1,31 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Configuration;
-using System.Data;
-using System.Linq;
-using System.Threading.Tasks;
+﻿using Library.Infrastructure;
+using Microsoft.Extensions.DependencyInjection;
 using System.Windows;
-using Microsoft.Extensions.Configuration;
 
-namespace Library
+namespace Library;
+
+/// <summary>
+/// Interaction logic for App.xaml
+/// </summary>
+public partial class App : Application
 {
-    /// <summary>
-    /// Interaction logic for App.xaml
-    /// </summary>
-    public partial class App : Application
+    private ServiceProvider _serviceProvider;
+
+    protected override void OnStartup(StartupEventArgs e)
     {
-        
+        base.OnStartup(e);
+
+        var services = new ServiceCollection();
+        services.AddApplicationServices();
+        _serviceProvider = services.BuildServiceProvider();
+
+        var mainWindow = _serviceProvider.GetRequiredService<MainWindow>();
+        mainWindow.Show();
+    }
+
+    protected override void OnExit(ExitEventArgs e)
+    {
+        _serviceProvider?.Dispose();
+        base.OnExit(e);
     }
 }

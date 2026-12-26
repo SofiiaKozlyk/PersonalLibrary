@@ -1,109 +1,164 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Security.Policy;
-using System.Text;
-using System.Threading.Tasks;
+﻿using ClassLibrary.Entities;
+using ClassLibrary.Interfaces;
+using Library.Services;
+using System;
+using System.IO;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
 using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
-using ClassLibrary;
-using Microsoft.EntityFrameworkCore;
 
-namespace Library
+namespace Library;
+
+public partial class BookInfoWindow : Window
 {
-    public partial class BookInfoWindow : Window
-    {
-        private Window Window;
-        private User User;
-        private Book Book;
-        public BookInfoWindow(Book book, Window window, User user)
-        {
-            InitializeComponent();
-            Window = window;
-            User = user;
-            Book = book;
-            string baseDirectory = AppContext.BaseDirectory;
-            string fullPath = System.IO.Path.Combine(baseDirectory, "..", "..", "..", "..", Book.Image);
-            fullPath = System.IO.Path.GetFullPath(fullPath);
-            BookImage.Source = new System.Windows.Media.Imaging.BitmapImage(new Uri(fullPath));
-            BookName.Text = Book.Name;
-            using (ApplicationContext db = new ApplicationContext())
-            {
-                List<Author> author = db.Author.FromSqlInterpolated($"SELECT * FROM [Author] WHERE id_author = {Book.id_author}").ToList();
-                string authorName = $"{author[0].FirstName.Replace(" ", "").Replace("\r", "").Replace("\n", "")} {author[0].LastName.Replace(" ", "").Replace("\r", "").Replace("\n", "")}";
-                BookAuthor.Text = $"{authorName}";
-                List<Genre> genre = db.Genre.FromSqlInterpolated($"SELECT * FROM [Genre] WHERE id_genre = {Book.id_genre}").ToList();
-                BookGenre.Text = $"{genre[0].Name}";
-                List<ClassLibrary.Publisher> publisher = db.Publisher.FromSqlInterpolated($"SELECT * FROM [Publisher] WHERE id_publisher = {Book.id_publisher}").ToList();
-                BookPublisher.Text = $"{publisher[0].Name}";
-                List<AddBook> addBook = db.AddBook.FromSqlInterpolated($"SELECT * FROM [AddBook] WHERE id_user = {User.id_user} AND id_book = {Book.id_book}").ToList();
-                if (addBook.Count > 0)
-                {
-                    AddButton.IsEnabled = false;
-                }
-            }
-            BookDescription.Text = Book.Description;
-            BookPublicationYear.Text = $"{Book.PublicationYear}";
-            BookLanguage.Text = Book.Language;
-        }
+    private readonly Window _parentWindow;
+    private readonly User _user;
+    private readonly Book _book;
+    private readonly IAuthorRepository _authorRepository;
+    private readonly IGenreRepository _genreRepository;
+    private readonly IPublisherRepository _publisherRepository;
+    private readonly IUserBookRepository _userBookRepository;
+    private readonly IPageNavigationService _pageNavigationService;
 
-        private void ReturnButton_Click(object sender, RoutedEventArgs e)
-        {
-            if(Window is UserWindow)
+    public BookInfoWindow(Book book, Window window, User user, IAuthorRepository authorRepository, IGenreRepository genreRepository, 
+        IPublisherRepository publisherRepository, IUserBookRepository userBookRepository, IPageNavigationService pageNavigationService)
+    {
+        InitializeComponent();
+        _parentWindow = window;
+        _user = user;
+        _book = book;
+        _authorRepository = authorRepository;
+        _genreRepository = genreRepository;
+        _publisherRepository = publisherRepository;
+        _userBookRepository = userBookRepository;
+        _pageNavigationService = pageNavigationService;
+
+        LoadBookInfo();
+    }
+
+    private void ReturnButton_Click(object sender, RoutedEventArgs e)
+    {
+        if (_parentWindow is UserWindow userWindow)
+            ReturnToUserWindow(userWindow);
+        else if (_parentWindow is BookCatalogWindow catalogWindow)
+            ReturnToCatalogWindow(catalogWindow);
+        else if (_parentWindow is BookSearchWindow searchWindow)
+            ReturnToSearchWindow(searchWindow);
+    }
+
+    private void AddButton_Click(object sender, RoutedEventArgs e)
+    {
+        if (BookStatusComboBox.SelectedItem is not ComboBoxItem selectedItem)
+            return;
+
+        var status = selectedItem.Content.ToString();
+        if (status == null)
+            return;
+
+        _userBookRepository.Add(_user.id_user, _book.id_book, status);
+        AddButton.IsEnabled = false;
+    }
+
+    private void BookStatusComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (_user == null || _book == null)
+            return;
+
+        if (BookStatusComboBox.SelectedItem is not ComboBoxItem selectedItem)
+            return;
+
+        if (!_userBookRepository.IsBookAdded(_user.id_user, _book.id_book))
+            return;
+
+        _userBookRepository.UpdateStatus(_user.id_user, _book.id_book, selectedItem.Content.ToString());
+    }
+
+    private void ReturnToUserWindow(UserWindow userWindow)
+    {
+        var selectedItem = userWindow.BookStatusComboBox.SelectedItem as ComboBoxItem;
+        if (selectedItem == null)
+            return;
+
+        _pageNavigationService.NavigateTo<BookCatalogPage>(userWindow.BookCatalogFrame,
+            new BookCatalogPageParameters
             {
-                UserWindow userWindow = (UserWindow)Window;
-                this.Visibility = Visibility.Hidden;
-                ComboBoxItem sortSelectedItem = (ComboBoxItem)userWindow.BookStatusComboBox.Items[userWindow.BookStatusComboBox.SelectedIndex];
-                userWindow.BookCatalogFrame.Content = new BookCatalogPage($"{sortSelectedItem.Content}", "Усі", "Усі", "Усі", "Усі", "Усі", userWindow, User);
-                userWindow.Show();
-            }
-            else if(Window is BookCatalogWindow)
+                SortItem = selectedItem.Content.ToString(),
+                Language = "Усі",
+                Window = userWindow,
+                User = _user
+            });
+
+        userWindow.Show();
+        Close();
+    }
+
+    private void ReturnToCatalogWindow(BookCatalogWindow catalogWindow)
+    {
+        var selectedItem = catalogWindow.SortComboBox.SelectedItem as ComboBoxItem;
+        if (selectedItem == null)
+            return;
+
+        _pageNavigationService.NavigateTo<BookCatalogPage>(catalogWindow.BookCatalogFrame,
+            new BookCatalogPageParameters
             {
-                BookCatalogWindow bookCatalogWindow = (BookCatalogWindow)Window;
-                this.Visibility = Visibility.Hidden;
-                ComboBoxItem sortSelectedItem = (ComboBoxItem)bookCatalogWindow.SortComboBox.Items[bookCatalogWindow.SortComboBox.SelectedIndex];
-                ComboBoxItem genresSelectedItem = (ComboBoxItem)bookCatalogWindow.genresComboBox.Items[bookCatalogWindow.genresComboBox.SelectedIndex];
-                ComboBoxItem booksYearSelectedItem = (ComboBoxItem)bookCatalogWindow.booksYearComboBox.Items[bookCatalogWindow.booksYearComboBox.SelectedIndex];
-                ComboBoxItem booksLanguageSelectedItem = (ComboBoxItem)bookCatalogWindow.booksLanguageComboBox.Items[bookCatalogWindow.booksLanguageComboBox.SelectedIndex];
-                ComboBoxItem authorsSelectedItem = (ComboBoxItem)bookCatalogWindow.authorsComboBox.Items[bookCatalogWindow.authorsComboBox.SelectedIndex];
-                ComboBoxItem publishersSelectedItem = (ComboBoxItem)bookCatalogWindow.publishersComboBox.Items[bookCatalogWindow.publishersComboBox.SelectedIndex];
-                bookCatalogWindow.BookCatalogFrame.Content = new BookCatalogPage(sortSelectedItem.Content.ToString(), genresSelectedItem.Content.ToString(), booksYearSelectedItem.Content.ToString(), booksLanguageSelectedItem.Content.ToString(), authorsSelectedItem.Content.ToString(), publishersSelectedItem.Content.ToString(), bookCatalogWindow, User);
-                bookCatalogWindow.Show();
-            }
-            else if (Window is BookSearchWindow)
+                SortItem = selectedItem.Content.ToString(),
+                GenreId = catalogWindow.GetSelectedId(catalogWindow.genresComboBox),
+                Year = catalogWindow.GetSelectedYear(),
+                Language = catalogWindow.GetSelectedLanguage(),
+                AuthorId = catalogWindow.GetSelectedId(catalogWindow.authorsComboBox),
+                PublisherId = catalogWindow.GetSelectedId(catalogWindow.publishersComboBox),
+                Window = catalogWindow,
+                User = _user
+            });
+
+        catalogWindow.Show();
+        Close();
+    }
+
+    private void ReturnToSearchWindow(BookSearchWindow searchWindow)
+    {
+        var searchText = searchWindow.SearchText.Text;
+        _pageNavigationService.NavigateTo<BookCatalogPage>(searchWindow.BookCatalogFrame,
+            new BookCatalogPageParameters
             {
-                BookSearchWindow bookSearchWindow = (BookSearchWindow)Window;
-                this.Visibility = Visibility.Hidden;
-                TextBox searchTextBox = bookSearchWindow.SearchText;
-                bookSearchWindow.BookCatalogFrame.Content = new BookCatalogPage(searchTextBox.Text, "Усі", "Усі", "Усі", "Усі", "Усі", bookSearchWindow, User);
-                bookSearchWindow.Show();
-            }
-        }
-        private void AddButton_Click(object sender, RoutedEventArgs e)
-        {
-            using (ApplicationContext db = new ApplicationContext())
-            {
-                ComboBoxItem bookStatusSelectedItem = (ComboBoxItem)BookStatusComboBox.Items[BookStatusComboBox.SelectedIndex];
-                db.Database.ExecuteSqlRaw($"INSERT INTO [AddBook] ([id_user], [id_book], [Status]) Values ('{User.id_user}', '{Book.id_book}', '{bookStatusSelectedItem.Content}')");
-                AddButton.IsEnabled = false;
-            }
-        }
-        private void BookStatusComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
-        {
-            using (ApplicationContext db = new ApplicationContext())
-            {
-                if(User != null)
-                {
-                    ComboBoxItem bookStatusSelectedItem = (ComboBoxItem)BookStatusComboBox.Items[BookStatusComboBox.SelectedIndex];
-                    db.Database.ExecuteSqlRaw($"UPDATE [AddBook] SET Status = '{bookStatusSelectedItem.Content}' WHERE id_user = {User.id_user} AND id_book = {Book.id_book}");
-                }
-            }
-        }
+                SortItem = searchText,
+                Language = "Усі",
+                Window = searchWindow,
+                User = _user
+            });
+
+        searchWindow.Show();
+        Close();
+    }
+
+    private void LoadBookInfo()
+    {
+        LoadBookImage();
+
+        BookName.Text = _book.Name;
+        BookDescription.Text = _book.Description;
+        BookPublicationYear.Text = _book.PublicationYear.ToString();
+        BookLanguage.Text = _book.Language;
+
+        LoadBookDetails();
+        AddButton.IsEnabled = !_userBookRepository.IsBookAdded(_user.id_user, _book.id_book);
+    }
+
+    private void LoadBookImage()
+    {
+        string baseDirectory = AppContext.BaseDirectory;
+        string fullPath = Path.GetFullPath(Path.Combine(baseDirectory, "..", "..", "..", "..", _book.Image));
+        BookImage.Source = new BitmapImage(new Uri(fullPath));
+    }
+
+    private void LoadBookDetails()
+    {
+        var author = _authorRepository.GetById(_book.id_author);
+        var genre = _genreRepository.GetById(_book.id_genre);
+        var publisher = _publisherRepository.GetById(_book.id_publisher);
+
+        BookAuthor.Text = author == null ? "Невідомий автор" : $"{author.FirstName.Trim()} {author.LastName.Trim()}";
+        BookGenre.Text = genre?.Name ?? "Невідомий жанр";
+        BookPublisher.Text = publisher?.Name ?? "Невідоме видавництво";
     }
 }

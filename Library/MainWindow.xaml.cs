@@ -1,95 +1,83 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Text.RegularExpressions;
-using System.Threading.Tasks;
+﻿using ClassLibrary.Entities;
+using ClassLibrary.Helpers;
+using ClassLibrary.Helpers.Validators;
+using ClassLibrary.Interfaces;
+using Library.Services;
+using System;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
-using ClassLibrary;
-using Microsoft.EntityFrameworkCore;
 
-namespace Library
+namespace Library;
+
+public partial class MainWindow : Window
 {
-    public partial class MainWindow : Window
+    private readonly IUserRepository _userRepository;
+    private readonly IWindowNavigationService _navigationService;
+
+    public MainWindow(IUserRepository userRepository, IWindowNavigationService navigationService)
     {
-        public MainWindow()
+        InitializeComponent();
+        _userRepository = userRepository;
+        _navigationService = navigationService;
+    }
+
+    private void RegistrationButton_Click(object sender, RoutedEventArgs e)
+    {
+        string firstName = FirstNameText.Text.Trim();
+        string lastName = LastNameText.Text.Trim();
+        string login = LoginText.Text.Trim();
+        string password = PasswordBox.Password;
+        string email = EmailText.Text.Trim();
+        string birthdayText = BirthdayText.Text.Trim();
+
+        string? validationError = RegistrationValidator.Validate(firstName, lastName, login, password, email, birthdayText);
+        if (validationError != null)
         {
-            InitializeComponent();
+            MessageBox.Show(validationError, "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
+            return;
         }
-        private void HasAccountButton_Click(object sender, RoutedEventArgs e)
+
+        if (_userRepository.ExistsByLoginOrEmail(login, email))
         {
-            LoginWindow loginWindow = new LoginWindow();
-            this.Visibility = Visibility.Hidden;
-            loginWindow.Show();
+            MessageBox.Show("Користувач з таким логіном або email вже існує!", "Помилка",
+                MessageBoxButton.OK, MessageBoxImage.Error);
+            return;
         }
-        private void RegistrationButton_Click(object sender, RoutedEventArgs e)
+
+        DateTime birthday = DateTime.ParseExact(birthdayText, "dd.MM.yyyy", System.Globalization.CultureInfo.InvariantCulture);
+        string passwordHash = PasswordHasher.Hash(password);
+        var user = new User
         {
-            using (ApplicationContext db = new ApplicationContext())
+            Login = login,
+            Password = passwordHash,
+            FirstName = firstName,
+            LastName = lastName,
+            Email = email,
+            Birthday = birthday,
+            RegistrationDate = DateTime.Today,
+            Status = "User"
+        };
+
+        try
+        {
+            _userRepository.Add(user);
+            MessageBox.Show( "Користувача успішно зареєстровано!", "Успішно",
+                MessageBoxButton.OK, MessageBoxImage.Information);
+
+            var registeredUser = _userRepository.GetByLogin(login);
+            if (registeredUser != null && PasswordHasher.Verify(password, user.Password))
             {
-                List<User> userList = new List<User>();
-                userList = db.User.FromSqlRaw($"SELECT * FROM [User] WHERE [User].Login = \'{LoginText.Text}\' OR Email = \'{EmailText.Text}\'").ToList();
-                string namePattern = @"^[А-ЩЬЮЯҐЄIІЇ][а-щьюяґєії']*$";
-                string emailPattern = @"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$";
-                string datePattern = @"^(0[1-9]|[12][0-9]|3[01])\.(0[1-9]|1[0-2])\.\d{4}$";
-                DateTime today = DateTime.Today;
-                DateTime date;
-                if (string.IsNullOrEmpty(FirstNameText.Text) ||
-                    string.IsNullOrEmpty(LastNameText.Text) ||
-                    string.IsNullOrEmpty(LoginText.Text) ||
-                    string.IsNullOrEmpty(PasswordText.Text) ||
-                    string.IsNullOrEmpty(BirthdayText.Text))
-                {
-                    MessageBox.Show("Заповніть усі поля!", "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
-                }
-                else if (!IsValidStr(FirstNameText.Text, namePattern))
-                {
-                    MessageBox.Show("Ви неправильно ввели своє ім'я!", "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
-                }
-                else if (!IsValidStr(LastNameText.Text, namePattern))
-                {
-                    MessageBox.Show("Ви неправильно ввели своє прізвище!", "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
-                }
-                else if (!IsValidStr(EmailText.Text, emailPattern))
-                {
-                    MessageBox.Show("Ви неправильно ввели свою електронну адресу!", "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
-                }
-                else if (!IsValidStr(BirthdayText.Text, datePattern) || !(DateTime.TryParse(BirthdayText.Text, out date) && date < today))
-                {
-                    MessageBox.Show("Ви неправильно ввели свій день народження!", "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
-                }
-                else if (userList.Count > 0)
-                {
-                    MessageBox.Show("Користувач з таким логіном/електронною адресою вже існує!", "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
-                }
-                else
-                {
-                    DateTime currentDate = DateTime.Now;
-                    string formattedDate = currentDate.ToString("dd.MM.yyyy");
-                    db.Database.ExecuteSqlRaw($"EXEC procAddUser @login = '{LoginText.Text}', @password = '{PasswordText.Text}', " +
-                        $"@firstName = \'{FirstNameText.Text}\', @lastName = '{LastNameText.Text}', @email = \'{EmailText.Text}\', " +
-                        $"@birthday = \'{@BirthdayText.Text}\', @registrationDate = '{formattedDate}'");
-                    MessageBox.Show("Користувача зареєстровано!", "Успішно", MessageBoxButton.OK, MessageBoxImage.Information);
-                    List<User> user = db.User.FromSqlInterpolated($"SELECT * FROM [User] WHERE Login = {LoginText.Text} AND Password = {PasswordText.Text}").ToList();
-                    if (user.Count > 0)
-                    {
-                        UserWindow userWindow = new UserWindow(user[0]);
-                        this.Visibility = Visibility.Hidden;
-                        userWindow.Show();
-                    }
-                }
+                _navigationService.NavigateTo<UserWindow>(this, registeredUser);
             }
         }
-        static bool IsValidStr(string str, string pattern)
+        catch (Exception)
         {
-            return Regex.IsMatch(str, pattern);
+            MessageBox.Show("Не вдалося зареєструвати користувача. Спробуйте ще раз.", "Помилка",
+                MessageBoxButton.OK, MessageBoxImage.Error);
         }
+    }
+
+    private void HasAccountButton_Click(object sender, RoutedEventArgs e)
+    {
+        _navigationService.NavigateTo<LoginWindow>(this);
     }
 }

@@ -1,120 +1,112 @@
-﻿using ClassLibrary;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using ClassLibrary.Entities;
+using Library.Services;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
 
-namespace Library
+namespace Library;
+
+public partial class ShowWindow : Window
 {
-    public partial class ShowWindow : Window
+    private readonly User _user;
+    private readonly IWindowNavigationService _navigationService;
+    private readonly IPageNavigationService _pageNavigationService;
+
+    public ShowWindow(User user, IWindowNavigationService navigationService, IPageNavigationService pageNavigationService)
     {
-        private User User;
-        public ShowWindow(User user)
+        InitializeComponent();
+
+        _user = user;
+        _navigationService = navigationService;
+        _pageNavigationService = pageNavigationService;
+
+        if (TablesComboBox.SelectedItem is ComboBoxItem tableItem &&
+            ActionsComboBox.SelectedItem is ComboBoxItem actionItem)
         {
-            InitializeComponent();
-            ComboBoxItem tableSelectedItem = (ComboBoxItem)TablesComboBox.Items[TablesComboBox.SelectedIndex];
-            ComboBoxItem actionSelectedItem = (ComboBoxItem)ActionsComboBox.Items[ActionsComboBox.SelectedIndex];
-            DataGridFrame.Content = new ShowPage(TableName(tableSelectedItem.Content.ToString()), actionSelectedItem.Content.ToString());
-            User = user;
+            _pageNavigationService.NavigateTo<ShowPage>(DataGridFrame, TableName(tableItem.Content.ToString()), actionItem.Content.ToString());
         }
-        private void WindowComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    }
+
+    private void WindowComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        switch (WindowComboBox.SelectedIndex)
         {
-            if (WindowComboBox.SelectedIndex == 1)
-            {
-                BookCatalogWindow bookCatalogWindow = new BookCatalogWindow(User);
-                this.Visibility = Visibility.Hidden;
-                bookCatalogWindow.Show();
-            }
-            else if (WindowComboBox.SelectedIndex == 0)
-            {
-                UserWindow userWindow = new UserWindow(User);
-                this.Visibility = Visibility.Hidden;
-                userWindow.Show();
-            }
-            else if (WindowComboBox.SelectedIndex == 2)
-            {
-                BookSearchWindow bookSearchWindow = new BookSearchWindow(User);
-                this.Visibility = Visibility.Hidden;
-                bookSearchWindow.Show();
-            }
-            else if (WindowComboBox.SelectedIndex == 4)
-            {
-                MainWindow mainWindow = new MainWindow();
-                this.Visibility = Visibility.Hidden;
-                mainWindow.Show();
-            }
+            case 0:
+                _navigationService.NavigateTo<UserWindow>(this, _user);
+                break;
+
+            case 1:
+                _navigationService.NavigateTo<BookCatalogWindow>(this, _user);
+                break;
+
+            case 2:
+                _navigationService.NavigateTo<BookSearchWindow>(this, _user);
+                break;
+
+            case 4:
+                _navigationService.NavigateTo<MainWindow>(this);
+                break;
         }
-        private void ApplyButton_Click(object sender, RoutedEventArgs e)
+    }
+
+    private void ApplyButton_Click(object sender, RoutedEventArgs e)
+    {
+        if (TablesComboBox.SelectedItem is not ComboBoxItem tableItem ||
+            ActionsComboBox.SelectedItem is not ComboBoxItem actionItem)
         {
-            ComboBoxItem tableSelectedItem = (ComboBoxItem)TablesComboBox.Items[TablesComboBox.SelectedIndex];
-            if (ActionsComboBox.SelectedIndex == 3)
-            {
-                if (tableSelectedItem.Content.ToString() == "Автори")
-                {
-                    DataGridFrame.Content = new AddAuthorPage();
-                }
-                else if (tableSelectedItem.Content.ToString() == "Видавництва")
-                {
-                    DataGridFrame.Content = new AddPublisherPage();
-                }
-                else if (tableSelectedItem.Content.ToString() == "Жанри")
-                {
-                    DataGridFrame.Content = new AddGenrePage();
-                }
-                else if (tableSelectedItem.Content.ToString() == "Книги")
-                {
-                    DataGridFrame.Content = new AddBookPage();
-                }
-                else
-                {
-                    MessageBox.Show("Ви не можете додавати користувачів та вибрані ними книги!", "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
-                }
-            }
-            else if (ActionsComboBox.SelectedIndex == 4)
-            {
-                DataGridFrame.Content = new ShowStatisticsPage();
-            }
-            else
-            {
-                ComboBoxItem actionSelectedItem = (ComboBoxItem)ActionsComboBox.Items[ActionsComboBox.SelectedIndex];
-                DataGridFrame.Content = new ShowPage(TableName(tableSelectedItem.Content.ToString()), actionSelectedItem.Content.ToString());
-            }
+            MessageBox.Show("Виберіть таблицю та дію!");
+            return;
         }
-        private string TableName(string name)
+
+        string table = TableName(tableItem.Content.ToString());
+        string action = actionItem.Content.ToString();
+        if (action == "Додати")
         {
-            if (name == "Автори")
+            switch (table)
             {
-                return "Author";
+                case "Author":
+                    _pageNavigationService.NavigateTo<AddAuthorPage>(DataGridFrame);
+                    break;
+
+                case "Publisher":
+                    _pageNavigationService.NavigateTo<AddPublisherPage>(DataGridFrame);
+                    break;
+
+                case "Genre":
+                    _pageNavigationService.NavigateTo<AddGenrePage>(DataGridFrame);
+                    break;
+
+                case "Book":
+                    _pageNavigationService.NavigateTo<AddBookPage>(DataGridFrame);
+                    break;
+
+                default:
+                    MessageBox.Show("Ви не можете додавати користувачів та вибрані ними книги!", "Помилка",
+                        MessageBoxButton.OK, MessageBoxImage.Error);
+                    break;
             }
-            else if (name == "Видавництва")
-            {
-                return "Publisher";
-            }
-            else if (name == "Жанри")
-            {
-                return "Genre";
-            }
-            else if (name == "Користувачі")
-            {
-                return "User";
-            }
-            else if (name == "Книги")
-            {
-                return "Book";
-            }
-            else
-            {
-                return "AddBook";
-            }
+
+            return;
         }
+
+        if (action == "Статистика")
+        {
+            _pageNavigationService.NavigateTo<ShowStatisticsPage>(DataGridFrame);
+            return;
+        }
+
+        _pageNavigationService.NavigateTo<ShowPage>(DataGridFrame, table, action);
+    }
+
+    private string TableName(string name)
+    {
+        return name switch
+        {
+            "Автори" => "Author",
+            "Видавництва" => "Publisher",
+            "Жанри" => "Genre",
+            "Користувачі" => "User",
+            "Книги" => "Book",
+            _ => "AddBook"
+        };
     }
 }

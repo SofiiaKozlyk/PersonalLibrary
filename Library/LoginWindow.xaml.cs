@@ -1,53 +1,51 @@
-﻿using ClassLibrary;
-using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using ClassLibrary.Helpers;
+using ClassLibrary.Interfaces;
+using Library.Services;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
-using static System.Net.Mime.MediaTypeNames;
 
-namespace Library
+namespace Library;
+
+public partial class LoginWindow : Window
 {
-    public partial class LoginWindow : Window
+    private readonly IUserRepository _userRepository;
+    private readonly IWindowNavigationService _navigationService;
+
+    public LoginWindow(IUserRepository userRepository, IWindowNavigationService navigationService)
     {
-        public LoginWindow()
+        InitializeComponent();
+        _userRepository = userRepository;
+        _navigationService = navigationService;
+    }
+
+    private void LoginButton_Click(object sender, RoutedEventArgs e)
+    {
+        string login = LoginText.Text.Trim();
+        string password = PasswordBox.Password;
+        if (string.IsNullOrWhiteSpace(login) || string.IsNullOrWhiteSpace(password))
         {
-            InitializeComponent();
+            MessageBox.Show("Введіть логін і пароль!", "Помилка", MessageBoxButton.OK, MessageBoxImage.Warning);
+            return;
         }
-        public List<User> user;
-        private void LoginButton_Click(object sender, RoutedEventArgs e)
+
+        var user = _userRepository.GetByLogin(login);
+        if (user == null || !PasswordHasher.Verify(password, user.Password))
         {
-            using (ApplicationContext db = new ApplicationContext())
-            {
-                user = db.User.FromSqlInterpolated($"SELECT * FROM [User] WHERE Login = {LoginText.Text} AND Password = {PasswordText.Text}").ToList();
-                if (user.Count > 0)
-                {
-                    MessageBox.Show("Користувача знайдено!", "Успішно", MessageBoxButton.OK, MessageBoxImage.Information);
-                    UserWindow userWindow = new UserWindow(user[0]);
-                    this.Visibility = Visibility.Hidden;
-                    userWindow.Show();
-                }
-                else
-                {
-                    MessageBox.Show("Такого користувача немає!", "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
-                    return;
-                }
-            }
+            MessageBox.Show("Неправильний логін або пароль!", "Помилка", MessageBoxButton.OK, MessageBoxImage.Error);
+            return;
         }
-        private void NotHasAccountButton_Click(object sender, RoutedEventArgs e)
+
+        // Gradual migration of an old password to BCrypt
+        if (!PasswordHasher.IsHashed(user.Password))
         {
-            MainWindow mainWindow = new MainWindow();
-            this.Visibility = Visibility.Hidden;
-            mainWindow.Show();
+            user.Password = PasswordHasher.Hash(password);
+            _userRepository.Update(user);
         }
+
+        _navigationService.NavigateTo<UserWindow>(this, user);
+    }
+
+    private void NotHasAccountButton_Click(object sender, RoutedEventArgs e)
+    {
+        _navigationService.NavigateTo<MainWindow>(this);
     }
 }

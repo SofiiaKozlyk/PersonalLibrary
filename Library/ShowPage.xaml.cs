@@ -1,123 +1,181 @@
-﻿using ClassLibrary;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Metadata.Internal;
+﻿using ClassLibrary.Entities;
+using ClassLibrary.Interfaces;
 using System;
-using System.Collections.Generic;
-using System.Data;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
+using System.Windows.Threading;
 
-namespace Library
+namespace Library;
+
+public partial class ShowPage : Page
 {
-    public partial class ShowPage : Page
+    private readonly string _table;
+    private readonly string _action;
+    private readonly IAuthorRepository _authorRepository;
+    private readonly IPublisherRepository _publisherRepository;
+    private readonly IGenreRepository _genreRepository;
+    private readonly IUserRepository _userRepository;
+    private readonly IBookRepository _bookRepository;
+    private readonly IUserBookRepository _userBookRepository;
+
+    public ShowPage(string table, string action, IAuthorRepository authorRepository, IPublisherRepository publisherRepository, IGenreRepository genreRepository,
+        IUserRepository userRepository, IBookRepository bookRepository, IUserBookRepository userBookRepository)
     {
-        private string Table;
-        private string Action;
-        public ShowPage(string table, string action)
+        InitializeComponent();
+        _table = table;
+        _action = action;
+        _authorRepository = authorRepository;
+        _publisherRepository = publisherRepository;
+        _genreRepository = genreRepository;
+        _userRepository = userRepository;
+        _bookRepository = bookRepository;
+        _userBookRepository = userBookRepository;
+
+        DeleteButton.Visibility = _action == "Видалити" ? Visibility.Visible : Visibility.Collapsed;
+        TableDataGrid.IsReadOnly = _action != "Змінити";
+
+        ShowTable();
+    }
+
+    private void ShowTable()
+    {
+        TableDataGrid.ItemsSource = _table switch
         {
-            InitializeComponent();
-            Table = table;
-            Action = action;
-            TableScrollViewer.HorizontalScrollBarVisibility = ScrollBarVisibility.Visible;
-            TableDataGrid.ColumnWidth = 100;
-            TableDataGrid.CellEditEnding += TableDataGrid_CellEditEnding;
-            ShowTable();
+            "Author" => _authorRepository.GetAll(),
+            "Publisher" => _publisherRepository.GetAll(),
+            "Genre" => _genreRepository.GetAll(),
+            "User" => _userRepository.GetAll(),
+            "Book" => _bookRepository.GetAll(),
+            "AddBook" => _userBookRepository.GetAll(),
+            _ => throw new ArgumentException("Невідома таблиця.")
+        };
+    }
+
+    private void TableDataGrid_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (TableDataGrid.SelectedItem == null)
+            return;
+
+        int readOnlyColumnsCount = _table == "AddBook" ? 2 : 1;
+        for (int i = 0; i < readOnlyColumnsCount && i < TableDataGrid.Columns.Count; i++)
+        {
+            TableDataGrid.Columns[i].IsReadOnly = true;
         }
-        private void ShowTable()
+    }
+
+    private void DeleteButton_Click(object sender, RoutedEventArgs e)
+    {
+        var selectedObject = TableDataGrid.SelectedItem;
+        if (selectedObject == null)
         {
-            using (ApplicationContext db = new ApplicationContext())
-            {
-                if(Table == "Author")
-                {
-                    TableDataGrid.ItemsSource = db.Author.ToList();
-                }
-                else if(Table == "Publisher")
-                {
-                    TableDataGrid.ItemsSource = db.Publisher.ToList();
-                }
-                else if (Table == "Genre")
-                {
-                    TableDataGrid.ItemsSource = db.Genre.ToList();
-                }
-                else if (Table == "User")
-                {
-                    TableDataGrid.ItemsSource = db.User.ToList();
-                }
-                else if (Table == "Book")
-                {
-                    TableDataGrid.ItemsSource = db.Book.ToList();
-                }
-                else
-                {
-                    TableDataGrid.ItemsSource = db.AddBook.ToList();
-                }
-            }
+            MessageBox.Show("Виберіть запис для видалення!");
+            return;
         }
-        private void TableDataGrid_SelectionChanged(object sender, SelectionChangedEventArgs e)
+
+        var result = MessageBox.Show("Ви дійсно хочете видалити цей запис?", "Підтвердження видалення",
+            MessageBoxButton.YesNo, MessageBoxImage.Question);
+
+        if (result != MessageBoxResult.Yes)
+            return;
+
+        DeleteSelected(selectedObject);
+        ShowTable();
+    }
+
+    private void TableDataGrid_CellEditEnding(object sender, DataGridCellEditEndingEventArgs e)
+    {
+        if (_action != "Змінити" || e.EditAction != DataGridEditAction.Commit)
+            return;
+
+        if (e.Column is not DataGridBoundColumn column || column.Binding is not Binding binding)
+            return;
+
+        string propertyName = binding.Path?.Path;
+        if (string.IsNullOrWhiteSpace(propertyName) || propertyName.Contains('.'))
+            return;
+
+        var selectedObject = e.Row.Item;
+        Dispatcher.BeginInvoke(DispatcherPriority.Background, new Action(() =>
         {
-            if (Table == "AddBook")
+            try
             {
-                TableDataGrid.Columns[0].IsReadOnly = true;
-                TableDataGrid.Columns[1].IsReadOnly = true;
+                UpdateSelected(selectedObject, propertyName);
+                ShowTable();
             }
-            else
+            catch (Exception ex)
             {
-                TableDataGrid.Columns[0].IsReadOnly = true;
+                MessageBox.Show($"Не вдалося зберегти зміни: {ex.Message}", "Помилка",
+                    MessageBoxButton.OK, MessageBoxImage.Error);
+
+                ShowTable();
             }
-            if (Action == "Видалити")
-            {
-                using (ApplicationContext db = new ApplicationContext())
-                {
-                    var selectedObject = TableDataGrid.SelectedItem;
-                    string zeroColumnName = TableDataGrid.Columns[0].Header.ToString();
-                    var zeroColumnValue = selectedObject.GetType().GetProperty(zeroColumnName).GetValue(selectedObject, null);
-                    if (Table == "AddBook")
-                    {
-                        string firstColumnName = TableDataGrid.Columns[1].Header.ToString();
-                        var firstColumnValue = selectedObject.GetType().GetProperty(firstColumnName).GetValue(selectedObject, null);
-                        db.Database.ExecuteSqlRaw($"DELETE FROM [{Table}] WHERE {zeroColumnName} = {zeroColumnValue} AND {firstColumnName} = {firstColumnValue}");
-                    }
-                    else
-                    {
-                        db.Database.ExecuteSqlRaw($"DELETE FROM [{Table}] WHERE {zeroColumnName} = {zeroColumnValue}");
-                    }
-                }
-                TableDataGrid.Items.Refresh();
-            }   
+        }));
+    }
+
+    private void DeleteSelected(object entity)
+    {
+        switch (_table)
+        {
+            case "Author":
+                _authorRepository.Delete((Author)entity);
+                break;
+
+            case "Publisher":
+                _publisherRepository.Delete((Publisher)entity);
+                break;
+
+            case "Genre":
+                _genreRepository.Delete((Genre)entity);
+                break;
+
+            case "User":
+                _userRepository.Delete((User)entity);
+                break;
+
+            case "Book":
+                _bookRepository.Delete((Book)entity);
+                break;
+
+            case "AddBook":
+                _userBookRepository.Delete((AddBook)entity);
+                break;
+
+            default:
+                throw new ArgumentException("Невідома таблиця.");
         }
-        private void TableDataGrid_CellEditEnding(object sender, DataGridCellEditEndingEventArgs e)
+    }
+
+    private void UpdateSelected(object entity, string propertyName)
+    {
+        switch (_table)
         {
-            if(Action == "Змінити")
-            {
-                using (ApplicationContext db = new ApplicationContext())
-                {
-                    string columnName = e.Column.Header.ToString();
-                    string editedValue = (e.EditingElement as TextBox).Text;
-                    var selectedObject = TableDataGrid.SelectedItem;
-                    string zeroColumnName = TableDataGrid.Columns[0].Header.ToString();
-                    var zeroColumnValue = selectedObject.GetType().GetProperty(zeroColumnName).GetValue(selectedObject, null);
-                    if(Table == "AddBook")
-                    {
-                        string firstColumnName = TableDataGrid.Columns[1].Header.ToString();
-                        var firstColumnValue = selectedObject.GetType().GetProperty(firstColumnName).GetValue(selectedObject, null);
-                        db.Database.ExecuteSqlRaw($"UPDATE [{Table}] SET {columnName} = '{editedValue}' WHERE {zeroColumnName} = {zeroColumnValue} AND {firstColumnName} = {firstColumnValue}");
-                    }
-                    else
-                    {
-                        db.Database.ExecuteSqlRaw($"UPDATE [{Table}] SET {columnName} = '{editedValue}' WHERE {zeroColumnName} = {zeroColumnValue}");
-                    }
-                }
-            }
+            case "Author":
+                _authorRepository.Update((Author)entity, propertyName);
+                break;
+
+            case "Publisher":
+                _publisherRepository.Update((Publisher)entity, propertyName);
+                break;
+
+            case "Genre":
+                _genreRepository.Update((Genre)entity, propertyName);
+                break;
+
+            case "User":
+                _userRepository.Update((User)entity, propertyName);
+                break;
+
+            case "Book":
+                _bookRepository.Update((Book)entity, propertyName);
+                break;
+
+            case "AddBook":
+                _userBookRepository.Update((AddBook)entity, propertyName);
+                break;
+
+            default:
+                throw new ArgumentException("Невідома таблиця.");
         }
     }
 }

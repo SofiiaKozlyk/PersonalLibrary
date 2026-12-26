@@ -1,63 +1,61 @@
-﻿using ClassLibrary;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using ClassLibrary.Entities;
+using Library.Services;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
 
-namespace Library
+namespace Library;
+
+public partial class BookSearchWindow : Window
 {
-    public partial class BookSearchWindow : Window
+    private readonly User _user;
+    private readonly IWindowNavigationService _navigationService;
+    private readonly IPageNavigationService _pageNavigationService;
+
+    public BookSearchWindow(User user, IWindowNavigationService navigationService, IPageNavigationService pageNavigationService)
     {
-        private User User;
-        public BookSearchWindow(User user)
+        InitializeComponent();
+        _user = user;
+        _navigationService = navigationService;
+        _pageNavigationService = pageNavigationService;
+
+        if (_user.Status.Trim() != "Admin")
         {
-            InitializeComponent();
-            User = user;
-            if (User.Status.Trim() != "Admin")
-            {
-                ComboBoxItem windowSelectedItem = (ComboBoxItem)WindowComboBox.Items[3];
-                windowSelectedItem.IsEnabled = false;
-            }
+            ComboBoxItem windowSelectedItem = (ComboBoxItem)WindowComboBox.Items[3];
+            windowSelectedItem.IsEnabled = false;
         }
-        private void SearchButton_Click(object sender, RoutedEventArgs e)
+    }
+
+    private void SearchButton_Click(object sender, RoutedEventArgs e)
+    {
+        _pageNavigationService.NavigateTo<BookCatalogPage>(BookCatalogFrame,
+            new BookCatalogPageParameters
+            {
+                SortItem = SearchText.Text,
+                Language = "Усі",
+                Window = this,
+                User = _user
+            });
+    }
+
+    private void WindowComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        switch (WindowComboBox.SelectedIndex)
         {
-            BookCatalogFrame.Content = new BookCatalogPage(SearchText.Text, "Усі", "Усі", "Усі", "Усі", "Усі", this, User);
-        }
-        private void WindowComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
-        {
-            if (WindowComboBox.SelectedIndex == 0)
-            {
-                UserWindow userWindow = new UserWindow(User);
-                this.Visibility = Visibility.Hidden;
-                userWindow.Show();
-            }
-            else if (WindowComboBox.SelectedIndex == 1)
-            {
-                BookCatalogWindow bookCatalogWindow = new BookCatalogWindow(User);
-                this.Visibility = Visibility.Hidden;
-                bookCatalogWindow.Show();
-            }
-            else if (WindowComboBox.SelectedIndex == 3)
-            {
-                ShowWindow showWindow = new ShowWindow(User);
-                this.Visibility = Visibility.Hidden;
-                showWindow.Show();
-            }
-            else if (WindowComboBox.SelectedIndex == 4)
-            {
-                MainWindow mainWindow = new MainWindow();
-                this.Visibility = Visibility.Hidden;
-                mainWindow.Show();
-            }
+            case 0:
+                _navigationService.NavigateTo<UserWindow>(this, _user);
+                break;
+
+            case 1:
+                _navigationService.NavigateTo<BookCatalogWindow>(this, _user);
+                break;
+
+            case 3:
+                _navigationService.NavigateTo<ShowWindow>(this, _user);
+                break;
+
+            case 4:
+                _navigationService.NavigateTo<MainWindow>(this);
+                break;
         }
     }
 }
