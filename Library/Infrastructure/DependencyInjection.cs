@@ -15,6 +15,7 @@ public static class DependencyInjection
         services.AddTransient<IUserRepository, UserRepository>();
         services.AddTransient<IBookRepository, BookRepository>();
         services.AddTransient<IUserBookRepository, UserBookRepository>();
+        services.AddTransient<IStatisticsRepository, StatisticsRepository>();
 
         services.AddSingleton<IWindowNavigationService, WindowNavigationService>();
         services.AddSingleton<IPageNavigationService, PageNavigationService>();
