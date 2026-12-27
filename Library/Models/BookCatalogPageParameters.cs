@@ -1,7 +1,7 @@
 ﻿using ClassLibrary.Entities;
 using System.Windows;
 
-namespace Library;
+namespace Library.Models;
 
 public class BookCatalogPageParameters
 {

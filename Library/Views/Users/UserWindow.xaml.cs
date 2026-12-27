@@ -1,4 +1,5 @@
 ﻿using ClassLibrary.Entities;
+using Library.Models;
 using Library.Models.Enums;
 using Library.Services;
 using Library.ViewModels.Users;
