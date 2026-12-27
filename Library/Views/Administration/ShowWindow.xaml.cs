@@ -1,5 +1,7 @@
 ﻿using ClassLibrary.Entities;
+using Library.Models.Enums;
 using Library.Services;
+using Library.ViewModels.Administration;
 using Library.Views.Authentication;
 using Library.Views.Authors;
 using Library.Views.Books;
@@ -16,39 +18,41 @@ public partial class ShowWindow : Window
     private readonly User _user;
     private readonly IWindowNavigationService _navigationService;
     private readonly IPageNavigationService _pageNavigationService;
+    private ShowWindowViewModel ViewModel => (ShowWindowViewModel)DataContext;
 
-    public ShowWindow(User user, IWindowNavigationService navigationService, IPageNavigationService pageNavigationService)
+    public ShowWindow(User user, IWindowNavigationService navigationService, IPageNavigationService pageNavigationService,
+        ShowWindowViewModel viewModel)
     {
         InitializeComponent();
 
         _user = user;
         _navigationService = navigationService;
         _pageNavigationService = pageNavigationService;
+        DataContext = viewModel;
 
-        if (TablesComboBox.SelectedItem is ComboBoxItem tableItem &&
-            ActionsComboBox.SelectedItem is ComboBoxItem actionItem)
-        {
-            _pageNavigationService.NavigateTo<ShowPage>(DataGridFrame, TableName(tableItem.Content.ToString()), actionItem.Content.ToString());
-        }
+        _pageNavigationService.NavigateTo<ShowPage>(DataGridFrame, AdminTable.Author, AdminAction.View);
     }
 
     private void WindowComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
-        switch (WindowComboBox.SelectedIndex)
+        if (ViewModel.SelectedWindow == null)
+            return;
+
+        switch (ViewModel.SelectedWindow.Value)
         {
-            case 0:
+            case NavigationTarget.UserWindow:
                 _navigationService.NavigateTo<UserWindow>(this, _user);
                 break;
 
-            case 1:
+            case NavigationTarget.BookCatalogWindow:
                 _navigationService.NavigateTo<BookCatalogWindow>(this, _user);
                 break;
 
-            case 2:
+            case NavigationTarget.BookSearchWindow:
                 _navigationService.NavigateTo<BookSearchWindow>(this, _user);
                 break;
 
-            case 4:
+            case NavigationTarget.MainWindow:
                 _navigationService.NavigateTo<MainWindow>(this);
                 break;
         }
@@ -56,32 +60,32 @@ public partial class ShowWindow : Window
 
     private void ApplyButton_Click(object sender, RoutedEventArgs e)
     {
-        if (TablesComboBox.SelectedItem is not ComboBoxItem tableItem ||
-            ActionsComboBox.SelectedItem is not ComboBoxItem actionItem)
+        var table = ViewModel.SelectedTable?.Value;
+        var action = ViewModel.SelectedAction?.Value;
+
+        if (ViewModel.SelectedTable == null || ViewModel.SelectedAction == null)
         {
             MessageBox.Show("Виберіть таблицю та дію!");
             return;
         }
 
-        string table = TableName(tableItem.Content.ToString());
-        string action = actionItem.Content.ToString();
-        if (action == "Додати")
+        if (action == AdminAction.Add)
         {
             switch (table)
             {
-                case "Author":
+                case AdminTable.Author:
                     _pageNavigationService.NavigateTo<AddAuthorPage>(DataGridFrame);
                     break;
 
-                case "Publisher":
+                case AdminTable.Publisher:
                     _pageNavigationService.NavigateTo<AddPublisherPage>(DataGridFrame);
                     break;
 
-                case "Genre":
+                case AdminTable.Genre:
                     _pageNavigationService.NavigateTo<AddGenrePage>(DataGridFrame);
                     break;
 
-                case "Book":
+                case AdminTable.Book:
                     _pageNavigationService.NavigateTo<AddBookPage>(DataGridFrame);
                     break;
 
@@ -94,25 +98,12 @@ public partial class ShowWindow : Window
             return;
         }
 
-        if (action == "Статистика")
+        if (action == AdminAction.Statistics)
         {
             _pageNavigationService.NavigateTo<ShowStatisticsPage>(DataGridFrame);
             return;
         }
 
-        _pageNavigationService.NavigateTo<ShowPage>(DataGridFrame, table, action);
-    }
-
-    private string TableName(string name)
-    {
-        return name switch
-        {
-            "Автори" => "Author",
-            "Видавництва" => "Publisher",
-            "Жанри" => "Genre",
-            "Користувачі" => "User",
-            "Книги" => "Book",
-            _ => "AddBook"
-        };
+        _pageNavigationService.NavigateTo<ShowPage>(DataGridFrame, table.Value, action.Value);
     }
 }

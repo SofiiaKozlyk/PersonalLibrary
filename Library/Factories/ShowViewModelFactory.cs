@@ -1,4 +1,5 @@
-﻿using Library.ViewModels.Administration;
+﻿using Library.Models.Enums;
+using Library.ViewModels.Administration;
 using Microsoft.Extensions.DependencyInjection;
 using System;
 
@@ -13,7 +14,7 @@ public class ShowViewModelFactory
         _serviceProvider = serviceProvider;
     }
 
-    public ShowViewModel Create(string table, string action)
+    public ShowViewModel Create(AdminTable table, AdminAction action)
     {
         return ActivatorUtilities.CreateInstance<ShowViewModel>(_serviceProvider, table, action);
     }

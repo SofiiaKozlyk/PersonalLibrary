@@ -26,34 +26,23 @@
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
 
-            <ComboBox x:Name="TablesComboBox"
-                      Grid.Column="0"
-                      SelectedIndex="0"
+            <ComboBox Grid.Column="0"
+                      ItemsSource="{Binding Tables}"
+                      DisplayMemberPath="Name"
+                      SelectedItem="{Binding SelectedTable}"
                       FontFamily="Segoe UI"
                       FontSize="15"
                       Margin="0,0,10,0"
-                      VerticalAlignment="Center">
-                <ComboBoxItem Content="Автори"/>
-                <ComboBoxItem Content="Видавництва"/>
-                <ComboBoxItem Content="Жанри"/>
-                <ComboBoxItem Content="Користувачі"/>
-                <ComboBoxItem Content="Книги"/>
-                <ComboBoxItem Content="Додані книги"/>
-            </ComboBox>
+                      VerticalAlignment="Center"/>
 
-            <ComboBox x:Name="ActionsComboBox"
-                      Grid.Column="1"
-                      SelectedIndex="0"
+            <ComboBox Grid.Column="1"
+                      ItemsSource="{Binding Actions}"
+                      DisplayMemberPath="Name"
+                      SelectedItem="{Binding SelectedAction}"
                       FontFamily="Segoe UI"
                       FontSize="15"
                       Margin="0,0,10,0"
-                      VerticalAlignment="Center">
-                <ComboBoxItem Content="Переглянути"/>
-                <ComboBoxItem Content="Змінити"/>
-                <ComboBoxItem Content="Видалити"/>
-                <ComboBoxItem Content="Додати"/>
-                <ComboBoxItem Content="Статистика"/>
-            </ComboBox>
+                      VerticalAlignment="Center"/>
 
             <Button x:Name="ApplyButton"
                     Grid.Column="2"
@@ -74,21 +63,16 @@
                 <RowDefinition Height="*"/>
             </Grid.RowDefinitions>
 
-            <ComboBox x:Name="WindowComboBox"
-                      Grid.Row="0"
-                      SelectedIndex="3"
+            <ComboBox Grid.Row="0"
+                      ItemsSource="{Binding Windows}"
+                      DisplayMemberPath="Name"
+                      SelectedItem="{Binding SelectedWindow}"
                       FontFamily="Segoe UI"
                       FontSize="15"
                       Margin="20,0,20,10"
                       HorizontalAlignment="Right"
                       Width="220"
-                      SelectionChanged="WindowComboBox_SelectionChanged">
-                <ComboBoxItem Content="Моя сторінка"/>
-                <ComboBoxItem Content="Каталог книг"/>
-                <ComboBoxItem Content="Пошук"/>
-                <ComboBoxItem Content="Сторінка адміністратора"/>
-                <ComboBoxItem Content="Вийти"/>
-            </ComboBox>
+                      SelectionChanged="WindowComboBox_SelectionChanged"/>
 
             <Frame x:Name="DataGridFrame"
                    Grid.Row="1"

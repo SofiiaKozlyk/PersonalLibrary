@@ -1,5 +1,6 @@
 ﻿using Library.Factories;
 using Library.Models;
+using Library.Models.Enums;
 using Library.ViewModels.Administration;
 using System;
 using System.Windows.Controls;
@@ -10,9 +11,9 @@ namespace Library.Views.Administration;
 
 public partial class ShowPage : Page
 {
-    private readonly string _table;
+    private readonly AdminTable _table;
 
-    public ShowPage(string table, string action, ShowViewModelFactory viewModelFactory)
+    public ShowPage(AdminTable table, AdminAction action, ShowViewModelFactory viewModelFactory)
     {
         InitializeComponent();
         _table = table;
@@ -24,7 +25,7 @@ public partial class ShowPage : Page
         if (TableDataGrid.SelectedItem == null)
             return;
 
-        int readOnlyColumnsCount = _table == "AddBook" ? 2 : 1;
+        int readOnlyColumnsCount = _table == AdminTable.AddBook ? 2 : 1;
         for (int i = 0; i < readOnlyColumnsCount && i < TableDataGrid.Columns.Count; i++)
         {
             TableDataGrid.Columns[i].IsReadOnly = true;
