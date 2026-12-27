@@ -8,22 +8,46 @@
       d:DesignHeight="450" d:DesignWidth="700"
       Title="ShowStatisticsPage" Background="White">
 
-    <Grid>
-        <Label Name="TopUserLabel" Content="Користувачі, які прочитали найбільшу кількість книг:" FontFamily="Segoe UI" FontSize="20" Margin="130, 30, 0, 0" VerticalAlignment="Top" 
-               HorizontalAlignment="Left"/>
-        <Label Name="TopUser1Label" Content="1. " FontFamily="Segoe UI" FontSize="20" Margin="130, 60, 0, 0" VerticalAlignment="Top" 
-               HorizontalAlignment="Left"/>
-        <Label Name="TopUser2Label" Content="2. " FontFamily="Segoe UI" FontSize="20" Margin="130, 90, 0, 0" VerticalAlignment="Top" 
-               HorizontalAlignment="Left"/>
-        <Label Name="TopUser3Label" Content="3. " FontFamily="Segoe UI" FontSize="20" Margin="130, 120, 0, 0" VerticalAlignment="Top" 
-               HorizontalAlignment="Left"/>
-        <Label Name="TopBookLabel" Content="Книги, які найчастіше додають у власну бібліотеку:" FontFamily="Segoe UI" FontSize="20" Margin="130, 170, 0, 0" VerticalAlignment="Top" 
-               HorizontalAlignment="Left"/>
-        <Label Name="TopBook1Label" Content="1. " FontFamily="Segoe UI" FontSize="20" Margin="130, 200, 0, 0" VerticalAlignment="Top" 
-               HorizontalAlignment="Left"/>
-        <Label Name="TopBook2Label" Content="2. " FontFamily="Segoe UI" FontSize="20" Margin="130, 230, 0, 0" VerticalAlignment="Top" 
-               HorizontalAlignment="Left"/>
-        <Label Name="TopBook3Label" Content="3. " FontFamily="Segoe UI" FontSize="20" Margin="130, 260, 0, 0" VerticalAlignment="Top" 
-               HorizontalAlignment="Left"/>
+    <Grid Margin="40">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,30">
+            <TextBlock Text="Користувачі, які прочитали найбільшу кількість книг:"
+                       FontFamily="Segoe UI"
+                       FontSize="20"
+                       Margin="0,0,0,10"/>
+
+            <ItemsControl ItemsSource="{Binding TopUsers}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding}"
+                                   FontFamily="Segoe UI"
+                                   FontSize="20"
+                                   Margin="0,5"/>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+
+        <StackPanel Grid.Row="1">
+            <TextBlock Text="Книги, які найчастіше додають у власну бібліотеку:"
+                       FontFamily="Segoe UI"
+                       FontSize="20"
+                       Margin="0,0,0,10"/>
+
+            <ItemsControl ItemsSource="{Binding TopBooks}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding}"
+                                   FontFamily="Segoe UI"
+                                   FontSize="20"
+                                   Margin="0,5"/>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
     </Grid>
 </Page>

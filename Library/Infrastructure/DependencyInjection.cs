@@ -56,6 +56,7 @@ public static class DependencyInjection
         services.AddTransient<AddPublisherViewModel>();
         services.AddTransient<AddBookViewModel>();
         services.AddTransient<ShowWindowViewModel>();
+        services.AddTransient<ShowStatisticsViewModel>();
 
         services.AddTransient<ShowViewModelFactory>();
 
