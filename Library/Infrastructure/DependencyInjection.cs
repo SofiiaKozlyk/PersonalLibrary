@@ -63,6 +63,7 @@ public static class DependencyInjection
         services.AddTransient<LoginViewModel>();
         services.AddTransient<UserWindowViewModel>();
         services.AddTransient<BookCatalogWindowViewModel>();
+        services.AddTransient<BookSearchWindowViewModel>();
 
         services.AddTransient<ShowViewModelFactory>();
 

@@ -1,5 +1,7 @@
 ﻿using ClassLibrary.Entities;
+using Library.Models.Enums;
 using Library.Services;
+using Library.ViewModels.Books;
 using Library.Views.Administration;
 using Library.Views.Authentication;
 using Library.Views.Users;
@@ -13,27 +15,33 @@ public partial class BookSearchWindow : Window
     private readonly User _user;
     private readonly IWindowNavigationService _navigationService;
     private readonly IPageNavigationService _pageNavigationService;
+    private readonly BookSearchWindowViewModel _viewModel;
 
-    public BookSearchWindow(User user, IWindowNavigationService navigationService, IPageNavigationService pageNavigationService)
+    public BookSearchWindow(User user, BookSearchWindowViewModel viewModel, IWindowNavigationService navigationService,
+        IPageNavigationService pageNavigationService)
     {
         InitializeComponent();
         _user = user;
+        _viewModel = viewModel;
         _navigationService = navigationService;
         _pageNavigationService = pageNavigationService;
 
-        if (_user.Status.Trim() != "Admin")
-        {
-            ComboBoxItem windowSelectedItem = (ComboBoxItem)WindowComboBox.Items[3];
-            windowSelectedItem.IsEnabled = false;
-        }
+        _viewModel.LoadUser(_user);
+        _viewModel.SearchRequested += OnSearchRequested;
+        DataContext = _viewModel;
     }
 
-    private void SearchButton_Click(object sender, RoutedEventArgs e)
+    internal void RefreshSearchResults()
+    {
+        OnSearchRequested(_viewModel.SearchText);
+    }
+
+    private void OnSearchRequested(string searchText)
     {
         _pageNavigationService.NavigateTo<BookCatalogPage>(BookCatalogFrame,
             new BookCatalogPageParameters
             {
-                SortItem = SearchText.Text,
+                SortItem = searchText,
                 Language = "Усі",
                 Window = this,
                 User = _user
@@ -42,21 +50,28 @@ public partial class BookSearchWindow : Window
 
     private void WindowComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
-        switch (WindowComboBox.SelectedIndex)
+        if (!IsLoaded || _viewModel.Navigation.SelectedWindow == null)
+            return;
+
+        switch (_viewModel.Navigation.SelectedWindow.Value)
         {
-            case 0:
+            case NavigationTarget.UserWindow:
                 _navigationService.NavigateTo<UserWindow>(this, _user);
                 break;
 
-            case 1:
+            case NavigationTarget.BookCatalogWindow:
                 _navigationService.NavigateTo<BookCatalogWindow>(this, _user);
                 break;
 
-            case 3:
-                _navigationService.NavigateTo<ShowWindow>(this, _user);
+            case NavigationTarget.BookSearchWindow:
                 break;
 
-            case 4:
+            case NavigationTarget.AdminWindow:
+                if (_viewModel.CanOpenAdmin)
+                    _navigationService.NavigateTo<ShowWindow>(this, _user);
+                break;
+
+            case NavigationTarget.MainWindow:
                 _navigationService.NavigateTo<MainWindow>(this);
                 break;
         }

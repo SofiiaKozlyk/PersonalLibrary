@@ -102,16 +102,7 @@ public partial class BookInfoWindow : Window
 
     private void ReturnToSearchWindow(BookSearchWindow searchWindow)
     {
-        var searchText = searchWindow.SearchText.Text;
-        _pageNavigationService.NavigateTo<BookCatalogPage>(searchWindow.BookCatalogFrame,
-            new BookCatalogPageParameters
-            {
-                SortItem = searchText,
-                Language = "Усі",
-                Window = searchWindow,
-                User = _user
-            });
-
+        searchWindow.RefreshSearchResults();
         searchWindow.Show();
         Close();
     }
