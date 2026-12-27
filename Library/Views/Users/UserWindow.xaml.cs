@@ -1,5 +1,7 @@
 ﻿using ClassLibrary.Entities;
+using Library.Models.Enums;
 using Library.Services;
+using Library.ViewModels.Users;
 using Library.Views.Administration;
 using Library.Views.Authentication;
 using Library.Views.Books;
@@ -14,51 +16,51 @@ public partial class UserWindow : Window
     private readonly IWindowNavigationService _navigationService;
     private readonly IPageNavigationService _pageNavigationService;
 
-    public UserWindow(User user, IWindowNavigationService navigationService, IPageNavigationService pageNavigationService)
+    public UserWindow(User user, UserWindowViewModel viewModel, IWindowNavigationService navigationService, IPageNavigationService pageNavigationService)
     {
         InitializeComponent();
         _user = user;
         _navigationService = navigationService;
         _pageNavigationService = pageNavigationService;
 
-        BookStatusComboBox.SelectionChanged += BookStatusComboBox_SelectionChanged;
-        if (_user != null)
-        {
-            LoadUserInfo();
-            _pageNavigationService.NavigateTo<BookCatalogPage>(BookCatalogFrame, 
-                new BookCatalogPageParameters
-                {
-                    SortItem = "Усі",
-                    Language = "Усі",
-                    Window = this,
-                    User = _user
-                });
+        viewModel.LoadUser(_user);
+        DataContext = viewModel;
 
-            if (_user.Status.Trim() != "Admin")
+        BookStatusComboBox.SelectionChanged += BookStatusComboBox_SelectionChanged;
+        _pageNavigationService.NavigateTo<BookCatalogPage>(BookCatalogFrame,
+            new BookCatalogPageParameters
             {
-                ComboBoxItem windowSelectedItem = (ComboBoxItem)WindowComboBox.Items[3];
-                windowSelectedItem.IsEnabled = false;
-            }
-        }
+                SortItem = "Усі",
+                Language = "Усі",
+                Window = this,
+                User = _user
+            });
     }
 
     private void WindowComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
-        switch (WindowComboBox.SelectedIndex)
+        if (!IsLoaded || DataContext is not UserWindowViewModel viewModel || viewModel.SelectedWindow == null)
+            return;
+
+        switch (viewModel.SelectedWindow.Value)
         {
-            case 1:
+            case NavigationTarget.UserWindow:
+                break;
+
+            case NavigationTarget.BookCatalogWindow:
                 _navigationService.NavigateTo<BookCatalogWindow>(this, _user);
                 break;
 
-            case 2:
+            case NavigationTarget.BookSearchWindow:
                 _navigationService.NavigateTo<BookSearchWindow>(this, _user);
                 break;
 
-            case 3:
-                _navigationService.NavigateTo<ShowWindow>(this, _user);
+            case NavigationTarget.AdminWindow:
+                if (_user.Status.Trim() == "Admin")
+                    _navigationService.NavigateTo<ShowWindow>(this, _user);
                 break;
 
-            case 4:
+            case NavigationTarget.MainWindow:
                 _navigationService.NavigateTo<MainWindow>(this);
                 break;
         }
@@ -77,14 +79,5 @@ public partial class UserWindow : Window
                 Window = this,
                 User = _user
             });
-    }
-
-    private void LoadUserInfo()
-    {
-        UserLoginLabel.Content = $"{_user.Login}";
-        UserFirstNameLabel.Content = $"{_user.FirstName}";
-        UserLastNameLabel.Content = $"{_user.LastName}";
-        UserBirthdayLabel.Content = $"{_user.Birthday}";
-        UserRegistrationDateLabel.Content = $"{_user.RegistrationDate}";
     }
 }

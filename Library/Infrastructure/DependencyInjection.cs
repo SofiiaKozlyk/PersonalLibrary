@@ -9,6 +9,7 @@ using Library.ViewModels.Authors;
 using Library.ViewModels.Books;
 using Library.ViewModels.Genres;
 using Library.ViewModels.Publishers;
+using Library.ViewModels.Users;
 using Library.Views.Administration;
 using Library.Views.Authentication;
 using Library.Views.Authors;
@@ -60,6 +61,7 @@ public static class DependencyInjection
         services.AddTransient<ShowStatisticsViewModel>();
         services.AddTransient<RegistrationViewModel>();
         services.AddTransient<LoginViewModel>();
+        services.AddTransient<UserWindowViewModel>();
 
         services.AddTransient<ShowViewModelFactory>();
 
