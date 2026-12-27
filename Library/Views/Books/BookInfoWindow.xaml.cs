@@ -1,12 +1,9 @@
 ﻿using ClassLibrary.Entities;
-using ClassLibrary.Interfaces;
 using Library.Services;
+using Library.ViewModels.Books;
 using Library.Views.Users;
-using System;
-using System.IO;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Media.Imaging;
 
 namespace Library.Views.Books;
 
@@ -14,27 +11,19 @@ public partial class BookInfoWindow : Window
 {
     private readonly Window _parentWindow;
     private readonly User _user;
-    private readonly Book _book;
-    private readonly IAuthorRepository _authorRepository;
-    private readonly IGenreRepository _genreRepository;
-    private readonly IPublisherRepository _publisherRepository;
-    private readonly IUserBookRepository _userBookRepository;
+    private readonly BookInfoViewModel _viewModel;
     private readonly IPageNavigationService _pageNavigationService;
 
-    public BookInfoWindow(Book book, Window window, User user, IAuthorRepository authorRepository, IGenreRepository genreRepository, 
-        IPublisherRepository publisherRepository, IUserBookRepository userBookRepository, IPageNavigationService pageNavigationService)
+    public BookInfoWindow(Book book, Window window, User user, BookInfoViewModel viewModel, IPageNavigationService pageNavigationService)
     {
         InitializeComponent();
         _parentWindow = window;
         _user = user;
-        _book = book;
-        _authorRepository = authorRepository;
-        _genreRepository = genreRepository;
-        _publisherRepository = publisherRepository;
-        _userBookRepository = userBookRepository;
         _pageNavigationService = pageNavigationService;
 
-        LoadBookInfo();
+        _viewModel = viewModel;
+        _viewModel.LoadBookInfo(book, user);
+        DataContext = _viewModel;
     }
 
     private void ReturnButton_Click(object sender, RoutedEventArgs e)
@@ -45,33 +34,6 @@ public partial class BookInfoWindow : Window
             ReturnToCatalogWindow(catalogWindow);
         else if (_parentWindow is BookSearchWindow searchWindow)
             ReturnToSearchWindow(searchWindow);
-    }
-
-    private void AddButton_Click(object sender, RoutedEventArgs e)
-    {
-        if (BookStatusComboBox.SelectedItem is not ComboBoxItem selectedItem)
-            return;
-
-        var status = selectedItem.Content.ToString();
-        if (status == null)
-            return;
-
-        _userBookRepository.Add(_user.id_user, _book.id_book, status);
-        AddButton.IsEnabled = false;
-    }
-
-    private void BookStatusComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
-    {
-        if (_user == null || _book == null)
-            return;
-
-        if (BookStatusComboBox.SelectedItem is not ComboBoxItem selectedItem)
-            return;
-
-        if (!_userBookRepository.IsBookAdded(_user.id_user, _book.id_book))
-            return;
-
-        _userBookRepository.UpdateStatus(_user.id_user, _book.id_book, selectedItem.Content.ToString());
     }
 
     private void ReturnToUserWindow(UserWindow userWindow)
@@ -105,36 +67,5 @@ public partial class BookInfoWindow : Window
         searchWindow.RefreshSearchResults();
         searchWindow.Show();
         Close();
-    }
-
-    private void LoadBookInfo()
-    {
-        LoadBookImage();
-
-        BookName.Text = _book.Name;
-        BookDescription.Text = _book.Description;
-        BookPublicationYear.Text = _book.PublicationYear.ToString();
-        BookLanguage.Text = _book.Language;
-
-        LoadBookDetails();
-        AddButton.IsEnabled = !_userBookRepository.IsBookAdded(_user.id_user, _book.id_book);
-    }
-
-    private void LoadBookImage()
-    {
-        string baseDirectory = AppContext.BaseDirectory;
-        string fullPath = Path.GetFullPath(Path.Combine(baseDirectory, "..", "..", "..", "..", _book.Image));
-        BookImage.Source = new BitmapImage(new Uri(fullPath));
-    }
-
-    private void LoadBookDetails()
-    {
-        var author = _authorRepository.GetById(_book.id_author);
-        var genre = _genreRepository.GetById(_book.id_genre);
-        var publisher = _publisherRepository.GetById(_book.id_publisher);
-
-        BookAuthor.Text = author == null ? "Невідомий автор" : $"{author.FirstName.Trim()} {author.LastName.Trim()}";
-        BookGenre.Text = genre?.Name ?? "Невідомий жанр";
-        BookPublisher.Text = publisher?.Name ?? "Невідоме видавництво";
     }
 }
