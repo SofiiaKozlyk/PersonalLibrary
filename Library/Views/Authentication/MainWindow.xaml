@@ -7,44 +7,152 @@
         mc:Ignorable="d"
         Title="Реєстрація" Height="550" Width="700"
         WindowStartupLocation="CenterScreen">
+    
     <Grid x:Name="MainGrid">
-        <TextBox Name="RegistrationText" Text="Вітаємо Вас у застосунку! Будь ласка, зареєструйтеся для його використання!" 
-                 HorizontalAlignment="Center" TextWrapping="Wrap" VerticalAlignment="Top" Width="400" BorderThickness="0" IsReadOnly="True" 
-                 Margin="0, 15, 0, 0" FontFamily="Segoe UI" FontSize="16" TextAlignment="Center"/>
+        <TextBox Name="RegistrationText"
+                 Text="Вітаємо Вас у застосунку! Будь ласка, зареєструйтеся для його використання!"
+                 HorizontalAlignment="Center"
+                 TextWrapping="Wrap"
+                 VerticalAlignment="Top"
+                 Width="400"
+                 BorderThickness="0"
+                 IsReadOnly="True"
+                 Margin="0,15,0,0"
+                 FontFamily="Segoe UI"
+                 FontSize="16"
+                 TextAlignment="Center"/>
 
-        <Label Name="FirstNameLabel" Content="Ім'я:" FontFamily="Segoe UI" FontSize="16" Margin="130, 70, 0, 0" VerticalAlignment="Top" HorizontalAlignment="Left"/>
-        <TextBox Name="FirstNameText" FontFamily="Segoe UI" FontSize="16" Margin="300, 70, 0, 0" Height="30" 
-                 Width="200" VerticalAlignment="Top" HorizontalAlignment="Left"/>
+        <Label Name="FirstNameLabel"
+               Content="Ім'я:"
+               FontFamily="Segoe UI"
+               FontSize="16"
+               Margin="130,70,0,0"
+               VerticalAlignment="Top"
+               HorizontalAlignment="Left"/>
 
-        <Label Name="LastNameLabel" Content="Прізвище:" FontFamily="Segoe UI" FontSize="16" Margin="130,130,0,0" VerticalAlignment="Top" HorizontalAlignment="Left"/>
-        <TextBox Name="LastNameText" FontFamily="Segoe UI" FontSize="16" Margin="300, 130, 0, 0" Height="30" 
-                 Width="200" VerticalAlignment="Top" HorizontalAlignment="Left"/>
+        <TextBox Name="FirstNameText"
+                 Text="{Binding FirstName, UpdateSourceTrigger=PropertyChanged}"
+                 FontFamily="Segoe UI"
+                 FontSize="16"
+                 Margin="300,70,0,0"
+                 Height="30"
+                 Width="200"
+                 VerticalAlignment="Top"
+                 HorizontalAlignment="Left"/>
 
-        <Label Name="LoginLabel" Content="Логін:" FontFamily="Segoe UI" FontSize="16" Margin="130, 190, 0, 0" VerticalAlignment="Top" HorizontalAlignment="Left"/>
-        <TextBox Name="LoginText" FontFamily="Segoe UI" FontSize="16" Margin="300, 190, 0, 0" Height="30" 
-                 Width="200" VerticalAlignment="Top" HorizontalAlignment="Left"/>
+        <Label Name="LastNameLabel"
+               Content="Прізвище:"
+               FontFamily="Segoe UI"
+               FontSize="16"
+               Margin="130,130,0,0"
+               VerticalAlignment="Top"
+               HorizontalAlignment="Left"/>
 
-        <Label Name="PasswordLabel" Content="Пароль:" FontFamily="Segoe UI" FontSize="16" Margin="130, 250, 0, 0" VerticalAlignment="Top" HorizontalAlignment="Left"/>
-        <PasswordBox Name="PasswordBox" FontFamily="Segoe UI" FontSize="16" Margin="300, 250, 0, 0" Height="30" 
-                 Width="200" VerticalAlignment="Top" HorizontalAlignment="Left"/>
+        <TextBox Name="LastNameText"
+                 Text="{Binding LastName, UpdateSourceTrigger=PropertyChanged}"
+                 FontFamily="Segoe UI"
+                 FontSize="16"
+                 Margin="300,130,0,0"
+                 Height="30"
+                 Width="200"
+                 VerticalAlignment="Top"
+                 HorizontalAlignment="Left"/>
 
-        <Label Name="EmailLabel" Content="Електронна адреса:" FontFamily="Segoe UI" FontSize="16" Margin="130, 310, 0, 0" VerticalAlignment="Top" HorizontalAlignment="Left"/>
-        <TextBox Name="EmailText" FontFamily="Segoe UI" FontSize="16" Margin="300, 310, 0, 0" Height="30" 
-                 Width="200" VerticalAlignment="Top" HorizontalAlignment="Left"/>
+        <Label Name="LoginLabel"
+               Content="Логін:"
+               FontFamily="Segoe UI"
+               FontSize="16"
+               Margin="130,190,0,0"
+               VerticalAlignment="Top"
+               HorizontalAlignment="Left"/>
 
-        <Label Name="BirthdayLabel" Content="День народження:" FontFamily="Segoe UI" FontSize="16" Margin="130, 370, 0, 0" VerticalAlignment="Top" HorizontalAlignment="Left"/>
-        <TextBox Name="BirthdayText" FontFamily="Segoe UI" FontSize="16" Margin="300, 370, 0, 0" Height="30" 
-                 Width="200" VerticalAlignment="Top" HorizontalAlignment="Left"/>
+        <TextBox Name="LoginText"
+                 Text="{Binding Login, UpdateSourceTrigger=PropertyChanged}"
+                 FontFamily="Segoe UI"
+                 FontSize="16"
+                 Margin="300,190,0,0"
+                 Height="30"
+                 Width="200"
+                 VerticalAlignment="Top"
+                 HorizontalAlignment="Left"/>
 
-        <Button Name="RegistrationButton" Content="Зареєструватися" FontFamily="Segoe UI" FontSize="16" Margin="250, 420, 0, 0" Height="50" 
-                 Width="200" VerticalAlignment="Top" HorizontalAlignment="Left" Click="RegistrationButton_Click"/>
+        <Label Name="PasswordLabel"
+               Content="Пароль:"
+               FontFamily="Segoe UI"
+               FontSize="16"
+               Margin="130,250,0,0"
+               VerticalAlignment="Top"
+               HorizontalAlignment="Left"/>
 
-        <Button Name="HasAccountButton" Content="У мене вже є акаунт" FontFamily="Segoe UI" FontSize="12" Margin="0,470,0,0" Height="50" 
-                 Width="200" VerticalAlignment="Top" HorizontalAlignment="Center" Background="White" Foreground="Blue" BorderThickness="0" Click="HasAccountButton_Click"/>
+        <PasswordBox Name="PasswordBox"
+                     PasswordChanged="PasswordBox_PasswordChanged"
+                     FontFamily="Segoe UI"
+                     FontSize="16"
+                     Margin="300,250,0,0"
+                     Height="30"
+                     Width="200"
+                     VerticalAlignment="Top"
+                     HorizontalAlignment="Left"/>
 
+        <Label Name="EmailLabel"
+               Content="Електронна адреса:"
+               FontFamily="Segoe UI"
+               FontSize="16"
+               Margin="130,310,0,0"
+               VerticalAlignment="Top"
+               HorizontalAlignment="Left"/>
 
+        <TextBox Name="EmailText"
+                 Text="{Binding Email, UpdateSourceTrigger=PropertyChanged}"
+                 FontFamily="Segoe UI"
+                 FontSize="16"
+                 Margin="300,310,0,0"
+                 Height="30"
+                 Width="200"
+                 VerticalAlignment="Top"
+                 HorizontalAlignment="Left"/>
 
+        <Label Name="BirthdayLabel"
+               Content="День народження:"
+               FontFamily="Segoe UI"
+               FontSize="16"
+               Margin="130,370,0,0"
+               VerticalAlignment="Top"
+               HorizontalAlignment="Left"/>
 
+        <TextBox Name="BirthdayText"
+                 Text="{Binding Birthday, UpdateSourceTrigger=PropertyChanged}"
+                 FontFamily="Segoe UI"
+                 FontSize="16"
+                 Margin="300,370,0,0"
+                 Height="30"
+                 Width="200"
+                 VerticalAlignment="Top"
+                 HorizontalAlignment="Left"/>
 
+        <Button Name="RegistrationButton"
+                Content="Зареєструватися"
+                FontFamily="Segoe UI"
+                FontSize="16"
+                Margin="250,420,0,0"
+                Height="50"
+                Width="200"
+                VerticalAlignment="Top"
+                HorizontalAlignment="Left"
+                Command="{Binding RegisterCommand}"/>
+
+        <Button Name="HasAccountButton"
+                Content="У мене вже є акаунт"
+                FontFamily="Segoe UI"
+                FontSize="12"
+                Margin="0,470,0,0"
+                Height="50"
+                Width="200"
+                VerticalAlignment="Top"
+                HorizontalAlignment="Center"
+                Background="White"
+                Foreground="Blue"
+                BorderThickness="0"
+                Click="HasAccountButton_Click"/>
     </Grid>
 </Window>
