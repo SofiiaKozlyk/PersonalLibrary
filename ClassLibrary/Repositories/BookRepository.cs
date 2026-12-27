@@ -6,15 +6,22 @@ namespace ClassLibrary.Repositories;
 
 public class BookRepository : IBookRepository
 {
+    private readonly IDbContextFactory<ApplicationContext> _contextFactory;
+
+    public BookRepository(IDbContextFactory<ApplicationContext> contextFactory)
+    {
+        _contextFactory = contextFactory;
+    }
+
     public List<object> GetAll()
     {
-        using var db = new ApplicationContext();
+        using var db = _contextFactory.CreateDbContext();
         return db.Book.AsNoTracking().Cast<object>().ToList();
     }
 
     public List<Book> SearchBooks(string search)
     {
-        using var db = new ApplicationContext();
+        using var db = _contextFactory.CreateDbContext();
         return db.Book
             .AsNoTracking()
             .Where(b =>
@@ -28,7 +35,7 @@ public class BookRepository : IBookRepository
 
     public List<Book> GetMyBooks(int userId, string status)
     {
-        using var db = new ApplicationContext();
+        using var db = _contextFactory.CreateDbContext();
         return db.Book
             .AsNoTracking()
             .Where(b => db.AddBook.Any(ab =>
@@ -40,7 +47,7 @@ public class BookRepository : IBookRepository
 
     public List<Book> GetFilteredBooks(int? genreId, int? year, string language, int? authorId, int? publisherId, string sort)
     {
-        using var db = new ApplicationContext();
+        using var db = _contextFactory.CreateDbContext();
         var query = db.Book.AsNoTracking().AsQueryable();
         if (genreId.HasValue)
             query = query.Where(b => b.id_genre == genreId.Value);
@@ -66,31 +73,31 @@ public class BookRepository : IBookRepository
 
     public List<int> GetAvailablePublicationYears()
     {
-        using var db = new ApplicationContext();
+        using var db = _contextFactory.CreateDbContext();
         return db.Book.AsNoTracking().Select(b => b.PublicationYear).Distinct().OrderBy(y => y).ToList();
     }
 
     public List<string> GetAvailableLanguages()
     {
-        using var db = new ApplicationContext();
+        using var db = _contextFactory.CreateDbContext();
         return db.Book.AsNoTracking().Select(b => b.Language).Distinct().OrderBy(l => l).ToList();
     }
 
     public Book? GetById(int id)
     {
-        using var db = new ApplicationContext();
+        using var db = _contextFactory.CreateDbContext();
         return db.Book.AsNoTracking().FirstOrDefault(b => b.id_book == id);
     }
 
     public bool ExistsByName(string name)
     {
-        using var db = new ApplicationContext();
+        using var db = _contextFactory.CreateDbContext();
         return db.Book.Any(b => b.Name == name);
     }
 
     public void Add(Book book)
     {
-        using var db = new ApplicationContext();
+        using var db = _contextFactory.CreateDbContext();
         db.Database.ExecuteSqlInterpolated($@"
         EXEC procAddBook
             @image = {book.Image},
@@ -105,7 +112,7 @@ public class BookRepository : IBookRepository
 
     public void Update(Book book, string propertyName)
     {
-        using var db = new ApplicationContext();
+        using var db = _contextFactory.CreateDbContext();
         var entry = db.Attach(book);
         entry.Property(propertyName).IsModified = true;
         db.SaveChanges();
@@ -113,7 +120,7 @@ public class BookRepository : IBookRepository
 
     public void Delete(Book book)
     {
-        using var db = new ApplicationContext();
+        using var db = _contextFactory.CreateDbContext();
         db.Book.Remove(book);
         db.SaveChanges();
     }

@@ -13,10 +13,9 @@ public class ApplicationContext : DbContext
     public DbSet<AddBook> AddBook { get; set; } = null!;
     public DbSet<Statistics> Statistics { get; set; } = null!;
 
-    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+    public ApplicationContext(DbContextOptions<ApplicationContext> options)
+        : base(options)
     {
-        optionsBuilder.UseSqlServer(@"Server=localhost\SQLEXPRESS;   
-            Database=libraryCW;Trusted_Connection=True;TrustServerCertificate=true;");
     }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
