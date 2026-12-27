@@ -63,6 +63,19 @@ public class BookRepository : IBookRepository
 
         return query.ToList();
     }
+
+    public List<int> GetAvailablePublicationYears()
+    {
+        using var db = new ApplicationContext();
+        return db.Book.AsNoTracking().Select(b => b.PublicationYear).Distinct().OrderBy(y => y).ToList();
+    }
+
+    public List<string> GetAvailableLanguages()
+    {
+        using var db = new ApplicationContext();
+        return db.Book.AsNoTracking().Select(b => b.Language).Distinct().OrderBy(l => l).ToList();
+    }
+
     public Book? GetById(int id)
     {
         using var db = new ApplicationContext();

@@ -4,41 +4,168 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Library.Views.Books"
+        xmlns:enums="clr-namespace:Library.Models.Enums"
         mc:Ignorable="d"
         Title="BookCatalogWindow" Height="550" Width="700"
         WindowStartupLocation="CenterScreen"
         WindowStyle="None">
-    <Grid>
-        <!--<Border Background="White" CornerRadius="20"/>-->
-        <Grid x:Name="BookGrid">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="100" />
-                <RowDefinition Height="450" />
-            </Grid.RowDefinitions>
-            <StackPanel Grid.Row="0" Orientation="Horizontal">
-                <Label Name="SortLabel" Content="Сортування:" FontFamily="Segoe UI" FontSize="14" Margin="10, 15, 0, 0" 
-                       VerticalAlignment="Top" HorizontalAlignment="Left"/>
-                <ComboBox x:Name="SortComboBox" Height="20" Width="100" SelectedIndex="0" VerticalAlignment="Top" Margin="10, 20, 0, 0">
-                    <ComboBoxItem Content="Від А до Я"/>
-                    <ComboBoxItem Content="Від Я до А"/>
-                </ComboBox>
-                <Button Name="FilterButton" Content="Фільтри" FontFamily="Segoe UI" FontSize="16" Margin="50,10,0,0" Height="50" 
-                 Width="100" VerticalAlignment="Top" HorizontalAlignment="Left" Background="White" Foreground="Blue" BorderThickness="0" Click="FilterButton_Click"/>
-                <Button Name="ApplyButton" Content="Застосувати" FontFamily="Segoe UI" FontSize="16" Margin="20,10,0,0" Height="50" 
-                 Width="100" VerticalAlignment="Top" HorizontalAlignment="Left" Background="White" Foreground="Blue" BorderThickness="0" Click="ApplyButton_Click"/>
-                <ComboBox x:Name="WindowComboBox" SelectedIndex="1" FontFamily="Segoe UI" FontSize="16" Margin="70,25,0,0" VerticalAlignment="Top" HorizontalAlignment="Right" Grid.Row="0" SelectionChanged="WindowComboBox_SelectionChanged">
-                    <ComboBoxItem Content="Моя сторінка"/>
-                    <ComboBoxItem Content="Каталог книг"/>
-                    <ComboBoxItem Content="Пошук"/>
-                    <ComboBoxItem Content="Сторінка адміністратора"/>
-                    <ComboBoxItem Content="Вийти"/>
-                </ComboBox>
-            </StackPanel>
-            <Frame x:Name="BookCatalogFrame" Grid.Row="1" Background="AliceBlue" NavigationUIVisibility="Hidden">
-                
-            </Frame>
-        </Grid>
-        
 
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+    </Window.Resources>
+    
+    <Grid x:Name="BookGrid">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="100"/>
+            <RowDefinition Height="450"/>
+        </Grid.RowDefinitions>
+
+        <!-- Top panel -->
+        <StackPanel Grid.Row="0"
+                    Orientation="Horizontal">
+
+            <Label Content="Сортування:"
+                   FontFamily="Segoe UI"
+                   FontSize="14"
+                   Margin="10,15,0,0"
+                   VerticalAlignment="Top"/>
+
+            <ComboBox ItemsSource="{Binding SortOptions}"
+                      DisplayMemberPath="Name"
+                      SelectedItem="{Binding SelectedSort}"
+                      Height="20"
+                      Width="100"
+                      VerticalAlignment="Top"
+                      Margin="10,20,0,0"/>
+
+            <Button Content="Фільтри"
+                    FontFamily="Segoe UI"
+                    FontSize="16"
+                    Margin="50,10,0,0"
+                    Height="50"
+                    Width="100"
+                    VerticalAlignment="Top"
+                    Background="White"
+                    Foreground="Blue"
+                    BorderThickness="0"
+                    Command="{Binding ToggleFiltersCommand}"/>
+
+            <Button Content="Застосувати"
+                    FontFamily="Segoe UI"
+                    FontSize="16"
+                    Margin="20,10,0,0"
+                    Height="50"
+                    Width="100"
+                    VerticalAlignment="Top"
+                    Background="White"
+                    Foreground="Blue"
+                    BorderThickness="0"
+                    Click="ApplyButton_Click"/>
+
+            <ComboBox x:Name="WindowComboBox"
+                      ItemsSource="{Binding Windows}"
+                      DisplayMemberPath="Name"
+                      SelectedItem="{Binding SelectedWindow}"
+                      FontFamily="Segoe UI"
+                      FontSize="16"
+                      Margin="70,25,0,0"
+                      VerticalAlignment="Top"
+                      HorizontalAlignment="Right"
+                      SelectionChanged="WindowComboBox_SelectionChanged">
+                
+                <ComboBox.ItemContainerStyle>
+                    <Style TargetType="ComboBoxItem">
+                        <Setter Property="IsEnabled" Value="True"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding Value}" 
+                                         Value="{x:Static enums:NavigationTarget.AdminWindow}">
+                                <Setter Property="IsEnabled" 
+                                        Value="{Binding DataContext.CanOpenAdmin, 
+                                    RelativeSource={RelativeSource AncestorType=Window}}"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </ComboBox.ItemContainerStyle>
+            </ComboBox>
+        </StackPanel>
+
+        <!-- Book catalog -->
+        <Frame x:Name="BookCatalogFrame"
+               Grid.Row="1"
+               Background="AliceBlue"
+               NavigationUIVisibility="Hidden"/>
+
+        <!-- Filter panel -->
+        <Border Grid.Row="1"
+                Background="White"
+                Height="250"
+                VerticalAlignment="Top"
+                Visibility="{Binding IsFilterVisible,
+                    Converter={StaticResource BooleanToVisibilityConverter}}">
+
+            <WrapPanel Orientation="Horizontal"
+                       Width="700">
+
+                <Label Content="Жанр:"
+                       Height="30"
+                       Width="150"
+                       Margin="10"/>
+
+                <Label Content="Рік публікації:"
+                       Height="30"
+                       Width="150"
+                       Margin="10"/>
+
+                <Label Content="Мова:"
+                       Height="30"
+                       Width="150"
+                       Margin="10"/>
+
+                <Label Content="Автор:"
+                       Height="30"
+                       Width="150"
+                       Margin="10"/>
+
+                <ComboBox ItemsSource="{Binding Genres}"
+                          DisplayMemberPath="Name"
+                          SelectedItem="{Binding SelectedGenre}"
+                          Height="30"
+                          Width="150"
+                          Margin="10"/>
+
+                <ComboBox ItemsSource="{Binding PublicationYears}"
+                          DisplayMemberPath="Name"
+                          SelectedItem="{Binding SelectedYear}"
+                          Height="30"
+                          Width="150"
+                          Margin="10"/>
+
+                <ComboBox ItemsSource="{Binding Languages}"
+                          DisplayMemberPath="Name"
+                          SelectedItem="{Binding SelectedLanguage}"
+                          Height="30"
+                          Width="150"
+                          Margin="10"/>
+
+                <ComboBox ItemsSource="{Binding Authors}"
+                          DisplayMemberPath="Name"
+                          SelectedItem="{Binding SelectedAuthor}"
+                          Height="30"
+                          Width="150"
+                          Margin="10"/>
+
+                <Label Content="Видавництво:"
+                       Height="30"
+                       Width="150"
+                       Margin="10"/>
+
+                <ComboBox ItemsSource="{Binding Publishers}"
+                          DisplayMemberPath="Name"
+                          SelectedItem="{Binding SelectedPublisher}"
+                          Height="30"
+                          Width="150"
+                          Margin="10"/>
+            </WrapPanel>
+        </Border>
     </Grid>
 </Window>

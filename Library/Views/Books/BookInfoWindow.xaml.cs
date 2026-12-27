@@ -95,23 +95,7 @@ public partial class BookInfoWindow : Window
 
     private void ReturnToCatalogWindow(BookCatalogWindow catalogWindow)
     {
-        var selectedItem = catalogWindow.SortComboBox.SelectedItem as ComboBoxItem;
-        if (selectedItem == null)
-            return;
-
-        _pageNavigationService.NavigateTo<BookCatalogPage>(catalogWindow.BookCatalogFrame,
-            new BookCatalogPageParameters
-            {
-                SortItem = selectedItem.Content.ToString(),
-                GenreId = catalogWindow.GetSelectedId(catalogWindow.genresComboBox),
-                Year = catalogWindow.GetSelectedYear(),
-                Language = catalogWindow.GetSelectedLanguage(),
-                AuthorId = catalogWindow.GetSelectedId(catalogWindow.authorsComboBox),
-                PublisherId = catalogWindow.GetSelectedId(catalogWindow.publishersComboBox),
-                Window = catalogWindow,
-                User = _user
-            });
-
+        catalogWindow.RefreshBookCatalogPage();
         catalogWindow.Show();
         Close();
     }
