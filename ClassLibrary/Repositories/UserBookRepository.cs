@@ -18,6 +18,15 @@ public class UserBookRepository : IUserBookRepository
         return db.AddBook.Any(ab => ab.id_user == userId && ab.id_book == bookId);
     }
 
+    public string? GetBookStatus(int userId, int bookId)
+    {
+        using var db = new ApplicationContext();
+        return db.AddBook
+            .Where(ab => ab.id_user == userId && ab.id_book == bookId)
+            .Select(ab => ab.Status.Trim())
+            .FirstOrDefault();
+    }
+
     public void Add(int userId, int bookId, string status)
     {
         using var db = new ApplicationContext();

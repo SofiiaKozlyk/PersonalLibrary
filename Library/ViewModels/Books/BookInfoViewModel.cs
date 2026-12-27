@@ -91,7 +91,9 @@ public partial class BookInfoViewModel : ObservableObject
 
         LoadBookImage(book.Image);
 
-        _isBookAdded = _userBookRepository.IsBookAdded(user.id_user, book.id_book);
+        var currentStatus = _userBookRepository.GetBookStatus(user.id_user, book.id_book);
+        SelectedStatus = currentStatus ?? Statuses[0];
+        _isBookAdded = currentStatus != null;
         CanAddBook = !_isBookAdded;
     }
 
