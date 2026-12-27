@@ -1,6 +1,7 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using Library.Models;
 using Library.Models.Enums;
+using Library.ViewModels.Shared;
 using System.Collections.ObjectModel;
 
 namespace Library.ViewModels.Administration;
@@ -26,28 +27,18 @@ public partial class ShowWindowViewModel : ObservableObject
         new() { Name = "Статистика", Value = AdminAction.Statistics }
     };
 
-    public ObservableCollection<SelectionItem<NavigationTarget>> Windows { get; } = new()
-    {
-        new() { Name = "Моя сторінка", Value = NavigationTarget.UserWindow },
-        new() { Name = "Каталог книг", Value = NavigationTarget.BookCatalogWindow },
-        new() { Name = "Пошук", Value = NavigationTarget.BookSearchWindow },
-        new() { Name = "Сторінка адміністратора", Value = NavigationTarget.AdminWindow },
-        new() { Name = "Вийти", Value = NavigationTarget.MainWindow }
-    };
-
     [ObservableProperty]
     private SelectionItem<AdminTable> selectedTable;
 
     [ObservableProperty]
     private SelectionItem<AdminAction> selectedAction;
 
-    [ObservableProperty]
-    private SelectionItem<NavigationTarget> selectedWindow;
+    public WindowNavigationViewModel Navigation { get; }
 
     public ShowWindowViewModel()
     {
         SelectedTable = Tables[0];
         SelectedAction = Actions[0];
-        SelectedWindow = Windows[3];
+        Navigation = new WindowNavigationViewModel(NavigationTarget.AdminWindow);
     }
 }

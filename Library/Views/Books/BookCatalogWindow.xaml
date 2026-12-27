@@ -63,9 +63,9 @@
                     Click="ApplyButton_Click"/>
 
             <ComboBox x:Name="WindowComboBox"
-                      ItemsSource="{Binding Windows}"
+                      ItemsSource="{Binding Navigation.Windows}"
                       DisplayMemberPath="Name"
-                      SelectedItem="{Binding SelectedWindow}"
+                      SelectedItem="{Binding Navigation.SelectedWindow}"
                       FontFamily="Segoe UI"
                       FontSize="16"
                       Margin="70,25,0,0"

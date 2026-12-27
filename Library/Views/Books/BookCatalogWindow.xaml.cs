@@ -38,10 +38,10 @@ public partial class BookCatalogWindow : Window
 
     private void WindowComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
-        if (!IsLoaded || _viewModel.SelectedWindow == null)
+        if (!IsLoaded || _viewModel.Navigation.SelectedWindow == null)
             return;
 
-        switch (_viewModel.SelectedWindow.Value)
+        switch (_viewModel.Navigation.SelectedWindow.Value)
         {
             case NavigationTarget.UserWindow:
                 _navigationService.NavigateTo<UserWindow>(this, _user);

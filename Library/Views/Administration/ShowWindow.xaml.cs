@@ -35,10 +35,10 @@ public partial class ShowWindow : Window
 
     private void WindowComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
-        if (ViewModel.SelectedWindow == null)
+        if (ViewModel.Navigation.SelectedWindow == null)
             return;
 
-        switch (ViewModel.SelectedWindow.Value)
+        switch (ViewModel.Navigation.SelectedWindow.Value)
         {
             case NavigationTarget.UserWindow:
                 _navigationService.NavigateTo<UserWindow>(this, _user);
@@ -50,6 +50,9 @@ public partial class ShowWindow : Window
 
             case NavigationTarget.BookSearchWindow:
                 _navigationService.NavigateTo<BookSearchWindow>(this, _user);
+                break;
+
+            case NavigationTarget.AdminWindow:
                 break;
 
             case NavigationTarget.MainWindow:

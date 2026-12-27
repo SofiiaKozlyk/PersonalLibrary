@@ -4,6 +4,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Library.Models;
 using Library.Models.Enums;
+using Library.ViewModels.Shared;
 using System.Collections.ObjectModel;
 
 namespace Library.ViewModels.Books;
@@ -14,15 +15,6 @@ public partial class BookCatalogWindowViewModel : ObservableObject
     private readonly IGenreRepository _genreRepository;
     private readonly IAuthorRepository _authorRepository;
     private readonly IPublisherRepository _publisherRepository;
-
-    public ObservableCollection<SelectionItem<NavigationTarget>> Windows { get; } = new()
-    {
-        new() { Name = "Моя сторінка", Value = NavigationTarget.UserWindow },
-        new() { Name = "Каталог книг", Value = NavigationTarget.BookCatalogWindow },
-        new() { Name = "Пошук", Value = NavigationTarget.BookSearchWindow },
-        new() { Name = "Сторінка адміністратора", Value = NavigationTarget.AdminWindow },
-        new() { Name = "Вийти", Value = NavigationTarget.MainWindow }
-    };
 
     public ObservableCollection<SelectionItem<string>> SortOptions { get; } = new()
     {
@@ -36,8 +28,7 @@ public partial class BookCatalogWindowViewModel : ObservableObject
     public ObservableCollection<SelectionItem<int?>> Authors { get; } = new();
     public ObservableCollection<SelectionItem<int?>> Publishers { get; } = new();
 
-    [ObservableProperty]
-    private SelectionItem<NavigationTarget>? selectedWindow;
+    public WindowNavigationViewModel Navigation { get; }
 
     [ObservableProperty]
     private SelectionItem<string> selectedSort;
@@ -72,7 +63,7 @@ public partial class BookCatalogWindowViewModel : ObservableObject
         _publisherRepository = publisherRepository;
 
         LoadFilters();
-        SelectedWindow = Windows[1];
+        Navigation = new WindowNavigationViewModel(NavigationTarget.BookCatalogWindow);
     }
 
     private void LoadFilters()

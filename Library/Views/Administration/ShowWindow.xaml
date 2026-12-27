@@ -64,9 +64,9 @@
             </Grid.RowDefinitions>
 
             <ComboBox Grid.Row="0"
-                      ItemsSource="{Binding Windows}"
+                      ItemsSource="{Binding Navigation.Windows}"
                       DisplayMemberPath="Name"
-                      SelectedItem="{Binding SelectedWindow}"
+                      SelectedItem="{Binding Navigation.SelectedWindow}"
                       FontFamily="Segoe UI"
                       FontSize="15"
                       Margin="20,0,20,10"

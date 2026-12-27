@@ -40,9 +40,9 @@
                            Grid.Row="0"/>
 
                     <ComboBox x:Name="WindowComboBox"
-                              ItemsSource="{Binding Windows}"
+                              ItemsSource="{Binding Navigation.Windows}"
                               DisplayMemberPath="Name"
-                              SelectedItem="{Binding SelectedWindow}"
+                              SelectedItem="{Binding Navigation.SelectedWindow}"
                               FontFamily="Segoe UI"
                               FontSize="16"
                               Margin="0,5,25,0"

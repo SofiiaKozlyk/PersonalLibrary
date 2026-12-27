@@ -1,24 +1,13 @@
 ﻿using ClassLibrary.Entities;
 using CommunityToolkit.Mvvm.ComponentModel;
-using Library.Models;
 using Library.Models.Enums;
-using System.Collections.ObjectModel;
+using Library.ViewModels.Shared;
 
 namespace Library.ViewModels.Users;
 
 public partial class UserWindowViewModel : ObservableObject
 {
-    public ObservableCollection<SelectionItem<NavigationTarget>> Windows { get; } = new()
-    {
-        new() { Name = "Моя сторінка", Value = NavigationTarget.UserWindow },
-        new() { Name = "Каталог книг", Value = NavigationTarget.BookCatalogWindow },
-        new() { Name = "Пошук", Value = NavigationTarget.BookSearchWindow },
-        new() { Name = "Сторінка адміністратора", Value = NavigationTarget.AdminWindow },
-        new() { Name = "Вийти", Value = NavigationTarget.MainWindow }
-    };
-
-    [ObservableProperty]
-    private SelectionItem<NavigationTarget>? selectedWindow;
+    public WindowNavigationViewModel Navigation { get; }
 
     [ObservableProperty]
     private string login = string.Empty;
@@ -38,6 +27,11 @@ public partial class UserWindowViewModel : ObservableObject
     [ObservableProperty]
     private bool canOpenAdmin;
 
+    public UserWindowViewModel()
+    {
+        Navigation = new WindowNavigationViewModel(NavigationTarget.UserWindow);
+    }
+
     public void LoadUser(User user)
     {
         Login = user.Login;
@@ -47,6 +41,5 @@ public partial class UserWindowViewModel : ObservableObject
         RegistrationDate = user.RegistrationDate.ToString();
 
         CanOpenAdmin = user.Status.Trim() == "Admin";
-        SelectedWindow = Windows[0];
     }
 }

@@ -39,10 +39,10 @@ public partial class UserWindow : Window
 
     private void WindowComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
-        if (!IsLoaded || DataContext is not UserWindowViewModel viewModel || viewModel.SelectedWindow == null)
+        if (!IsLoaded || DataContext is not UserWindowViewModel viewModel || viewModel.Navigation.SelectedWindow == null)
             return;
 
-        switch (viewModel.SelectedWindow.Value)
+        switch (viewModel.Navigation.SelectedWindow.Value)
         {
             case NavigationTarget.UserWindow:
                 break;
