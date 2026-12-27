@@ -59,6 +59,7 @@ public static class DependencyInjection
         services.AddTransient<ShowWindowViewModel>();
         services.AddTransient<ShowStatisticsViewModel>();
         services.AddTransient<RegistrationViewModel>();
+        services.AddTransient<LoginViewModel>();
 
         services.AddTransient<ShowViewModelFactory>();
 
