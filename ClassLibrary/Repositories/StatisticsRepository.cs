@@ -6,9 +6,16 @@ namespace ClassLibrary.Repositories;
 
 public class StatisticsRepository : IStatisticsRepository
 {
+    private readonly IDbContextFactory<ApplicationContext> _contextFactory;
+
+    public StatisticsRepository(IDbContextFactory<ApplicationContext> contextFactory)
+    {
+        _contextFactory = contextFactory;
+    }
+
     public List<User?> GetTopUsers()
     {
-        using var db = new ApplicationContext();
+        using var db = _contextFactory.CreateDbContext();
         var topUsers = db.Statistics
             .FromSqlRaw("EXEC procTopUsers")
             .AsEnumerable()
@@ -25,7 +32,7 @@ public class StatisticsRepository : IStatisticsRepository
 
     public List<Book?> GetTopBooks()
     {
-        using var db = new ApplicationContext();
+        using var db = _contextFactory.CreateDbContext();
         var topBooks = db.Statistics
             .FromSqlRaw("EXEC procTopBook")
             .AsEnumerable()

@@ -1,0 +1,85 @@
+﻿<Page x:Class="Library.Views.Genres.AddGenrePage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:Library.Views.Genres"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="700"
+      Title="AddGenrePage" Background="White">
+
+    <Grid>
+        <ScrollViewer>
+            <StackPanel>
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="90" />
+                        <RowDefinition Height="90" />
+                        <RowDefinition Height="170" />
+                        <RowDefinition Height="90" />
+                    </Grid.RowDefinitions>
+
+                    <TextBox Text="Сторінка для додавання нового жанру"
+                             HorizontalAlignment="Center"
+                             TextWrapping="Wrap"
+                             VerticalAlignment="Center"
+                             Width="400"
+                             BorderThickness="0"
+                             IsReadOnly="True"
+                             Margin="0,10,0,0"
+                             FontFamily="Segoe UI"
+                             FontSize="20"
+                             TextAlignment="Center"
+                             Grid.Row="0"/>
+
+                    <Label Content="Назва:"
+                           FontFamily="Segoe UI"
+                           FontSize="16"
+                           Margin="130,0,0,0"
+                           VerticalAlignment="Center"
+                           Grid.Row="1"/>
+
+                    <TextBox Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}"
+                             FontFamily="Segoe UI"
+                             FontSize="16"
+                             Margin="200,0,0,0"
+                             Height="30"
+                             Width="200"
+                             VerticalAlignment="Center"
+                             HorizontalAlignment="Left"
+                             Grid.Row="1"/>
+
+                    <Label Content="Опис:"
+                           FontFamily="Segoe UI"
+                           FontSize="16"
+                           Margin="130,0,0,0"
+                           VerticalAlignment="Center"
+                           Grid.Row="2"/>
+
+                    <TextBox Text="{Binding Description, UpdateSourceTrigger=PropertyChanged}"
+                             FontFamily="Segoe UI"
+                             FontSize="16"
+                             Margin="200,0,0,0"
+                             Height="130"
+                             Width="400"
+                             VerticalAlignment="Center"
+                             HorizontalAlignment="Left"
+                             TextWrapping="Wrap"
+                             AcceptsReturn="True"
+                             Grid.Row="2"/>
+
+                    <Button Content="Додати"
+                            Command="{Binding AddGenreCommand}"
+                            FontFamily="Segoe UI"
+                            FontSize="16"
+                            Margin="250,0,0,0"
+                            Height="50"
+                            Width="200"
+                            VerticalAlignment="Center"
+                            HorizontalAlignment="Left"
+                            Grid.Row="3"/>
+                </Grid>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>

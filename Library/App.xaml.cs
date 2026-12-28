@@ -1,4 +1,7 @@
-﻿using Library.Infrastructure;
+﻿using ClassLibrary;
+using Library.Infrastructure;
+using Library.Views.Authentication;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using System.Windows;
 
@@ -17,6 +20,12 @@ public partial class App : Application
 
         var services = new ServiceCollection();
         services.AddApplicationServices();
+
+        var connectionString = @"Server=localhost\SQLEXPRESS;Database=libraryCW;
+                                Trusted_Connection=True;TrustServerCertificate=true;";
+        services.AddDbContextFactory<ApplicationContext>(options =>
+                    options.UseSqlServer(connectionString));
+
         _serviceProvider = services.BuildServiceProvider();
 
         var mainWindow = _serviceProvider.GetRequiredService<MainWindow>();

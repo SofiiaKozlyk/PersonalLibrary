@@ -1,6 +1,22 @@
 ﻿using ClassLibrary.Interfaces;
 using ClassLibrary.Repositories;
-using Library.Services;
+using Library.Factories;
+using Library.Services.Dialogs;
+using Library.Services.Navigation;
+using Library.ViewModels.Administration;
+using Library.ViewModels.Authentication;
+using Library.ViewModels.Authors;
+using Library.ViewModels.Books;
+using Library.ViewModels.Genres;
+using Library.ViewModels.Publishers;
+using Library.ViewModels.Users;
+using Library.Views.Administration;
+using Library.Views.Authentication;
+using Library.Views.Authors;
+using Library.Views.Books;
+using Library.Views.Genres;
+using Library.Views.Publishers;
+using Library.Views.Users;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Library.Infrastructure;
@@ -19,6 +35,7 @@ public static class DependencyInjection
 
         services.AddSingleton<IWindowNavigationService, WindowNavigationService>();
         services.AddSingleton<IPageNavigationService, PageNavigationService>();
+        services.AddSingleton<IDialogService, DialogService>();
 
         services.AddTransient<MainWindow>();
         services.AddTransient<UserWindow>();
@@ -35,6 +52,22 @@ public static class DependencyInjection
         services.AddTransient<AddBookPage>();
         services.AddTransient<ShowPage>();
         services.AddTransient<ShowStatisticsPage>();
+
+        services.AddTransient<AddAuthorViewModel>();
+        services.AddTransient<AddGenreViewModel>();
+        services.AddTransient<AddPublisherViewModel>();
+        services.AddTransient<AddBookViewModel>();
+        services.AddTransient<ShowWindowViewModel>();
+        services.AddTransient<ShowStatisticsViewModel>();
+        services.AddTransient<RegistrationViewModel>();
+        services.AddTransient<LoginViewModel>();
+        services.AddTransient<UserWindowViewModel>();
+        services.AddTransient<BookCatalogWindowViewModel>();
+        services.AddTransient<BookSearchWindowViewModel>();
+        services.AddTransient<BookInfoViewModel>();
+        services.AddTransient<BookCatalogViewModel>();
+
+        services.AddTransient<ShowViewModelFactory>();
 
         return services;
     }

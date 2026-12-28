@@ -1,0 +1,82 @@
+﻿<Window x:Class="Library.Views.Administration.ShowWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Library.Views.Administration"
+        mc:Ignorable="d"
+        Title="Адміністрування"
+        Height="550"
+        Width="850"
+        MinHeight="450"
+        MinWidth="700"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None">
+
+    <Grid Background="#F5F5F5">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Margin="20">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <ComboBox Grid.Column="0"
+                      ItemsSource="{Binding Tables}"
+                      DisplayMemberPath="Name"
+                      SelectedItem="{Binding SelectedTable}"
+                      FontFamily="Segoe UI"
+                      FontSize="15"
+                      Margin="0,0,10,0"
+                      VerticalAlignment="Center"/>
+
+            <ComboBox Grid.Column="1"
+                      ItemsSource="{Binding Actions}"
+                      DisplayMemberPath="Name"
+                      SelectedItem="{Binding SelectedAction}"
+                      FontFamily="Segoe UI"
+                      FontSize="15"
+                      Margin="0,0,10,0"
+                      VerticalAlignment="Center"/>
+
+            <Button x:Name="ApplyButton"
+                    Grid.Column="2"
+                    Content="Застосувати"
+                    FontFamily="Segoe UI"
+                    FontSize="15"
+                    Padding="15,10"
+                    Background="White"
+                    Foreground="Black"
+                    BorderThickness="0"
+                    VerticalAlignment="Center"
+                    Click="ApplyButton_Click"/>
+        </Grid>
+
+        <Grid Grid.Row="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <ComboBox Grid.Row="0"
+                      ItemsSource="{Binding Navigation.Windows}"
+                      DisplayMemberPath="Name"
+                      SelectedItem="{Binding Navigation.SelectedWindow}"
+                      FontFamily="Segoe UI"
+                      FontSize="15"
+                      Margin="20,0,20,10"
+                      HorizontalAlignment="Right"
+                      Width="220"
+                      SelectionChanged="WindowComboBox_SelectionChanged"/>
+
+            <Frame x:Name="DataGridFrame"
+                   Grid.Row="1"
+                   NavigationUIVisibility="Hidden"/>
+        </Grid>
+    </Grid>
+</Window>

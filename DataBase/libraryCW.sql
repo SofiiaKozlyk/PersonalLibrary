@@ -1,5 +1,7 @@
+DROP DATABASE libraryCW;
 create database libraryCW;
 use libraryCW;
+SET DATEFORMAT dmy;
 CREATE TABLE [Author]
 (
  [id_author]  int not null primary key identity(1,1),
@@ -24,14 +26,14 @@ CREATE TABLE [Genre]
 CREATE TABLE [User]
 (
  [id_user]          int not null primary key identity(1,1),
- [Login]			  nchar(50) not null constraint reader_Login_format check (Login like '[А-яA-z0-9]%') unique,
- [Password]			  nchar(50) not null,
- [FirstName]         nchar(50) not null constraint reader_FirstName_format check (FirstName like '[А-я]%'),
- [LastName]          nchar(50) not null constraint reader_LastName_format check (LastName like '[А-я]%') ,
- [Email]			  nchar(50) not null constraint reader_Email_format check (Email like '[A-z0-9]%@[A-z]%.[A-z]%') unique,
+ [Login]			  nvarchar(255) not null constraint reader_Login_format check (Login like '[А-яA-z0-9]%') unique,
+ [Password]			  nvarchar(255) not null,
+ [FirstName]         nvarchar(255) not null constraint reader_FirstName_format check (FirstName like '[А-я]%'),
+ [LastName]          nvarchar(255) not null constraint reader_LastName_format check (LastName like '[А-я]%') ,
+ [Email]			  nvarchar(255) not null constraint reader_Email_format check (Email like '[A-z0-9]%@[A-z]%.[A-z]%') unique,
  [Birthday]           date not null,
  [RegistrationDate]	  date not null,
- [Status]			  nchar(50) not null,
+ [Status]			  nvarchar(255) not null,
 );
 CREATE TABLE [Book]
 (
@@ -51,6 +53,28 @@ CREATE TABLE [AddBook]
  [id_book]          int not null foreign key (id_book) references dbo.Book(id_book) on delete cascade on update cascade,
  [Status]			nchar(50) not null,	
 );
+
+SELECT id_user, id_book, COUNT(*)
+FROM AddBook
+GROUP BY id_user, id_book
+HAVING COUNT(*) > 1;
+
+ALTER TABLE AddBook
+ADD CONSTRAINT PK_AddBook
+PRIMARY KEY (id_user, id_book);
+
+
+ALTER TABLE [User]
+ALTER COLUMN [Password] NVARCHAR(255) NOT NULL;
+
+CREATE UNIQUE INDEX UX_User_Login
+ON [User]([Login]);
+
+CREATE UNIQUE INDEX UX_User_Email
+ON [User]([Email]);
+
+DELETE FROM [Author];
+
 Insert into [Author] ([FirstName], [LastName], [Birthday], [Country]) Values
 ('Андрій', 'Кокотюха', '17.11.1970', 'Україна'),
 ('Дарина', 'Гнатко', '22.10.1982', 'Україна'),
@@ -126,7 +150,11 @@ Select * from [book];
 --INNER JOIN Publisher ON Publisher.id_publisher = Book.id_publisher  where Genre.Name='Трилер'    ORDER BY Book.Name ASC;
 
 Insert into [AddBook] ([id_user], [id_book], [Status]) Values
-('1', '1', 'Читаю');
+('1', '1', 'Читаю'),
+('2', '1', 'Читаю'),
+('2', '2', 'Заплановане'),
+('2', '5', 'Прочитане'),
+('1', '4', 'Улюблене');
 --('3', '1', 'Читаю'),
 --('2', '2', 'Заплановане'),
 --('3', '5', 'Прочитане'),
@@ -163,7 +191,7 @@ Insert into [Book] ([Image], [Name], [Description], [Language], [PublicationYear
 
 
 
-Create proc procAddUser	@login nchar(50), @password nchar(50), @firstName nchar(50), @lastName nchar(50), @email nchar(50), @birthday date, @registrationDate date as
+Create proc procAddUser	@login nvarchar(255), @password nvarchar(255), @firstName nvarchar(255), @lastName nvarchar(255), @email nvarchar(255), @birthday date, @registrationDate date as
 Insert into [User] ([Login], [Password], [FirstName], [LastName], [Email], [Birthday], [RegistrationDate], [Status]) Values
 (@login, @password, @firstName, @lastName, @email, @birthday, @registrationDate, 'User');
 
