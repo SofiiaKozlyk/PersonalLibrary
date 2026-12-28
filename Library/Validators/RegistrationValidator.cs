@@ -1,8 +1,9 @@
-﻿using System.Globalization;
+﻿using System;
+using System.Globalization;
 using System.Text;
 using System.Text.RegularExpressions;
 
-namespace ClassLibrary.Helpers.Validators;
+namespace Library.Validators;
 
 public static class RegistrationValidator
 {

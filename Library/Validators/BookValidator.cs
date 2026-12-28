@@ -1,6 +1,6 @@
 ﻿using System.Text.RegularExpressions;
 
-namespace ClassLibrary.Helpers.Validators;
+namespace Library.Validators;
 
 public static class BookValidator
 {

@@ -1,10 +1,10 @@
 ﻿using ClassLibrary.Entities;
-using ClassLibrary.Helpers.Validators;
 using ClassLibrary.Interfaces;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Library.Models;
 using Library.Services.Dialogs;
+using Library.Validators;
 using System.Collections.ObjectModel;
 using System.Linq;
 

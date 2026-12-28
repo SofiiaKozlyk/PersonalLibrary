@@ -1,10 +1,10 @@
 ﻿using ClassLibrary.Entities;
-using ClassLibrary.Helpers;
-using ClassLibrary.Helpers.Validators;
 using ClassLibrary.Interfaces;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Library.Services.Dialogs;
+using Library.Services.Security;
+using Library.Validators;
 using System;
 
 namespace Library.ViewModels.Authentication;

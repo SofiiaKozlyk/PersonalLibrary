@@ -1,6 +1,6 @@
 ﻿using ClassLibrary.Entities;
 using Library.Models;
-using Library.Services;
+using Library.Services.Navigation;
 using Library.ViewModels.Books;
 using Library.Views.Users;
 using System.Windows;

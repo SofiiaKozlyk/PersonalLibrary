@@ -1,8 +1,8 @@
 ﻿using ClassLibrary.Interfaces;
 using ClassLibrary.Repositories;
 using Library.Factories;
-using Library.Services;
 using Library.Services.Dialogs;
+using Library.Services.Navigation;
 using Library.ViewModels.Administration;
 using Library.ViewModels.Authentication;
 using Library.ViewModels.Authors;

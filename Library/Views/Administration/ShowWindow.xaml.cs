@@ -1,6 +1,6 @@
 ﻿using ClassLibrary.Entities;
 using Library.Models.Enums;
-using Library.Services;
+using Library.Services.Navigation;
 using Library.ViewModels.Administration;
 using Library.Views.Authentication;
 using Library.Views.Authors;

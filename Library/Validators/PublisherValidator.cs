@@ -1,8 +1,8 @@
 ﻿using System.Text.RegularExpressions;
 
-namespace ClassLibrary.Helpers.Validators;
+namespace Library.Validators;
 
-public class PublisherValidator
+public static class PublisherValidator
 {
     private const string EmailPattern = @"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$";
 

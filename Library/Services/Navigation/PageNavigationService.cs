@@ -2,7 +2,7 @@
 using System;
 using System.Windows.Controls;
 
-namespace Library.Services;
+namespace Library.Services.Navigation;
 
 public class PageNavigationService : IPageNavigationService
 {

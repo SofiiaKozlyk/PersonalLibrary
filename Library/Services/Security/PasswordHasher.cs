@@ -1,4 +1,6 @@
-﻿namespace ClassLibrary.Helpers;
+﻿using System;
+
+namespace Library.Services.Security;
 
 public static class PasswordHasher
 {

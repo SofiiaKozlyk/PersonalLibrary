@@ -2,9 +2,9 @@
 using System;
 using System.Windows;
 
-namespace Library.Services;
+namespace Library.Services.Navigation;
 
-internal class WindowNavigationService : IWindowNavigationService
+public class WindowNavigationService : IWindowNavigationService
 {
     private readonly IServiceProvider _serviceProvider;
 

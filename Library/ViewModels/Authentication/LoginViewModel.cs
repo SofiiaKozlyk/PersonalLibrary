@@ -1,9 +1,9 @@
 ﻿using ClassLibrary.Entities;
-using ClassLibrary.Helpers;
 using ClassLibrary.Interfaces;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Library.Services.Dialogs;
+using Library.Services.Security;
 using System;
 
 namespace Library.ViewModels.Authentication;

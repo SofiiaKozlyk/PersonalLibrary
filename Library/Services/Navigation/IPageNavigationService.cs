@@ -1,6 +1,6 @@
 ﻿using System.Windows.Controls;
 
-namespace Library.Services;
+namespace Library.Services.Navigation;
 
 public interface IPageNavigationService
 {

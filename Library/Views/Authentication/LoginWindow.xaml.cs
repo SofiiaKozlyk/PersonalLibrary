@@ -1,5 +1,5 @@
 ﻿using ClassLibrary.Entities;
-using Library.Services;
+using Library.Services.Navigation;
 using Library.ViewModels.Authentication;
 using Library.Views.Users;
 using System.Windows;
