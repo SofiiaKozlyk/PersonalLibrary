@@ -159,5 +159,54 @@
                 </Setter.Value>
             </Setter>
         </Style>
+
+        <Style x:Key="BookLabelStyle" TargetType="{x:Type Label}">
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Foreground" Value="{StaticResource AuthTextBrush}"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+
+        <Style x:Key="BookInputStyle" TargetType="{x:Type TextBox}" BasedOn="{StaticResource AuthTextBoxStyle}"/>
+
+        <Style x:Key="BookComboBoxStyle" TargetType="{x:Type ComboBox}">
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Foreground" Value="{StaticResource AuthTextBrush}"/>
+            <Setter Property="Background" Value="{StaticResource AuthInputBackgroundBrush}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource AuthBorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="8,4"/>
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="BorderBrush" Value="{StaticResource AuthHoverBorderBrush}"/>
+                </Trigger>
+                <Trigger Property="IsKeyboardFocused" Value="True">
+                    <Setter Property="BorderBrush" Value="{StaticResource AuthFocusBrush}"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="BookValueTextStyle" TargetType="{x:Type TextBox}">
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="Foreground" Value="{StaticResource AuthTextBrush}"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="4,2"/>
+            <Setter Property="IsReadOnly" Value="True"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+
+        <Style x:Key="BookHeadingTextStyle" TargetType="{x:Type TextBox}" BasedOn="{StaticResource AuthWelcomeTextStyle}">
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{StaticResource AuthTextBrush}"/>
+        </Style>
+
+        <Style x:Key="BookButtonStyle" TargetType="{x:Type Button}" BasedOn="{StaticResource AuthPrimaryButtonStyle}"/>
     </Application.Resources>
 </Application>
