@@ -319,5 +319,18 @@
             <Setter Property="CellStyle" Value="{StaticResource AdminDataGridCellStyle}"/>
             <Setter Property="RowStyle" Value="{StaticResource AdminDataGridRowStyle}"/>
         </Style>
+
+        <Style x:Key="UserProfileHeadingStyle" TargetType="{x:Type Label}" BasedOn="{StaticResource AuthLabelStyle}">
+            <Setter Property="FontSize" Value="22"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+
+        <Style x:Key="UserProfileLabelStyle" TargetType="{x:Type Label}" BasedOn="{StaticResource BookLabelStyle}">
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+
+        <Style x:Key="UserProfileValueStyle" TargetType="{x:Type Label}" BasedOn="{StaticResource BookLabelStyle}">
+            <Setter Property="Foreground" Value="{StaticResource AuthMutedTextBrush}"/>
+        </Style>
     </Application.Resources>
 </Application>
