@@ -11,9 +11,10 @@
         MinHeight="450"
         MinWidth="700"
         WindowStartupLocation="CenterScreen"
-        WindowStyle="None">
+        WindowStyle="None"
+        Background="{StaticResource AuthWindowBackgroundBrush}">
 
-    <Grid Background="#F5F5F5">
+    <Grid Background="{StaticResource AuthWindowBackgroundBrush}">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
@@ -30,8 +31,7 @@
                       ItemsSource="{Binding Tables}"
                       DisplayMemberPath="Name"
                       SelectedItem="{Binding SelectedTable}"
-                      FontFamily="Segoe UI"
-                      FontSize="15"
+                      Style="{StaticResource AdminComboBoxStyle}"
                       Margin="0,0,10,0"
                       VerticalAlignment="Center"/>
 
@@ -39,20 +39,16 @@
                       ItemsSource="{Binding Actions}"
                       DisplayMemberPath="Name"
                       SelectedItem="{Binding SelectedAction}"
-                      FontFamily="Segoe UI"
-                      FontSize="15"
+                      Style="{StaticResource AdminComboBoxStyle}"
                       Margin="0,0,10,0"
                       VerticalAlignment="Center"/>
 
             <Button x:Name="ApplyButton"
                     Grid.Column="2"
                     Content="Застосувати"
-                    FontFamily="Segoe UI"
-                    FontSize="15"
-                    Padding="15,10"
-                    Background="White"
-                    Foreground="Black"
-                    BorderThickness="0"
+                    Style="{StaticResource AdminButtonStyle}"
+                    Width="160"
+                    Height="42"
                     VerticalAlignment="Center"
                     Click="ApplyButton_Click"/>
         </Grid>
@@ -67,8 +63,7 @@
                       ItemsSource="{Binding Navigation.Windows}"
                       DisplayMemberPath="Name"
                       SelectedItem="{Binding Navigation.SelectedWindow}"
-                      FontFamily="Segoe UI"
-                      FontSize="15"
+                      Style="{StaticResource AdminComboBoxStyle}"
                       Margin="20,0,20,10"
                       HorizontalAlignment="Right"
                       Width="220"
@@ -76,6 +71,7 @@
 
             <Frame x:Name="DataGridFrame"
                    Grid.Row="1"
+                   Background="{StaticResource AuthWindowBackgroundBrush}"
                    NavigationUIVisibility="Hidden"/>
         </Grid>
     </Grid>
