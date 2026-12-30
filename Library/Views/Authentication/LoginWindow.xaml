@@ -5,9 +5,10 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Library.Views.Authentication"
         mc:Ignorable="d"
-        Title="Вхід" Height="550" Width="700" 
+        Title="Вхід" Height="550" Width="700"
         WindowStartupLocation="CenterScreen"
-        WindowStyle="None">
+        WindowStyle="None"
+        Background="{StaticResource AuthWindowBackgroundBrush}">
 
     <Grid>
         <TextBox Name="RegistrationText"
@@ -15,73 +16,56 @@
                  HorizontalAlignment="Center"
                  TextWrapping="Wrap"
                  VerticalAlignment="Top"
-                 Width="400"
-                 BorderThickness="0"
+                 Width="480"
                  IsReadOnly="True"
-                 Margin="0,25,0,0"
-                 FontFamily="Segoe UI"
-                 FontSize="16"
+                 Margin="0,28,0,0"
+                 Style="{StaticResource AuthWelcomeTextStyle}"
                  TextAlignment="Center"/>
 
         <Label Name="LoginLabel"
                Content="Логін:"
-               FontFamily="Segoe UI"
-               FontSize="16"
-               Margin="130,150,0,0"
+               Style="{StaticResource AuthLabelStyle}"
+               Margin="130,145,0,0"
                VerticalAlignment="Top"
                HorizontalAlignment="Left"/>
 
         <TextBox Name="LoginText"
                  Text="{Binding Login, UpdateSourceTrigger=PropertyChanged}"
-                 FontFamily="Segoe UI"
-                 FontSize="16"
-                 Margin="280,150,0,0"
-                 Height="30"
-                 Width="200"
+                 Style="{StaticResource AuthTextBoxStyle}"
+                 Margin="300,142,0,0"
                  VerticalAlignment="Top"
                  HorizontalAlignment="Left"/>
 
         <Label Name="PasswordLabel"
                Content="Пароль:"
-               FontFamily="Segoe UI"
-               FontSize="16"
-               Margin="130,270,0,0"
+               Style="{StaticResource AuthLabelStyle}"
+               Margin="130,235,0,0"
                VerticalAlignment="Top"
                HorizontalAlignment="Left"/>
 
         <PasswordBox Name="PasswordBox"
                      PasswordChanged="PasswordBox_PasswordChanged"
-                     FontFamily="Segoe UI"
-                     FontSize="16"
-                     Margin="280,270,0,0"
-                     Height="30"
-                     Width="200"
+                     Style="{StaticResource AuthPasswordBoxStyle}"
+                     Margin="300,232,0,0"
                      VerticalAlignment="Top"
                      HorizontalAlignment="Left"/>
 
         <Button Name="LoginButton"
                 Content="Увійти"
-                FontFamily="Segoe UI"
-                FontSize="16"
-                Margin="264,370,0,0"
-                Height="50"
-                Width="200"
+                Style="{StaticResource AuthPrimaryButtonStyle}"
+                Margin="0,320,0,0"
                 VerticalAlignment="Top"
-                HorizontalAlignment="Left"
+                HorizontalAlignment="Center"
                 Command="{Binding LoginUserCommand}"/>
 
         <Button Name="NotHasAccountButton"
                 Content="У мене немає акаунта"
-                FontFamily="Segoe UI"
-                FontSize="12"
-                Margin="264,446,0,0"
-                Height="50"
-                Width="200"
+                Style="{StaticResource AuthLinkButtonStyle}"
+                Margin="0,390,0,0"
+                Height="36"
+                Width="220"
                 VerticalAlignment="Top"
-                HorizontalAlignment="Left"
-                Background="White"
-                Foreground="Blue"
-                BorderThickness="0"
+                HorizontalAlignment="Center"
                 Click="NotHasAccountButton_Click"/>
     </Grid>
 </Window>

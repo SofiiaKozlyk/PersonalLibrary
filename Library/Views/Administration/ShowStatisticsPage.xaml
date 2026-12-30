@@ -6,48 +6,70 @@
       xmlns:local="clr-namespace:Library.Views.Administration"
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="700"
-      Title="ShowStatisticsPage" Background="White">
+      Title="ShowStatisticsPage" Background="{StaticResource AuthWindowBackgroundBrush}">
 
-    <Grid Margin="40">
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-        </Grid.RowDefinitions>
-
-        <StackPanel Grid.Row="0" Margin="0,0,0,30">
-            <TextBlock Text="Користувачі, які прочитали найбільшу кількість книг:"
-                       FontFamily="Segoe UI"
-                       FontSize="20"
-                       Margin="0,0,0,10"/>
-
-            <ItemsControl ItemsSource="{Binding TopUsers}">
-                <ItemsControl.ItemTemplate>
-                    <DataTemplate>
-                        <TextBlock Text="{Binding}"
+    <Grid Background="{StaticResource AuthWindowBackgroundBrush}">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="24">
+                <Border Background="{StaticResource AuthInputBackgroundBrush}"
+                        BorderBrush="{StaticResource AuthBorderBrush}"
+                        BorderThickness="1"
+                        CornerRadius="8"
+                        Padding="18"
+                        Margin="0,0,0,14">
+                    <StackPanel>
+                        <TextBlock Text="Користувачі, які прочитали найбільшу кількість книг:"
                                    FontFamily="Segoe UI"
-                                   FontSize="20"
-                                   Margin="0,5"/>
-                    </DataTemplate>
-                </ItemsControl.ItemTemplate>
-            </ItemsControl>
-        </StackPanel>
+                                   FontSize="17"
+                                   FontWeight="SemiBold"
+                                   Foreground="{StaticResource AuthTextBrush}"
+                                   TextWrapping="Wrap"
+                                   Margin="0,0,0,10"/>
 
-        <StackPanel Grid.Row="1">
-            <TextBlock Text="Книги, які найчастіше додають у власну бібліотеку:"
-                       FontFamily="Segoe UI"
-                       FontSize="20"
-                       Margin="0,0,0,10"/>
+                        <ItemsControl ItemsSource="{Binding TopUsers}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding}"
+                                               FontFamily="Segoe UI"
+                                               FontSize="15"
+                                               Foreground="{StaticResource AuthMutedTextBrush}"
+                                               TextWrapping="Wrap"
+                                               Margin="0,4"/>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
 
-            <ItemsControl ItemsSource="{Binding TopBooks}">
-                <ItemsControl.ItemTemplate>
-                    <DataTemplate>
-                        <TextBlock Text="{Binding}"
+                <Border Background="{StaticResource AuthInputBackgroundBrush}"
+                        BorderBrush="{StaticResource AuthBorderBrush}"
+                        BorderThickness="1"
+                        CornerRadius="8"
+                        Padding="18">
+                    <StackPanel>
+                        <TextBlock Text="Книги, які найчастіше додають у власну бібліотеку:"
                                    FontFamily="Segoe UI"
-                                   FontSize="20"
-                                   Margin="0,5"/>
-                    </DataTemplate>
-                </ItemsControl.ItemTemplate>
-            </ItemsControl>
-        </StackPanel>
+                                   FontSize="17"
+                                   FontWeight="SemiBold"
+                                   Foreground="{StaticResource AuthTextBrush}"
+                                   TextWrapping="Wrap"
+                                   Margin="0,0,0,10"/>
+
+                        <ItemsControl ItemsSource="{Binding TopBooks}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding}"
+                                               FontFamily="Segoe UI"
+                                               FontSize="15"
+                                               Foreground="{StaticResource AuthMutedTextBrush}"
+                                               TextWrapping="Wrap"
+                                               Margin="0,4"/>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
     </Grid>
 </Page>

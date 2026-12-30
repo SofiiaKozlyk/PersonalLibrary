@@ -3,6 +3,334 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:local="clr-namespace:Library">
     <Application.Resources>
-         
+        <SolidColorBrush x:Key="AuthWindowBackgroundBrush" Color="#F7FAFC"/>
+        <SolidColorBrush x:Key="AuthInputBackgroundBrush" Color="#FFFFFF"/>
+        <SolidColorBrush x:Key="AuthTextBrush" Color="#263746"/>
+        <SolidColorBrush x:Key="AuthMutedTextBrush" Color="#526575"/>
+        <SolidColorBrush x:Key="AuthBorderBrush" Color="#CAD8E2"/>
+        <SolidColorBrush x:Key="AuthHoverBorderBrush" Color="#A8C2D3"/>
+        <SolidColorBrush x:Key="AuthFocusBrush" Color="#40A0C5"/>
+        <SolidColorBrush x:Key="AuthPrimaryBrush" Color="#397FA0"/>
+        <SolidColorBrush x:Key="AuthPrimaryHoverBrush" Color="#306F8D"/>
+        <SolidColorBrush x:Key="AuthPrimaryPressedBrush" Color="#285B74"/>
+        <SolidColorBrush x:Key="AuthLinkBrush" Color="#287FA5"/>
+        <SolidColorBrush x:Key="AuthLinkHoverBrush" Color="#1D6587"/>
+
+        <Style x:Key="AuthWelcomeTextStyle" TargetType="{x:Type TextBox}">
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="FontSize" Value="17"/>
+            <Setter Property="Foreground" Value="{StaticResource AuthMutedTextBrush}"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+
+        <Style x:Key="AuthLabelStyle" TargetType="{x:Type Label}">
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{StaticResource AuthTextBrush}"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+
+        <Style x:Key="AuthTextBoxStyle" TargetType="{x:Type TextBox}">
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="Foreground" Value="{StaticResource AuthTextBrush}"/>
+            <Setter Property="Background" Value="{StaticResource AuthInputBackgroundBrush}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource AuthBorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="10,4"/>
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="Width" Value="230"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="CaretBrush" Value="{StaticResource AuthFocusBrush}"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="BorderBrush" Value="{StaticResource AuthHoverBorderBrush}"/>
+                </Trigger>
+                <Trigger Property="IsKeyboardFocused" Value="True">
+                    <Setter Property="BorderBrush" Value="{StaticResource AuthFocusBrush}"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="AuthPasswordBoxStyle" TargetType="{x:Type PasswordBox}">
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="Foreground" Value="{StaticResource AuthTextBrush}"/>
+            <Setter Property="Background" Value="{StaticResource AuthInputBackgroundBrush}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource AuthBorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="10,4"/>
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="Width" Value="230"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="CaretBrush" Value="{StaticResource AuthFocusBrush}"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="BorderBrush" Value="{StaticResource AuthHoverBorderBrush}"/>
+                </Trigger>
+                <Trigger Property="IsKeyboardFocused" Value="True">
+                    <Setter Property="BorderBrush" Value="{StaticResource AuthFocusBrush}"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="AuthPrimaryButtonStyle" TargetType="{x:Type Button}">
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background" Value="{StaticResource AuthPrimaryBrush}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource AuthPrimaryBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="14,8"/>
+            <Setter Property="Height" Value="46"/>
+            <Setter Property="Width" Value="210"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Border x:Name="ButtonBorder"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="4">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"
+                                              RecognizesAccessKey="True"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ButtonBorder" Property="Background" Value="{StaticResource AuthPrimaryHoverBrush}"/>
+                                <Setter TargetName="ButtonBorder" Property="BorderBrush" Value="{StaticResource AuthPrimaryHoverBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="ButtonBorder" Property="Background" Value="{StaticResource AuthPrimaryPressedBrush}"/>
+                                <Setter TargetName="ButtonBorder" Property="BorderBrush" Value="{StaticResource AuthPrimaryPressedBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="ButtonBorder" Property="BorderBrush" Value="{StaticResource AuthFocusBrush}"/>
+                                <Setter TargetName="ButtonBorder" Property="BorderThickness" Value="2"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="ButtonBorder" Property="Opacity" Value="0.55"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="AuthLinkButtonStyle" TargetType="{x:Type Button}">
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Foreground" Value="{StaticResource AuthLinkBrush}"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="8,4"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Border x:Name="ButtonBorder"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="3">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"
+                                              RecognizesAccessKey="True"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Foreground" Value="{StaticResource AuthLinkHoverBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="ButtonBorder" Property="BorderBrush" Value="{StaticResource AuthFocusBrush}"/>
+                                <Setter TargetName="ButtonBorder" Property="BorderThickness" Value="1"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="ButtonBorder" Property="Opacity" Value="0.55"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="BookLabelStyle" TargetType="{x:Type Label}">
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Foreground" Value="{StaticResource AuthTextBrush}"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+
+        <Style x:Key="BookInputStyle" TargetType="{x:Type TextBox}" BasedOn="{StaticResource AuthTextBoxStyle}"/>
+
+        <Style x:Key="BookComboBoxStyle" TargetType="{x:Type ComboBox}">
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Foreground" Value="{StaticResource AuthTextBrush}"/>
+            <Setter Property="Background" Value="{StaticResource AuthInputBackgroundBrush}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource AuthBorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="8,4"/>
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="BorderBrush" Value="{StaticResource AuthHoverBorderBrush}"/>
+                </Trigger>
+                <Trigger Property="IsKeyboardFocused" Value="True">
+                    <Setter Property="BorderBrush" Value="{StaticResource AuthFocusBrush}"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="BookValueTextStyle" TargetType="{x:Type TextBox}">
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="Foreground" Value="{StaticResource AuthTextBrush}"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="4,2"/>
+            <Setter Property="IsReadOnly" Value="True"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+
+        <Style x:Key="BookHeadingTextStyle" TargetType="{x:Type TextBox}" BasedOn="{StaticResource AuthWelcomeTextStyle}">
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{StaticResource AuthTextBrush}"/>
+        </Style>
+
+        <Style x:Key="BookButtonStyle" TargetType="{x:Type Button}" BasedOn="{StaticResource AuthPrimaryButtonStyle}"/>
+
+        <SolidColorBrush x:Key="AdminDangerBrush" Color="#B84F5B"/>
+        <SolidColorBrush x:Key="AdminDangerHoverBrush" Color="#A43F4C"/>
+        <SolidColorBrush x:Key="AdminDangerPressedBrush" Color="#88313D"/>
+        <SolidColorBrush x:Key="AdminGridLineBrush" Color="#E3EAF0"/>
+        <SolidColorBrush x:Key="AdminRowHoverBrush" Color="#EAF5FB"/>
+        <SolidColorBrush x:Key="AdminRowSelectedBrush" Color="#D9EDF7"/>
+
+        <Style x:Key="AdminComboBoxStyle" TargetType="{x:Type ComboBox}" BasedOn="{StaticResource BookComboBoxStyle}"/>
+
+        <Style x:Key="AdminButtonStyle" TargetType="{x:Type Button}" BasedOn="{StaticResource BookButtonStyle}"/>
+
+        <Style x:Key="AdminDangerButtonStyle" TargetType="{x:Type Button}" BasedOn="{StaticResource AuthPrimaryButtonStyle}">
+            <Setter Property="Background" Value="{StaticResource AdminDangerBrush}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource AdminDangerBrush}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Border x:Name="ButtonBorder"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="4">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"
+                                              RecognizesAccessKey="True"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ButtonBorder" Property="Background" Value="{StaticResource AdminDangerHoverBrush}"/>
+                                <Setter TargetName="ButtonBorder" Property="BorderBrush" Value="{StaticResource AdminDangerHoverBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="ButtonBorder" Property="Background" Value="{StaticResource AdminDangerPressedBrush}"/>
+                                <Setter TargetName="ButtonBorder" Property="BorderBrush" Value="{StaticResource AdminDangerPressedBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="ButtonBorder" Property="BorderBrush" Value="{StaticResource AuthFocusBrush}"/>
+                                <Setter TargetName="ButtonBorder" Property="BorderThickness" Value="2"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="ButtonBorder" Property="Opacity" Value="0.55"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="AdminDataGridColumnHeaderStyle" TargetType="{x:Type DataGridColumnHeader}">
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{StaticResource AuthTextBrush}"/>
+            <Setter Property="Background" Value="#EAF3F8"/>
+            <Setter Property="BorderBrush" Value="{StaticResource AuthBorderBrush}"/>
+            <Setter Property="BorderThickness" Value="0,0,1,1"/>
+            <Setter Property="Padding" Value="10,8"/>
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+        </Style>
+
+        <Style x:Key="AdminDataGridCellStyle" TargetType="{x:Type DataGridCell}">
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Foreground" Value="{StaticResource AuthTextBrush}"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="8,6"/>
+            <Style.Triggers>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="{StaticResource AdminRowSelectedBrush}"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="AdminDataGridRowStyle" TargetType="{x:Type DataGridRow}">
+            <Setter Property="MinHeight" Value="36"/>
+            <Setter Property="Background" Value="{StaticResource AuthInputBackgroundBrush}"/>
+            <Setter Property="Foreground" Value="{StaticResource AuthTextBrush}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource AdminGridLineBrush}"/>
+            <Setter Property="BorderThickness" Value="0,0,0,1"/>
+            <Style.Triggers>
+                <Trigger Property="ItemsControl.AlternationIndex" Value="1">
+                    <Setter Property="Background" Value="#F4F8FB"/>
+                </Trigger>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="{StaticResource AdminRowHoverBrush}"/>
+                </Trigger>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="{StaticResource AdminRowSelectedBrush}"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="AdminDataGridStyle" TargetType="{x:Type DataGrid}">
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Foreground" Value="{StaticResource AuthTextBrush}"/>
+            <Setter Property="Background" Value="{StaticResource AuthInputBackgroundBrush}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource AuthBorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="GridLinesVisibility" Value="Horizontal"/>
+            <Setter Property="HorizontalGridLinesBrush" Value="{StaticResource AdminGridLineBrush}"/>
+            <Setter Property="VerticalGridLinesBrush" Value="Transparent"/>
+            <Setter Property="RowBackground" Value="{StaticResource AuthInputBackgroundBrush}"/>
+            <Setter Property="AlternatingRowBackground" Value="#F4F8FB"/>
+            <Setter Property="ColumnHeaderStyle" Value="{StaticResource AdminDataGridColumnHeaderStyle}"/>
+            <Setter Property="CellStyle" Value="{StaticResource AdminDataGridCellStyle}"/>
+            <Setter Property="RowStyle" Value="{StaticResource AdminDataGridRowStyle}"/>
+        </Style>
+
+        <Style x:Key="UserProfileHeadingStyle" TargetType="{x:Type Label}" BasedOn="{StaticResource AuthLabelStyle}">
+            <Setter Property="FontSize" Value="22"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+
+        <Style x:Key="UserProfileLabelStyle" TargetType="{x:Type Label}" BasedOn="{StaticResource BookLabelStyle}">
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+
+        <Style x:Key="UserProfileValueStyle" TargetType="{x:Type Label}" BasedOn="{StaticResource BookLabelStyle}">
+            <Setter Property="Foreground" Value="{StaticResource AuthMutedTextBrush}"/>
+        </Style>
     </Application.Resources>
 </Application>

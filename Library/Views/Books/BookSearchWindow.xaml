@@ -8,59 +8,65 @@
         mc:Ignorable="d"
         Title="BookSearchWindow" Height="550" Width="700"
         WindowStartupLocation="CenterScreen"
-        WindowStyle="None">
-    
+        WindowStyle="None"
+        Background="{StaticResource AuthWindowBackgroundBrush}">
+
     <Grid>
         <Grid x:Name="BookGrid">
             <Grid.RowDefinitions>
-                <RowDefinition Height="100" />
-                <RowDefinition Height="450" />
+                <RowDefinition Height="100"/>
+                <RowDefinition Height="450"/>
             </Grid.RowDefinitions>
-            
-            <StackPanel Grid.Row="0" 
-                        Orientation="Horizontal">
-                
-                <TextBox Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
-                         HorizontalAlignment="Center"
-                         VerticalAlignment="Top"
-                         Width="400"
-                         BorderThickness="1"
-                         Margin="10,20,0,0"
-                         FontFamily="Segoe UI"
-                         FontSize="20"
-                         TextAlignment="Left"/>
 
-                <Label Name="LoginLabel" 
-                       Content="(Пошук відбувається за назвою книги, жанром, ім'ям або прізвищем автора)" 
-                       FontFamily="Segoe UI" 
-                       FontSize="12" 
-                       Margin="-400, 60, 0, 0" 
-                       VerticalAlignment="Top" 
-                       HorizontalAlignment="Left" 
-                       Grid.Row="0"/>
+            <Grid Grid.Row="0"
+                  Margin="16,12,16,10">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="40"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="170"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBox Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                         Grid.Row="0"
+                         Grid.Column="0"
+                         Style="{StaticResource BookInputStyle}"
+                         Width="Auto"
+                         Height="40"
+                         Margin="0,0,12,0"
+                         VerticalContentAlignment="Center"/>
+
+                <Label Name="LoginLabel"
+                       Content="(Пошук відбувається за назвою книги, жанром, ім'ям або прізвищем автора)"
+                       Grid.Row="1"
+                       Grid.ColumnSpan="3"
+                       Style="{StaticResource BookLabelStyle}"
+                       FontSize="12"
+                       Foreground="{StaticResource AuthMutedTextBrush}"
+                       Margin="0,5,0,0"/>
 
                 <Button Content="Знайти"
-                        FontFamily="Segoe UI"
-                        FontSize="16"
-                        Margin="10,0,0,0"
-                        Height="50"
-                        Width="100"
-                        VerticalAlignment="Center"
-                        HorizontalAlignment="Left"
-                        Background="White"
-                        Foreground="Blue"
-                        BorderThickness="0"
+                        Grid.Row="0"
+                        Grid.Column="1"
+                        Style="{StaticResource BookButtonStyle}"
+                        Height="40"
+                        Width="96"
+                        Margin="0,0,12,0"
                         Command="{Binding SearchCommand}"/>
 
                 <ComboBox x:Name="WindowComboBox"
+                          Grid.Row="0"
+                          Grid.Column="2"
                           ItemsSource="{Binding Navigation.Windows}"
                           DisplayMemberPath="Name"
                           SelectedItem="{Binding Navigation.SelectedWindow}"
-                          FontFamily="Segoe UI"
-                          FontSize="16"
-                          Margin="40,25,0,0"
-                          VerticalAlignment="Top"
-                          HorizontalAlignment="Right"
+                          Style="{StaticResource BookComboBoxStyle}"
+                          Width="170"
+                          Height="40"
+                          Margin="0"
                           SelectionChanged="WindowComboBox_SelectionChanged">
 
                     <ComboBox.ItemContainerStyle>
@@ -77,11 +83,12 @@
                         </Style>
                     </ComboBox.ItemContainerStyle>
                 </ComboBox>
-            </StackPanel>
-            
-            <Frame x:Name="BookCatalogFrame" 
-                   Grid.Row="1" 
-                   Background="Black" 
+
+            </Grid>
+
+            <Frame x:Name="BookCatalogFrame"
+                   Grid.Row="1"
+                   Background="{StaticResource AuthWindowBackgroundBrush}"
                    NavigationUIVisibility="Hidden"/>
 
         </Grid>

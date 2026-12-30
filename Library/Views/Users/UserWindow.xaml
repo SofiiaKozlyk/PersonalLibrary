@@ -8,161 +8,135 @@
         mc:Ignorable="d"
         Title="UserWindow" Height="550" Width="700"
         WindowStartupLocation="CenterScreen"
-        WindowStyle="None">
-    
-    <Grid>
-        <Grid>
-            <Grid.RowDefinitions>
-                <RowDefinition Height="250"/>
-                <RowDefinition Height="300"/>
-            </Grid.RowDefinitions>
+        WindowStyle="None"
+        Background="{StaticResource AuthWindowBackgroundBrush}">
 
-            <StackPanel Grid.Row="0"
-                        Orientation="Horizontal">
+    <Grid Background="{StaticResource AuthWindowBackgroundBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="260"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
 
-                <Grid Width="700">
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="45"/>
-                        <RowDefinition Height="40"/>
-                        <RowDefinition Height="40"/>
-                        <RowDefinition Height="40"/>
-                        <RowDefinition Height="40"/>
-                        <RowDefinition Height="45"/>
-                    </Grid.RowDefinitions>
+        <Border Grid.Row="0"
+                Margin="16,12,16,10"
+                Padding="12"
+                Background="{StaticResource AuthInputBackgroundBrush}"
+                BorderBrush="{StaticResource AuthBorderBrush}"
+                BorderThickness="1"
+                CornerRadius="8">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="38"/>
+                    <RowDefinition Height="30"/>
+                    <RowDefinition Height="30"/>
+                    <RowDefinition Height="30"/>
+                    <RowDefinition Height="30"/>
+                    <RowDefinition Height="42"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="180"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
 
-                    <Label Name="UserLoginLabel"
-                           Content="{Binding Login}"
-                           FontFamily="Segoe UI"
-                           FontSize="24"
-                           Margin="300,5,0,0"
-                           VerticalAlignment="Top"
-                           HorizontalAlignment="Left"
-                           Grid.Row="0"/>
+                <Label Name="UserLoginLabel"
+                       Content="{Binding Login}"
+                       Grid.Row="0"
+                       Style="{StaticResource UserProfileHeadingStyle}"
+                       VerticalAlignment="Center"/>
 
-                    <ComboBox x:Name="WindowComboBox"
-                              ItemsSource="{Binding Navigation.Windows}"
-                              DisplayMemberPath="Name"
-                              SelectedItem="{Binding Navigation.SelectedWindow}"
-                              FontFamily="Segoe UI"
-                              FontSize="16"
-                              Margin="0,5,25,0"
-                              VerticalAlignment="Top"
-                              HorizontalAlignment="Right"
-                              Grid.Row="0"
-                              SelectionChanged="WindowComboBox_SelectionChanged">
-                        
-                        <ComboBox.ItemContainerStyle>
-                            <Style TargetType="ComboBoxItem">
-                                <Setter Property="IsEnabled" Value="True"/>
-                                <Style.Triggers>
-                                    <DataTrigger Binding="{Binding Value}" 
-                                                 Value="{x:Static enums:NavigationTarget.AdminWindow}">
-                                        <Setter Property="IsEnabled" 
-                                                Value="{Binding DataContext.CanOpenAdmin, 
-                                            RelativeSource={RelativeSource AncestorType=Window}}"/>
-                                    </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
-                        </ComboBox.ItemContainerStyle>
-                    </ComboBox>
+                <ComboBox x:Name="WindowComboBox"
+                          Grid.Row="0"
+                          Grid.Column="1"
+                          ItemsSource="{Binding Navigation.Windows}"
+                          DisplayMemberPath="Name"
+                          SelectedItem="{Binding Navigation.SelectedWindow}"
+                          Style="{StaticResource AdminComboBoxStyle}"
+                          Width="210"
+                          Height="38"
+                          HorizontalAlignment="Right"
+                          SelectionChanged="WindowComboBox_SelectionChanged">
+                    <ComboBox.ItemContainerStyle>
+                        <Style TargetType="ComboBoxItem">
+                            <Setter Property="IsEnabled" Value="True"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Value}"
+                                             Value="{x:Static enums:NavigationTarget.AdminWindow}">
+                                    <Setter Property="IsEnabled"
+                                            Value="{Binding DataContext.CanOpenAdmin,
+                                                RelativeSource={RelativeSource AncestorType=Window}}"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </ComboBox.ItemContainerStyle>
+                </ComboBox>
 
-                    <Label Name="LastNameLabel"
-                           Content="Прізвище:"
-                           FontFamily="Segoe UI"
-                           FontSize="16"
-                           Margin="200,0,0,0"
-                           VerticalAlignment="Top"
-                           HorizontalAlignment="Left"
-                           Grid.Row="1"/>
+                <Label Name="LastNameLabel"
+                       Content="Прізвище:"
+                       Grid.Row="1"
+                       Style="{StaticResource UserProfileLabelStyle}"/>
 
-                    <Label Name="UserLastNameLabel"
-                           Content="{Binding LastName}"
-                           FontFamily="Segoe UI"
-                           FontSize="16"
-                           Margin="350,0,0,0"
-                           VerticalAlignment="Top"
-                           HorizontalAlignment="Left"
-                           Grid.Row="1"/>
+                <Label Name="UserLastNameLabel"
+                       Content="{Binding LastName}"
+                       Grid.Row="1"
+                       Grid.Column="1"
+                       Style="{StaticResource UserProfileValueStyle}"/>
 
-                    <Label Name="FirstNameLabel"
-                           Content="Ім'я:"
-                           FontFamily="Segoe UI"
-                           FontSize="16"
-                           Margin="200,0,0,0"
-                           VerticalAlignment="Top"
-                           HorizontalAlignment="Left"
-                           Grid.Row="2"/>
+                <Label Name="FirstNameLabel"
+                       Content="Ім'я:"
+                       Grid.Row="2"
+                       Style="{StaticResource UserProfileLabelStyle}"/>
 
-                    <Label Name="UserFirstNameLabel"
-                           Content="{Binding FirstName}"
-                           FontFamily="Segoe UI"
-                           FontSize="16"
-                           Margin="350,0,0,0"
-                           VerticalAlignment="Top"
-                           HorizontalAlignment="Left"
-                           Grid.Row="2"/>
+                <Label Name="UserFirstNameLabel"
+                       Content="{Binding FirstName}"
+                       Grid.Row="2"
+                       Grid.Column="1"
+                       Style="{StaticResource UserProfileValueStyle}"/>
 
-                    <Label Name="BirthdayLabel"
-                           Content="День народження:"
-                           FontFamily="Segoe UI"
-                           FontSize="16"
-                           Margin="200,0,0,0"
-                           VerticalAlignment="Top"
-                           HorizontalAlignment="Left"
-                           Grid.Row="3"/>
+                <Label Name="BirthdayLabel"
+                       Content="День народження:"
+                       Grid.Row="3"
+                       Style="{StaticResource UserProfileLabelStyle}"/>
 
-                    <Label Name="UserBirthdayLabel"
-                           Content="{Binding Birthday}"
-                           FontFamily="Segoe UI"
-                           FontSize="16"
-                           Margin="350,0,0,0"
-                           VerticalAlignment="Top"
-                           HorizontalAlignment="Left"
-                           Grid.Row="3"/>
+                <Label Name="UserBirthdayLabel"
+                       Content="{Binding Birthday}"
+                       Grid.Row="3"
+                       Grid.Column="1"
+                       Style="{StaticResource UserProfileValueStyle}"/>
 
-                    <Label Name="RegistrationDateLabel"
-                           Content="Дата реєстрації:"
-                           FontFamily="Segoe UI"
-                           FontSize="16"
-                           Margin="200,0,0,0"
-                           VerticalAlignment="Top"
-                           HorizontalAlignment="Left"
-                           Grid.Row="4"/>
+                <Label Name="RegistrationDateLabel"
+                       Content="Дата реєстрації:"
+                       Grid.Row="4"
+                       Style="{StaticResource UserProfileLabelStyle}"/>
 
-                    <Label Name="UserRegistrationDateLabel"
-                           Content="{Binding RegistrationDate}"
-                           FontFamily="Segoe UI"
-                           FontSize="16"
-                           Margin="350,0,0,0"
-                           VerticalAlignment="Top"
-                           HorizontalAlignment="Left"
-                           Grid.Row="4"/>
+                <Label Name="UserRegistrationDateLabel"
+                       Content="{Binding RegistrationDate}"
+                       Grid.Row="4"
+                       Grid.Column="1"
+                       Style="{StaticResource UserProfileValueStyle}"/>
 
-                    <ComboBox x:Name="BookStatusComboBox"
-                              SelectedIndex="0"
-                              FontFamily="Segoe UI"
-                              FontSize="16"
-                              Margin="0,0,0,0"
-                              VerticalAlignment="Center"
-                              HorizontalAlignment="Center"
-                              Grid.Row="5"
-                              Width="150">
+                <ComboBox x:Name="BookStatusComboBox"
+                          SelectedIndex="0"
+                          Style="{StaticResource BookComboBoxStyle}"
+                          Width="180"
+                          Height="38"
+                          Grid.Row="5"
+                          Grid.ColumnSpan="2"
+                          HorizontalAlignment="Center"
+                          VerticalAlignment="Center">
+                    <ComboBoxItem Content="Усі"/>
+                    <ComboBoxItem Content="Заплановане"/>
+                    <ComboBoxItem Content="Читаю"/>
+                    <ComboBoxItem Content="Прочитане"/>
+                    <ComboBoxItem Content="Улюблене"/>
+                    <ComboBoxItem Content="Покинуте"/>
+                </ComboBox>
+            </Grid>
+        </Border>
 
-                        <ComboBoxItem Content="Усі"/>
-                        <ComboBoxItem Content="Заплановане"/>
-                        <ComboBoxItem Content="Читаю"/>
-                        <ComboBoxItem Content="Прочитане"/>
-                        <ComboBoxItem Content="Улюблене"/>
-                        <ComboBoxItem Content="Покинуте"/>
-                    </ComboBox>
-
-                </Grid>
-            </StackPanel>
-
-            <Frame x:Name="BookCatalogFrame"
-                   Grid.Row="1"
-                   Background="AliceBlue"
-                   NavigationUIVisibility="Hidden"/>
-        </Grid>
+        <Frame x:Name="BookCatalogFrame"
+               Grid.Row="1"
+               Margin="16,4,16,16"
+               Background="{StaticResource AuthWindowBackgroundBrush}"
+               NavigationUIVisibility="Hidden"/>
     </Grid>
 </Window>
